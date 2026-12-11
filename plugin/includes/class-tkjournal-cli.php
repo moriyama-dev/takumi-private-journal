@@ -127,7 +127,7 @@ class TKJournal_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp takumi-journal export --user=yoshi --file=/backups/journal.zip
+	 *     wp takumi-journal export --user=admin --file=/backups/journal.zip
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.
@@ -161,7 +161,7 @@ class TKJournal_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp takumi-journal import journal.zip --user=yoshi
+	 *     wp takumi-journal import journal.zip --user=admin
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.

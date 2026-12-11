@@ -182,12 +182,12 @@ class TKJournal_Photos {
 			if ( ! is_wp_error( $result ) || $heic ) {
 				return $result;
 			}
-			return self::encode_editor( $source, $base );
+			return self::encode_editor( $source, $mime, $base );
 		}
 		if ( $heic ) {
 			return new WP_Error( 'tkjournal_photo_heic', __( 'HEIC photos need the Imagick PHP extension on the server. Please share the photo as JPEG instead.', 'takumi-private-journal' ), array( 'status' => 415 ) );
 		}
-		return self::encode_editor( $source, $base );
+		return self::encode_editor( $source, $mime, $base );
 	}
 
 	/**
@@ -246,10 +246,11 @@ class TKJournal_Photos {
 	 * GD fallback through the WordPress image editor. GD never writes EXIF.
 	 *
 	 * @param string $source Source path.
+	 * @param string $mime   Detected MIME type of the source.
 	 * @param string $base   Destination path without extension.
 	 * @return array|WP_Error
 	 */
-	private static function encode_editor( $source, $base ) {
+	private static function encode_editor( $source, $mime, $base ) {
 		$taken_at = '';
 		if ( function_exists( 'exif_read_data' ) ) {
 			$exif     = @exif_read_data( $source ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Malformed EXIF must not break the upload.
@@ -259,7 +260,9 @@ class TKJournal_Photos {
 		$sizes = array_merge( array( '' => self::MAX_EDGE ), self::SIZES );
 		$full  = null;
 		foreach ( $sizes as $size => $edge ) {
-			$editor = wp_get_image_editor( $source );
+			// Uploads have no file extension, so name the type: WordPress then
+			// skips an editor that cannot read it (Imagick without a JPEG delegate).
+			$editor = wp_get_image_editor( $source, array( 'mime_type' => $mime ) );
 			if ( is_wp_error( $editor ) ) {
 				self::unlink_set( $base );
 				return new WP_Error( 'tkjournal_photo_decode', __( 'The photo could not be read.', 'takumi-private-journal' ), array( 'status' => 422 ) );
@@ -567,7 +570,7 @@ class TKJournal_Photos {
 		header( 'ETag: ' . $etag );
 		header( 'X-Content-Type-Options: nosniff' );
 
-		if ( isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) && trim( wp_unslash( $_SERVER['HTTP_IF_NONE_MATCH'] ) ) === $etag ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Compared verbatim, never output.
+		if ( isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) && sanitize_text_field( wp_unslash( $_SERVER['HTTP_IF_NONE_MATCH'] ) ) === $etag ) {
 			status_header( 304 );
 			exit;
 		}

@@ -15,7 +15,7 @@ class TKJournal_Login {
 		add_filter( 'login_redirect', array( __CLASS__, 'login_redirect' ), 20, 3 );
 		add_filter( 'show_admin_bar', array( __CLASS__, 'show_admin_bar' ) );
 		add_filter( 'auth_cookie_expiration', array( __CLASS__, 'cookie_expiration' ), 10, 3 );
-		add_action( 'login_footer', array( __CLASS__, 'check_remember_me' ) );
+		add_action( 'login_enqueue_scripts', array( __CLASS__, 'check_remember_me' ) );
 	}
 
 	/**
@@ -75,6 +75,9 @@ class TKJournal_Login {
 		if ( ! self::app_theme_active() ) {
 			return;
 		}
-		wp_print_inline_script_tag( 'var tkjournalRemember=document.getElementById("rememberme");if(tkjournalRemember){tkjournalRemember.checked=true;}' );
+		// A handle without a file: it only carries the inline script, printed in the footer after the form.
+		wp_register_script( 'tkjournal-login', false, array(), TKJOURNAL_VERSION, true );
+		wp_enqueue_script( 'tkjournal-login' );
+		wp_add_inline_script( 'tkjournal-login', 'var tkjournalRemember=document.getElementById("rememberme");if(tkjournalRemember){tkjournalRemember.checked=true;}' );
 	}
 }
