@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\NestedToken;
+namespace TKJournal\Vendor\Jose\Component\NestedToken;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
-use Hibi\Vendor\Jose\Component\Encryption\JWE;
-use Hibi\Vendor\Jose\Component\Encryption\JWELoader;
-use Hibi\Vendor\Jose\Component\Signature\JWS;
-use Hibi\Vendor\Jose\Component\Signature\JWSLoader;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Encryption\JWE;
+use TKJournal\Vendor\Jose\Component\Encryption\JWELoader;
+use TKJournal\Vendor\Jose\Component\Signature\JWS;
+use TKJournal\Vendor\Jose\Component\Signature\JWSLoader;
 use function is_string;
 
 class NestedTokenLoader

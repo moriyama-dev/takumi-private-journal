@@ -9,16 +9,16 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\HttpClient\Test;
+namespace TKJournal\Vendor\Symfony\Contracts\HttpClient\Test;
 
 use PHPUnit\Framework\Attributes\RequiresPhpExtension;
 use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TimeoutExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TimeoutExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * A reference test suite for HttpClientInterface implementations.

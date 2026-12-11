@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryptionAlgorithm;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryptionAlgorithm;
 
 interface KeyAgreement extends KeyEncryptionAlgorithm
 {

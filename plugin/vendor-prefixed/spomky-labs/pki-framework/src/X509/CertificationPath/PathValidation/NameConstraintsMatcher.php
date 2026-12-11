@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
 
 use function count;
 use function in_array;
 use function mb_strlen;
 use function mb_strtolower;
 use function preg_match;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraints\GeneralSubtree;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\DirectoryName;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\IPAddress;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraints\GeneralSubtree;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\DirectoryName;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\IPAddress;
 use function strcspn;
 use function strpos;
 

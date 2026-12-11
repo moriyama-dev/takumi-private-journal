@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Http\Client;
+namespace TKJournal\Vendor\Psr\Http\Client;
 
 /**
  * Every HTTP client related exception MUST implement this interface.

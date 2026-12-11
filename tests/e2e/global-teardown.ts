@@ -4,11 +4,11 @@ import { wp } from './wp';
 export default async function globalTeardown() {
 	let id: string;
 	try {
-		id = wp( 'user', 'get', 'hibi-e2e', '--field=ID' );
+		id = wp( 'user', 'get', 'tkjournal-e2e', '--field=ID' );
 	} catch {
 		return;
 	}
-	if ( wp( 'user', 'meta', 'get', id, '_hibi_e2e' ) === '1' ) {
+	if ( wp( 'user', 'meta', 'get', id, '_tkjournal_e2e' ) === '1' ) {
 		wp( 'user', 'delete', id, '--yes' );
 	}
 }

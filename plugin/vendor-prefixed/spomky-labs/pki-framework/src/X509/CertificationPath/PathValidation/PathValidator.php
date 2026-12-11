@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
 
 use function array_values;
 use function count;
 use function in_array;
 use LogicException;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception\StringPreparationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraints\GeneralSubtrees;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\TBSCertificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\DirectoryName;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\RFC822Name;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception\StringPreparationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraints\GeneralSubtrees;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\TBSCertificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\DirectoryName;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\RFC822Name;
 use function sprintf;
 
 /**

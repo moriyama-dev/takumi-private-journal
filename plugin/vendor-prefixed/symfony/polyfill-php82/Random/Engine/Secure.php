@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Polyfill\Php82\Random\Engine;
+namespace TKJournal\Vendor\Symfony\Polyfill\Php82\Random\Engine;
 
 use Random\RandomException;
-use Hibi\Vendor\Symfony\Polyfill\Php82\NoDynamicProperties;
+use TKJournal\Vendor\Symfony\Polyfill\Php82\NoDynamicProperties;
 
 /**
  * @author Tim Düsterhus <tim@bastelstu.be>

@@ -1,14 +1,14 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Cookie\CookieJarInterface;
-use Hibi\Vendor\GuzzleHttp\Exception\RequestException;
-use Hibi\Vendor\GuzzleHttp\Promise as P;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\GuzzleHttp\Cookie\CookieJarInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\RequestException;
+use TKJournal\Vendor\GuzzleHttp\Promise as P;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
 
 /**
  * Functions used to create and wrap handlers with handler middleware.
@@ -191,7 +191,7 @@ final class Middleware
      * @param MessageFormatterInterface|MessageFormatter $formatter Formatter used to create message strings.
      * @param string                                     $logLevel  Level at which to log requests.
      *
-     * @phpstan-param \Hibi\Vendor\Psr\Log\LogLevel::* $logLevel Level at which to log requests.
+     * @phpstan-param \TKJournal\Vendor\Psr\Log\LogLevel::* $logLevel Level at which to log requests.
      *
      * @return callable Returns a function that accepts the next handler.
      */

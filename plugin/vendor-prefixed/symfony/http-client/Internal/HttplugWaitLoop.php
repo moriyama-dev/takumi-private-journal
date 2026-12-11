@@ -9,19 +9,19 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Internal;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Internal;
 
 use Http\Client\Exception\NetworkException;
 use Http\Promise\Promise;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface as Psr7RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface as Psr7ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamFactoryInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\StreamableInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\StreamWrapper;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface as Psr7RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface as Psr7ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamFactoryInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\StreamableInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\StreamWrapper;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * @author Nicolas Grekas <p@tchwork.com>
@@ -52,7 +52,7 @@ final class HttplugWaitLoop
             return 0;
         }
 
-        $guzzleQueue = \Hibi\Vendor\GuzzleHttp\Promise\Utils::queue();
+        $guzzleQueue = \TKJournal\Vendor\GuzzleHttp\Promise\Utils::queue();
 
         if (0.0 === $remainingDuration = $maxDuration) {
             $idleTimeout = 0.0;

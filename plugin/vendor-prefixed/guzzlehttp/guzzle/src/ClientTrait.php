@@ -1,11 +1,11 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Exception\GuzzleException;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\GuzzleException;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * Client interface for sending HTTP requests.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
 use AESKW\Wrapper as WrapperInterface;
 use RuntimeException;

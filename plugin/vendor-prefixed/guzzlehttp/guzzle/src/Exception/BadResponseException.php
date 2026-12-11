@@ -1,9 +1,9 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Exception;
+namespace TKJournal\Vendor\GuzzleHttp\Exception;
 
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * Exception when an HTTP error occurs (4xx or 5xx error)

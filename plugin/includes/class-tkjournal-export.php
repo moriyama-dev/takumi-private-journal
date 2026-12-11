@@ -4,14 +4,14 @@
  *
  * The ZIP holds entries.json (everything, versioned), one Markdown file per
  * day under markdown/YYYY/ with a YAML header, and photos/ — readable by
- * any other tool in decades, without Hibi.
+ * any other tool in decades, without this plugin.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Export {
+class TKJournal_Export {
 
 	const SCHEMA_VERSION = 1;
 
@@ -43,19 +43,19 @@ class Hibi_Export {
 	public static function entries( $user_id ) {
 		$ids = get_posts(
 			array(
-				'post_type'      => Hibi_Entry_Type::POST_TYPE,
+				'post_type'      => TKJournal_Entry_Type::POST_TYPE,
 				'post_status'    => 'private',
 				'author'         => (int) $user_id,
 				'posts_per_page' => -1,
 				'fields'         => 'ids',
-				'meta_key'       => '_hibi_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Ordering by journal date.
+				'meta_key'       => '_tkjournal_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Ordering by journal date.
 				'orderby'        => 'meta_value',
 				'order'          => 'ASC',
 			)
 		);
 		$out = array();
 		foreach ( $ids as $id ) {
-			$out[] = Hibi_Entries::to_array( get_post( $id ) );
+			$out[] = TKJournal_Entries::to_array( get_post( $id ) );
 		}
 		return $out;
 	}
@@ -68,12 +68,12 @@ class Hibi_Export {
 	 */
 	public static function build_zip( $user_id ) {
 		if ( ! class_exists( 'ZipArchive' ) ) {
-			return new WP_Error( 'hibi_export_zip', __( 'Exporting needs the PHP Zip extension.', 'hibi-journal' ), array( 'status' => 501 ) );
+			return new WP_Error( 'tkjournal_export_zip', __( 'Exporting needs the PHP Zip extension.', 'takumi-private-journal' ), array( 'status' => 501 ) );
 		}
-		$path = self::temp_file( 'hibi-export.zip' );
+		$path = self::temp_file( 'tkjournal-export.zip' );
 		$zip  = new ZipArchive();
 		if ( true !== $zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
-			return new WP_Error( 'hibi_export_zip', __( 'The export file could not be created.', 'hibi-journal' ), array( 'status' => 500 ) );
+			return new WP_Error( 'tkjournal_export_zip', __( 'The export file could not be created.', 'takumi-private-journal' ), array( 'status' => 500 ) );
 		}
 
 		$records = array();
@@ -112,7 +112,7 @@ class Hibi_Export {
 			wp_json_encode(
 				array(
 					'schema_version' => self::SCHEMA_VERSION,
-					'generator'      => 'Hibi Journal ' . HIBI_VERSION,
+					'generator'      => 'Takumi Private Journal ' . TKJOURNAL_VERSION,
 					'exported_at'    => gmdate( 'c' ),
 					'timezone'       => wp_timezone_string(),
 					'entries'        => $records,
@@ -170,16 +170,16 @@ class Hibi_Export {
 	 * @return string|null
 	 */
 	private static function photo_file( $id ) {
-		$meta = get_post_meta( $id, Hibi_Photos::META, true );
+		$meta = get_post_meta( $id, TKJournal_Photos::META, true );
 		if ( ! is_array( $meta ) || empty( $meta['path'] ) ) {
 			return null;
 		}
-		$path = Hibi_Photos::base_dir() . '/' . $meta['path'] . '.jpg';
+		$path = TKJournal_Photos::base_dir() . '/' . $meta['path'] . '.jpg';
 		return is_readable( $path ) ? $path : null;
 	}
 
 	/**
-	 * Imports a Hibi ZIP or entries.json. Days that already have an entry
+	 * Imports a Takumi Private Journal ZIP or entries.json. Days that already have an entry
 	 * are skipped, so importing twice changes nothing.
 	 *
 	 * @param int    $user_id User ID.
@@ -188,18 +188,18 @@ class Hibi_Export {
 	 */
 	public static function import( $user_id, $path ) {
 		if ( ! is_readable( $path ) || filesize( $path ) > self::MAX_IMPORT_BYTES ) {
-			return new WP_Error( 'hibi_import_file', __( 'The import file is missing or too large.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_import_file', __( 'The import file is missing or too large.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 
 		$zip  = null;
 		$head = (string) file_get_contents( $path, false, null, 0, 4 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reads the file signature of a local upload.
 		if ( "PK\x03\x04" === $head ) {
 			if ( ! class_exists( 'ZipArchive' ) ) {
-				return new WP_Error( 'hibi_import_zip', __( 'Importing a ZIP needs the PHP Zip extension.', 'hibi-journal' ), array( 'status' => 501 ) );
+				return new WP_Error( 'tkjournal_import_zip', __( 'Importing a ZIP needs the PHP Zip extension.', 'takumi-private-journal' ), array( 'status' => 501 ) );
 			}
 			$zip = new ZipArchive();
 			if ( true !== $zip->open( $path, ZipArchive::RDONLY ) ) {
-				return new WP_Error( 'hibi_import_zip', __( 'The ZIP file could not be opened.', 'hibi-journal' ), array( 'status' => 400 ) );
+				return new WP_Error( 'tkjournal_import_zip', __( 'The ZIP file could not be opened.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 			}
 			$json = $zip->getFromName( 'entries.json' );
 		} else {
@@ -211,13 +211,13 @@ class Hibi_Export {
 			if ( $zip ) {
 				$zip->close();
 			}
-			return new WP_Error( 'hibi_import_format', __( 'This is not a Hibi export file.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_import_format', __( 'This is not a Takumi Private Journal export file.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 		if ( (int) $data['schema_version'] > self::SCHEMA_VERSION ) {
 			if ( $zip ) {
 				$zip->close();
 			}
-			return new WP_Error( 'hibi_import_version', __( 'This file comes from a newer version of Hibi Journal. Please update the plugin first.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_import_version', __( 'This file comes from a newer version of Takumi Private Journal. Please update the plugin first.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 
 		$result = array(
@@ -229,17 +229,17 @@ class Hibi_Export {
 
 		foreach ( $data['entries'] as $record ) {
 			$date = isset( $record['date'] ) ? (string) $record['date'] : '';
-			if ( ! Hibi_Day::is_valid( $date ) ) {
+			if ( ! TKJournal_Day::is_valid( $date ) ) {
 				$result['errors'][] = sprintf( 'Invalid date: %s', sanitize_text_field( $date ) );
 				continue;
 			}
-			$current = Hibi_Entries::get( $user_id, $date );
+			$current = TKJournal_Entries::get( $user_id, $date );
 			if ( $current['exists'] && ( $current['char_count'] > 0 || $current['photos'] || null !== $current['mood'] ) ) {
 				++$result['skipped'];
 				continue;
 			}
 
-			$saved = Hibi_Entries::save(
+			$saved = TKJournal_Entries::save(
 				$user_id,
 				$date,
 				array(
@@ -268,9 +268,9 @@ class Hibi_Export {
 					if ( false === $bytes ) {
 						continue;
 					}
-					$tmp = self::temp_file( 'hibi-import-photo' );
+					$tmp = self::temp_file( 'tkjournal-import-photo' );
 					file_put_contents( $tmp, $bytes ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Temporary file in the system temp directory.
-					$stored = Hibi_Photos::store( $user_id, $date, $tmp, basename( $name ) );
+					$stored = TKJournal_Photos::store( $user_id, $date, $tmp, basename( $name ) );
 					wp_delete_file( $tmp );
 					if ( is_wp_error( $stored ) ) {
 						$result['errors'][] = $date . ': ' . $stored->get_error_message();

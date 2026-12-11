@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate;
 
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection\SequenceOfAttributes;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\AccessIdentityAttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\AuthenticationInfoAttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\ChargingIdentityAttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\GroupAttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\RoleAttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection\SequenceOfAttributes;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\AccessIdentityAttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\AuthenticationInfoAttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\ChargingIdentityAttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\GroupAttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute\RoleAttributeValue;
 
 /**
  * Implements *Attributes* ASN.1 type of *AttributeCertificateInfo*.

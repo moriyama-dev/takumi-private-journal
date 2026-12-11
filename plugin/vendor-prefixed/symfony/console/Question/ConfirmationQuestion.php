@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Question;
+namespace TKJournal\Vendor\Symfony\Component\Console\Question;
 
 /**
  * Represents a yes/no question.

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
 
 /**
  * Implements value for 'Access Identity' attribute.

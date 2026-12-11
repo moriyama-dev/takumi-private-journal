@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\ParagonIE\Sodium\Core\Ed25519;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\ParagonIE\Sodium\Core\Ed25519;
 use RuntimeException;
 use function assert;
 use function extension_loaded;

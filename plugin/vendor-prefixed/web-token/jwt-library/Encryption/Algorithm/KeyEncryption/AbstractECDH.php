@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\Curve;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\EcDH;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\NistCurve;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\PrivateKey;
-use Hibi\Vendor\Jose\Component\Core\Util\ECKey;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\ConcatKDF;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\Curve;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\EcDH;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\NistCurve;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\PrivateKey;
+use TKJournal\Vendor\Jose\Component\Core\Util\ECKey;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\ConcatKDF;
 use RuntimeException;
 use Throwable;
 use function array_key_exists;

@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Polyfill\Php80;
+namespace TKJournal\Vendor\Symfony\Polyfill\Php80;
 
 /**
  * @author Ion Bazan <ion.bazan@gmail.com>

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\TaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\TaggedType;
 
 /**
  * Base class to wrap inner element for tagging.

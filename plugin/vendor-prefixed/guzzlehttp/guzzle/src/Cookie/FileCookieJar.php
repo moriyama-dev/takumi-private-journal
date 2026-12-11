@@ -1,8 +1,8 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Cookie;
+namespace TKJournal\Vendor\GuzzleHttp\Cookie;
 
-use Hibi\Vendor\GuzzleHttp\Exception\InvalidArgumentException;
+use TKJournal\Vendor\GuzzleHttp\Exception\InvalidArgumentException;
 
 /**
  * Persists non-session cookies using a JSON formatted file

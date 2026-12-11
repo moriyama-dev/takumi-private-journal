@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Polyfill\Mbstring;
+namespace TKJournal\Vendor\Symfony\Polyfill\Mbstring;
 
 /**
  * Partial mbstring implementation in PHP, iconv based, UTF-8 centric.
@@ -400,14 +400,14 @@ final class Mbstring
             $s = self::iconv($encoding, 'UTF-8', $s);
         }
 
-        if (\HIBI_VENDOR_MB_CASE_TITLE == $mode) {
+        if (\TKJOURNAL_VENDOR_MB_CASE_TITLE == $mode) {
             static $titleRegexp = null;
             if (null === $titleRegexp) {
                 $titleRegexp = self::getData('titleCaseRegexp');
             }
             $s = preg_replace_callback($titleRegexp, [__CLASS__, 'title_case'], $s);
         } else {
-            if (\HIBI_VENDOR_MB_CASE_UPPER == $mode) {
+            if (\TKJOURNAL_VENDOR_MB_CASE_UPPER == $mode) {
                 static $upper = null;
                 if (null === $upper) {
                     $upper = self::getData('upperCase');
@@ -703,12 +703,12 @@ final class Mbstring
 
     public static function mb_strtolower($s, $encoding = null)
     {
-        return self::mb_convert_case($s, \HIBI_VENDOR_MB_CASE_LOWER, $encoding);
+        return self::mb_convert_case($s, \TKJOURNAL_VENDOR_MB_CASE_LOWER, $encoding);
     }
 
     public static function mb_strtoupper($s, $encoding = null)
     {
-        return self::mb_convert_case($s, \HIBI_VENDOR_MB_CASE_UPPER, $encoding);
+        return self::mb_convert_case($s, \TKJOURNAL_VENDOR_MB_CASE_UPPER, $encoding);
     }
 
     public static function mb_substitute_character($c = null)
@@ -1025,7 +1025,7 @@ final class Mbstring
         }
 
         $firstChar = mb_substr($string, 0, 1, $encoding);
-        $firstChar = mb_convert_case($firstChar, \HIBI_VENDOR_MB_CASE_TITLE, $encoding);
+        $firstChar = mb_convert_case($firstChar, \TKJOURNAL_VENDOR_MB_CASE_TITLE, $encoding);
 
         return $firstChar.mb_substr($string, 1, null, $encoding);
     }
@@ -1040,7 +1040,7 @@ final class Mbstring
         }
 
         $firstChar = mb_substr($string, 0, 1, $encoding);
-        $firstChar = mb_convert_case($firstChar, \HIBI_VENDOR_MB_CASE_LOWER, $encoding);
+        $firstChar = mb_convert_case($firstChar, \TKJOURNAL_VENDOR_MB_CASE_LOWER, $encoding);
 
         return $firstChar.mb_substr($string, 1, null, $encoding);
     }
@@ -1374,7 +1374,7 @@ final class Mbstring
 
     private static function title_case(array $s)
     {
-        return self::mb_convert_case($s[1], \HIBI_VENDOR_MB_CASE_UPPER, 'UTF-8').self::mb_convert_case($s[2], \HIBI_VENDOR_MB_CASE_LOWER, 'UTF-8');
+        return self::mb_convert_case($s[1], \TKJOURNAL_VENDOR_MB_CASE_UPPER, 'UTF-8').self::mb_convert_case($s[2], \TKJOURNAL_VENDOR_MB_CASE_LOWER, 'UTF-8');
     }
 
     private static function getData($file)

@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Output;
+namespace TKJournal\Vendor\Symfony\Component\Console\Output;
 
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
 
 /**
  * ConsoleOutput is the default class for all CLI output. It uses STDOUT and STDERR.

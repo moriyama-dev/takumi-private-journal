@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryption;
 
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm;
 use RuntimeException;
 use function extension_loaded;
 use const OPENSSL_RAW_DATA;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Promise;
+namespace TKJournal\Vendor\GuzzleHttp\Promise;
 
 /**
  * A promise that has been rejected.

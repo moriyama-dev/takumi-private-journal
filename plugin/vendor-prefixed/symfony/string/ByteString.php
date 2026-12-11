@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\String;
+namespace TKJournal\Vendor\Symfony\Component\String;
 
-use Hibi\Vendor\Symfony\Component\String\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Component\String\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\String\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\String\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\String\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\String\Exception\RuntimeException;
 
 /**
  * Represents a binary-safe string of bytes.

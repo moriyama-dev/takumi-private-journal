@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Feature\ElementBase;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Feature\Stringable;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Feature\ElementBase;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Feature\Stringable;
 
 /**
  * Interface to mark types that correspond to ASN.1 specification's character strings. That being all simple strings and

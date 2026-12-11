@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Http\Message;
+namespace TKJournal\Vendor\Psr\Http\Message;
 
 /**
  * Value object representing a file uploaded through an HTTP request.

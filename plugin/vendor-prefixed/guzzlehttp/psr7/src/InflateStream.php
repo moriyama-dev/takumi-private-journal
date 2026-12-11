@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
 
 /**
  * Uses PHP's zlib.inflate filter to inflate zlib (HTTP deflate, RFC1950) or gzipped (RFC1952) content.

@@ -1,9 +1,9 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Exception;
+namespace TKJournal\Vendor\GuzzleHttp\Exception;
 
-use Hibi\Vendor\Psr\Http\Client\NetworkExceptionInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Client\NetworkExceptionInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
 
 /**
  * Exception thrown when a connection cannot be established.

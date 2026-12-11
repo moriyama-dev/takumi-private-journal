@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Feature;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Feature;
 
 use function count;
 use function mb_strlen;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Structure;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Structure;
 use function sprintf;
 
 /**

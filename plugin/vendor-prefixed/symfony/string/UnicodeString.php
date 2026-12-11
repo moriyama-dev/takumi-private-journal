@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\String;
+namespace TKJournal\Vendor\Symfony\Component\String;
 
-use Hibi\Vendor\Symfony\Component\String\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Component\String\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\String\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\String\Exception\InvalidArgumentException;
 
 /**
  * Represents a string of Unicode grapheme clusters encoded as UTF-8.
@@ -107,10 +107,10 @@ class UnicodeString extends AbstractUnicodeString
         }
 
         if ($this->ignoreCase) {
-            return 0 === mb_stripos(grapheme_extract($this->string, \strlen($suffix), \HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES, \strlen($this->string) - \strlen($suffix)), $suffix, 0, 'UTF-8');
+            return 0 === mb_stripos(grapheme_extract($this->string, \strlen($suffix), \TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES, \strlen($this->string) - \strlen($suffix)), $suffix, 0, 'UTF-8');
         }
 
-        return $suffix === grapheme_extract($this->string, \strlen($suffix), \HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES, \strlen($this->string) - \strlen($suffix));
+        return $suffix === grapheme_extract($this->string, \strlen($suffix), \TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES, \strlen($this->string) - \strlen($suffix));
     }
 
     public function equalsTo(string|iterable|AbstractString $string): bool
@@ -360,10 +360,10 @@ class UnicodeString extends AbstractUnicodeString
         }
 
         if ($this->ignoreCase) {
-            return 0 === mb_stripos(grapheme_extract($this->string, \strlen($prefix), \HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES), $prefix, 0, 'UTF-8');
+            return 0 === mb_stripos(grapheme_extract($this->string, \strlen($prefix), \TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES), $prefix, 0, 'UTF-8');
         }
 
-        return $prefix === grapheme_extract($this->string, \strlen($prefix), \HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES);
+        return $prefix === grapheme_extract($this->string, \strlen($prefix), \TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES);
     }
 
     public function trimPrefix($prefix): static

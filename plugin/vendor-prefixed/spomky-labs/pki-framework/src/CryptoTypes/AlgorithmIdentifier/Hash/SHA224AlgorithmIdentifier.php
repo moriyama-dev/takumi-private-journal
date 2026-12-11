@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Hash;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Hash;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\SpecificAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\SpecificAlgorithmIdentifier;
 
 /**
  * SHA-224 algorithm identifier.

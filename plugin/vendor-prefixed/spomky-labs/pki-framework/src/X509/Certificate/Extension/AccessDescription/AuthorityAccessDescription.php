@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\AccessDescription;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\AccessDescription;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
 
 /**
  * @see https://tools.ietf.org/html/rfc5280#section-4.2.2.1

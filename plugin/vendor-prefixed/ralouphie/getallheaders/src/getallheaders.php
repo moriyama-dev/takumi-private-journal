@@ -1,13 +1,13 @@
 <?php
 
-if (!function_exists('hibi_vendor_getallheaders')) {
+if (!function_exists('tkjournal_vendor_getallheaders')) {
 
     /**
      * Get all HTTP header key/values as an associative array for the current request.
      *
      * @return string[string] The HTTP header key/value pairs.
      */
-    function hibi_vendor_getallheaders()
+    function tkjournal_vendor_getallheaders()
     {
         $headers = array();
 

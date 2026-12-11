@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Formatter;
+namespace TKJournal\Vendor\Symfony\Component\Console\Formatter;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 /**
  * @author Jean-François Simon <contact@jfsimon.fr>

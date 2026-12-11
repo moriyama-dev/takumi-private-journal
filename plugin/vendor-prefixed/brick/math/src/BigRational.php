@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math;
+namespace TKJournal\Vendor\Brick\Math;
 
-use Hibi\Vendor\Brick\Math\Exception\DivisionByZeroException;
-use Hibi\Vendor\Brick\Math\Exception\MathException;
-use Hibi\Vendor\Brick\Math\Exception\NumberFormatException;
-use Hibi\Vendor\Brick\Math\Exception\RoundingNecessaryException;
+use TKJournal\Vendor\Brick\Math\Exception\DivisionByZeroException;
+use TKJournal\Vendor\Brick\Math\Exception\MathException;
+use TKJournal\Vendor\Brick\Math\Exception\NumberFormatException;
+use TKJournal\Vendor\Brick\Math\Exception\RoundingNecessaryException;
 use Override;
 
 /**

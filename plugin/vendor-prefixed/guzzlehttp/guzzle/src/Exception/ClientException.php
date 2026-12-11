@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Exception;
+namespace TKJournal\Vendor\GuzzleHttp\Exception;
 
 /**
  * Exception when a client error is encountered (4xx codes)

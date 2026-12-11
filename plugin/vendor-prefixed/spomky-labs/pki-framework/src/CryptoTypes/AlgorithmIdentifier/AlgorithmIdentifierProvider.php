@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier;
 
 /**
  * Interface to provide lookup from OID to class name of specific algorithm identifier type implementations.

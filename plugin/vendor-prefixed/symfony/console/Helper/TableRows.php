@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
 /**
  * @internal

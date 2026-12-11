@@ -2,24 +2,24 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric;
 
 use function chr;
 use function ord;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\ECPublicKeyAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPublicKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\Ed25519PublicKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\X25519PublicKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\Ed448PublicKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\X448PublicKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSAPublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\ECPublicKeyAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\Ed25519PublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\X25519PublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\Ed448PublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\X448PublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSAPublicKey;
 use UnexpectedValueException;
 
 /**

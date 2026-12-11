@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util\Ecc;
+namespace TKJournal\Vendor\Jose\Component\Core\Util\Ecc;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
-use Hibi\Vendor\Jose\Component\Core\Util\BigInteger as CoreBigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Jose\Component\Core\Util\BigInteger as CoreBigInteger;
 
 /**
  * @internal

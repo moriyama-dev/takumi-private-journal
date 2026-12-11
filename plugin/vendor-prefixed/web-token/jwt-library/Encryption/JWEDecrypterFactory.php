@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption;
 
-use Hibi\Vendor\Jose\Component\Core\AlgorithmManagerFactory;
-use Hibi\Vendor\Jose\Component\Encryption\Compression\CompressionMethodManagerFactory;
+use TKJournal\Vendor\Jose\Component\Core\AlgorithmManagerFactory;
+use TKJournal\Vendor\Jose\Component\Encryption\Compression\CompressionMethodManagerFactory;
 
 class JWEDecrypterFactory
 {
@@ -14,7 +14,7 @@ class JWEDecrypterFactory
         private readonly null|CompressionMethodManagerFactory $compressionMethodManagerFactory = null
     ) {
         if ($compressionMethodManagerFactory !== null) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'web-token/jwt-library',
                 '3.3.0',
                 'The parameter "$compressionMethodManagerFactory" is deprecated and will be removed in 4.0.0. Compression is not recommended for JWE. Please set "null" instead.'

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
 
 /**
  * Base interface for algorithm identifiers.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
 /**
  * Multiplexing modes for the "multiplex" request option.

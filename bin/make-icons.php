@@ -5,10 +5,10 @@
  * A sheet of paper with three lines on the accent colour. Shapes only, so
  * no font licence is involved.
  *
- * @package Hibi
+ * @package TakumiPrivateJournal
  */
 
-$hibi_out = dirname( __DIR__ ) . '/plugin/assets/icons';
+$tkjournal_out = dirname( __DIR__ ) . '/plugin/assets/icons';
 
 /**
  * @param int  $size     Pixels.
@@ -16,7 +16,7 @@ $hibi_out = dirname( __DIR__ ) . '/plugin/assets/icons';
  * @param bool $rounded  Round the background corners.
  * @return Imagick
  */
-function hibi_icon( $size, $maskable, $rounded ) {
+function tkjournal_icon( $size, $maskable, $rounded ) {
 	$s    = $size / 512;
 	$img  = new Imagick();
 	$img->newImage( $size, $size, new ImagickPixel( 'transparent' ) );
@@ -56,14 +56,14 @@ function hibi_icon( $size, $maskable, $rounded ) {
 	return $img;
 }
 
-$hibi_icons = array(
+$tkjournal_icons = array(
 	'icon-192.png'          => array( 192, false, true ),
 	'icon-512.png'          => array( 512, false, true ),
 	'icon-maskable-512.png' => array( 512, true, false ),
 	'apple-touch-icon.png'  => array( 180, false, false ),
 	'favicon-32.png'        => array( 32, false, true ),
 );
-foreach ( $hibi_icons as $hibi_name => $hibi_args ) {
-	hibi_icon( ...$hibi_args )->writeImage( $hibi_out . '/' . $hibi_name );
-	echo $hibi_name, "\n";
+foreach ( $tkjournal_icons as $tkjournal_name => $tkjournal_args ) {
+	tkjournal_icon( ...$tkjournal_args )->writeImage( $tkjournal_out . '/' . $tkjournal_name );
+	echo $tkjournal_name, "\n";
 }

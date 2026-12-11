@@ -1,10 +1,10 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\Psr\Http\Message\MessageInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\MessageInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * Formats log messages using variable substitutions for requests, responses,

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type;
 
 use InvalidArgumentException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Length;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Length;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
 
 /**
  * Base class for primitive strings.

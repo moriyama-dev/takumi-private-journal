@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AsyncResponse;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AsyncResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
 
 /**
  * Eases with processing responses while streaming them.

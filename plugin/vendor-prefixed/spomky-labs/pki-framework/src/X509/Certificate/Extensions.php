@@ -2,29 +2,29 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate;
 
 use ArrayIterator;
 use function count;
 use Countable;
 use IteratorAggregate;
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\AuthorityKeyIdentifierExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\BasicConstraintsExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePoliciesExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CRLDistributionPointsExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\ExtendedKeyUsageExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\InhibitAnyPolicyExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\IssuerAlternativeNameExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\KeyUsageExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraintsExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\PolicyConstraintsExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\PolicyMappingsExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\SubjectAlternativeNameExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\SubjectKeyIdentifierExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\AuthorityKeyIdentifierExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\BasicConstraintsExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePoliciesExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CRLDistributionPointsExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\ExtendedKeyUsageExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\InhibitAnyPolicyExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\IssuerAlternativeNameExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\KeyUsageExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraintsExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\PolicyConstraintsExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\PolicyMappingsExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\SubjectAlternativeNameExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\SubjectKeyIdentifierExtension;
 use function sprintf;
 use Traversable;
 use UnexpectedValueException;

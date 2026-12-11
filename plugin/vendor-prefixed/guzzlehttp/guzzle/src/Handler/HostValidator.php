@@ -1,9 +1,9 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
-use Hibi\Vendor\GuzzleHttp\Exception\RequestException;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\RequestException;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
 
 /**
  * Rejects request hosts that a handler could resolve differently from the host
@@ -83,7 +83,7 @@ final class HostValidator
     /**
      * Rejects a delimiter the transport could treat as the end of the URI host.
      *
-     * This mirrors Hibi\Vendor\GuzzleHttp\Psr7\Uri::assertValidHost() and only affects
+     * This mirrors TKJournal\Vendor\GuzzleHttp\Psr7\Uri::assertValidHost() and only affects
      * third-party UriInterface values. Host headers may carry a port and are
      * sent verbatim.
      *

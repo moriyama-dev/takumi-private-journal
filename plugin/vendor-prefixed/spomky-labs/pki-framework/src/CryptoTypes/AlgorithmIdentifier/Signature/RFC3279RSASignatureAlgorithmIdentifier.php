@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Signature;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Signature;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\NullType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\NullType;
 
 /*
  * From RFC 3279 - 2.2.1  RSA Signature Algorithm:

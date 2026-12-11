@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Length;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Feature\ElementBase;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Structure;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Length;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Feature\ElementBase;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Structure;
 
 /**
  * Implements *SET* and *SET OF* types.

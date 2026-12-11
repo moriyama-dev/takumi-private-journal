@@ -9,18 +9,18 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\DataChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\ServerSentEvent;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\EventSourceException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AsyncContext;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AsyncResponse;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\DataChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\ServerSentEvent;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\EventSourceException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AsyncContext;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AsyncResponse;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 /**
  * @author Antoine Bluchet <soyuka@gmail.com>

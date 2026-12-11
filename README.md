@@ -1,95 +1,115 @@
-# Hibi
+English | [日本語](README.ja.md)
 
-WordPress に、日記を書くためだけのアプリを足すプラグインと、それをサイトのトップページにするテーマです。開くといきなり今日の日記が出て、そのまま書き始められます。
+# Takumi Private Journal
 
-- **プラグイン `hibi-journal`**：これだけで動きます。どのテーマでも `/journal/` で日記アプリが開きます。データ、REST API（`hibi/v1`）、アプリの画面（PWA）、写真、検索、通知、書き出し・取り込み
-- **テーマ `hibi`**（任意）：アプリをサイトのトップページにし、画面を `/calendar/` のようにサイト直下に置きます
+A WordPress plugin that adds an app for one thing only: writing a private journal. Open it and today's page is ready to type. An optional theme makes the app the front page of the site.
 
-![今日の画面](theme/screenshot.png)
+Found a bug or have an idea? Open an issue on [GitHub Issues](https://github.com/moriyama-dev/takumi-private-journal/issues), or use "Report a problem" and "Request a feature" on the app's settings screen.
 
-## できること
+- **Plugin `takumi-private-journal`**: works on its own. With any theme, the journal app opens at `/journal/`. It holds the data, the REST API (`tkjournal/v1`), the app screens (PWA), photos, search, notifications, and export and import.
+- **Theme `takumi-private-journal-theme`** (optional): makes the app the site's front page and puts its screens at the top level, such as `/calendar/`.
 
-- 1日1ページ。日付の区切りは朝4時（深夜に書いても前の日の日記になる。設定で変更可）
-- 開いた瞬間に書ける。保存ボタンはなく、入力が止まって1.5秒で自動保存。日本語の変換中は保存しない
-- オフラインで書いた内容は端末（IndexedDB）に保存し、接続が戻ったら送る
-- 別の端末で同じ日を書き換えていたら、上書きせずに「この端末の内容／もう一方／両方」を選ばせる
-- 気分（5段階）、タグ、その日の天気（Open-Meteo）、写真
-- カレンダー（点の色が気分、大きさが文字数）、年間のヒートマップ、タイムライン、全文検索、1年前の今日
-- 書いていない日だけ、決めた時刻に1回届くリマインダー（Web Push）
-- すべてを ZIP（JSON、日ごとの Markdown、写真）で書き出し、同じ形式で取り込み
-- 画面は翻訳可能（英語・日本語同梱）。表示言語はユーザーの言語設定に従う
+![Today's page](theme/screenshot.png)
 
-## プライバシー
+## Features
 
-- 日記は常に「非公開」の投稿として保存し、他のユーザーからは見えません
-- 写真は Web サーバーが直接配信しないフォルダに置き、ログインと持ち主を確認してから返します。保存時に再エンコードし、位置情報（GPS）を消します
-- サイト全体のログイン必須は、別のプラグイン [Takumi Private Gate](https://github.com/moriyama-dev/takumi-private-gate) に任せています
-- 暗号化はしていません
+- One page per day. The day starts at 4:00, so writing after midnight still belongs to the day you lived (configurable).
+- Ready to type the moment it opens. There is no save button: text is saved 1.5 seconds after you stop typing, and never in the middle of an IME composition.
+- Text written offline is kept on the device (IndexedDB) and sent when the connection is back.
+- If another device changed the same day, nothing is overwritten: you choose this device's text, the other one, or both.
+- Mood (five steps), tags, the day's weather (Open-Meteo) and photos.
+- Calendar (dot colour shows mood, size shows length), a yearly heatmap, a timeline, full-text search and "on this day".
+- A daily reminder notification (Web Push), only on days you have not written yet.
+- Export everything as a ZIP (JSON, Markdown per day, photos) and import it again.
+- Translatable interface (English is the base). The app follows each user's language setting.
 
-## 動作環境
+## Privacy
 
-- WordPress 6.6 以上、PHP 8.1 以上
-- HTTPS（Service Worker、通知、現在地の取得に必要）
-- PHP 拡張：`openssl`、`gmp` または `bcmath`（通知）、`zip`（書き出し・取り込み）、`imagick`（HEIC の写真。無くても JPEG / PNG / WebP は扱える）
-- サーバーの cron から5分ごとに `wp hibi send-reminders` を実行（リマインダー）
+- Entries are always stored as private posts. Other users never see them.
+- Photos live in a folder the web server does not serve. They are returned only after checking the login and the owner. Every photo is re-encoded, which removes location (GPS) data.
+- To require a login for the whole site, use a separate plugin such as [Takumi Private Gate](https://github.com/moriyama-dev/takumi-private-gate).
+- Entries are not encrypted.
 
-## リポジトリの構成
+## Requirements
+
+- WordPress 6.6 or later, PHP 8.1 or later
+- HTTPS (needed for the service worker, notifications and location)
+- PHP extensions: `openssl`, `gmp` or `bcmath` (notifications), `zip` (export and import), `imagick` (HEIC photos; JPEG, PNG and WebP work without it)
+- A server cron job that runs `wp takumi-journal send-reminders` every five minutes (reminders)
+
+## Installation
+
+This is a WordPress plugin, so it installs the same way on every operating system (macOS, Ubuntu, Windows).
+
+- **Once it is listed on WordPress.org (easiest, with automatic updates)**: in the admin screen, go to Plugins → Add New Plugin, search for `Takumi Private Journal`, install and activate it. Updates arrive through WordPress's normal updates, including automatic updates.
+- **To try it now**: run `bin/build.sh` in this repository and upload `dist-zip/takumi-private-journal-<version>.zip` from Plugins → Add New Plugin → Upload Plugin. Installed this way, it does not update automatically.
+- The optional theme is `dist-zip/takumi-private-journal-theme-<version>.zip`, uploaded from Appearance → Themes → Add New Theme → Upload Theme. The theme is not on WordPress.org.
+
+After activating, open `https://<your site>/journal/` to see today's page.
+
+## Repository layout
 
 ```
-plugin/          プラグイン hibi-journal
-  app/src/       アプリのソース（TypeScript + Preact + Vite）
-  assets/app/    ビルド済みのアプリ
-  vendor-prefixed/  web-push とその依存（名前空間を Hibi\Vendor に付け替え済み）
-theme/           テーマ hibi（トップページをアプリにするだけの薄いテーマ）
+plugin/          the plugin, takumi-private-journal
+  app/src/       app source (TypeScript + Preact + Vite)
+  assets/app/    the built app
+  vendor-prefixed/  web-push and its dependencies, moved under the TKJournal\Vendor namespace
+theme/           the theme, takumi-private-journal-theme (a thin theme that makes the app the front page)
 tests/php/       PHPUnit
 tests/e2e/       Playwright
-bin/             開発用スクリプト
-docs/            進捗の記録、本番への反映手順
+bin/             development scripts
+docs/            progress notes and deployment steps
 ```
 
-## 開発
+## Development
+
+You need Docker, Node.js, Composer (for PHPUnit; the `composer` Docker image also works) and Subversion (to fetch the WordPress test library).
 
 ```bash
 npm install
-composer install                 # リポジトリ直下：PHPUnit
-bin/prefix-vendor.sh             # プラグインの web-push を入れて名前空間を付け替える
+composer install                 # repository root: PHPUnit
+bin/prefix-vendor.sh             # install the plugin's web-push and prefix its namespace (only after changing composer.json)
 
 npm run build                    # plugin/app/src → plugin/assets/app
-npm run dev                      # 変更を監視してビルド
+npm run dev                      # rebuild on change
 ```
 
-`plugin/` と `theme/` を、開発用 WordPress の `wp-content/plugins/hibi-journal` と `wp-content/themes/hibi` にシンボリックリンクして使います。
-
-### テスト
+The development site runs in Docker (MySQL 8.0 and WordPress, listening on `127.0.0.1:18083` only).
 
 ```bash
-bin/install-wp-tests.sh          # WordPress のテスト環境を ~/.cache に用意（専用のテスト用 DB が必要）
-vendor/bin/phpunit               # PHPUnit
-
-npx playwright install chromium
-npx playwright test              # E2E（PC とスマホの画面サイズ）
+bin/dev-site.sh up               # start the site, install and activate the plugin and the theme
+bin/dev-site.sh deploy           # copy your changes in again (always before testing)
+bin/dev-site.sh wp <command>     # WP-CLI
+bin/dev-site.sh down             # remove the containers and volumes
 ```
 
-接続先は環境変数 `HIBI_BASE_URL` で指定します（初期値は `http://localhost`）。例：`HIBI_BASE_URL=http://192.168.0.10 npx playwright test`
+### Tests
 
-E2E は、テーマ `hibi` が有効な開発用サイトに対して、専用のユーザー `hibi-e2e` で動き、終わったらそのユーザーごと消します。開発用サイトが http でも Service Worker を試せるよう、Chromium に安全な接続として扱う設定を渡しています。
+```bash
+bin/dev-site.sh phpunit          # PHPUnit (uses a separate test database)
+npx playwright install chromium
+bin/dev-site.sh e2e              # end-to-end tests (desktop and phone sizes)
+bin/dev-site.sh check            # Plugin Check and debug.log
+```
+
+The end-to-end tests run against the development site with the theme `takumi-private-journal-theme` active, as a dedicated user `tkjournal-e2e` that is deleted afterwards together with everything it wrote. Chromium is told to treat the http development site as secure, so the service worker can be tested.
 
 ### WP-CLI
 
 ```bash
-wp hibi seed --days=3000         # テスト用ユーザー hibi-seed に日記を生成
-wp hibi seed --clean             # そのユーザーと日記を削除
-wp hibi export --user=<ログイン名> --file=journal.zip
-wp hibi import journal.zip --user=<ログイン名>
-wp hibi send-reminders           # 時刻を過ぎた未記入のユーザーに通知
+wp takumi-journal seed --days=3000         # write test entries for the user tkjournal-seed
+wp takumi-journal seed --clean             # delete that user and its entries
+wp takumi-journal export --user=<login> --file=journal.zip
+wp takumi-journal import journal.zip --user=<login>
+wp takumi-journal send-reminders           # notify users who have not written by their reminder time
 ```
 
-### 配布用の zip
+### Distribution ZIPs
 
 ```bash
-bin/build.sh                     # dist-zip/ にプラグインとテーマの zip を作る
+bin/build.sh                     # build the plugin and theme ZIPs into dist-zip/
 ```
 
-## ライセンス
+## License
 
-GPLv2 以降。同梱しているライブラリのライセンスは `plugin/vendor` と `theme/readme.txt` を参照してください。
+GPLv2 or later. For the licences of the bundled libraries, see `plugin/vendor-prefixed` and `theme/readme.txt`.

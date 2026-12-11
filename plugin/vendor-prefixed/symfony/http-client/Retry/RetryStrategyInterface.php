@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Retry;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Retry;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AsyncContext;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AsyncContext;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * @author Jérémy Derussé <jeremy@derusse.com>

@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math;
+namespace TKJournal\Vendor\Brick\Math;
 
-use Hibi\Vendor\Brick\Math\Exception\DivisionByZeroException;
-use Hibi\Vendor\Brick\Math\Exception\IntegerOverflowException;
-use Hibi\Vendor\Brick\Math\Exception\MathException;
-use Hibi\Vendor\Brick\Math\Exception\NegativeNumberException;
-use Hibi\Vendor\Brick\Math\Exception\NumberFormatException;
-use Hibi\Vendor\Brick\Math\Internal\Calculator;
+use TKJournal\Vendor\Brick\Math\Exception\DivisionByZeroException;
+use TKJournal\Vendor\Brick\Math\Exception\IntegerOverflowException;
+use TKJournal\Vendor\Brick\Math\Exception\MathException;
+use TKJournal\Vendor\Brick\Math\Exception\NegativeNumberException;
+use TKJournal\Vendor\Brick\Math\Exception\NumberFormatException;
+use TKJournal\Vendor\Brick\Math\Internal\Calculator;
 use Override;
 
 /**

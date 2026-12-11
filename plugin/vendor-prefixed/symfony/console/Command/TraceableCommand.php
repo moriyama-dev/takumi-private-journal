@@ -9,17 +9,17 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Command;
+namespace TKJournal\Vendor\Symfony\Component\Console\Command;
 
-use Hibi\Vendor\Symfony\Component\Console\Application;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionInput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
-use Hibi\Vendor\Symfony\Component\Console\Helper\HelperInterface;
-use Hibi\Vendor\Symfony\Component\Console\Helper\HelperSet;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputDefinition;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Application;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionInput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\HelperInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\HelperSet;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputDefinition;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Stopwatch\Stopwatch;
 
 /**

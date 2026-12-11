@@ -1,8 +1,8 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
-use Hibi\Vendor\GuzzleHttp\Psr7;
+use TKJournal\Vendor\GuzzleHttp\Psr7;
 
 /**
  * Resolves proxy configuration from the process environment with the same

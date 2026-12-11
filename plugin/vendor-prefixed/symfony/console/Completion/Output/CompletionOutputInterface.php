@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Completion\Output;
+namespace TKJournal\Vendor\Symfony\Component\Console\Completion\Output;
 
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * Transforms the {@see CompletionSuggestions} object into output readable by the shell completion.

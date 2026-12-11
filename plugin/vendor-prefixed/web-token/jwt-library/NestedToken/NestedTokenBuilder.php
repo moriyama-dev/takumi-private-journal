@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\NestedToken;
+namespace TKJournal\Vendor\Jose\Component\NestedToken;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Encryption\JWEBuilder;
-use Hibi\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManager;
-use Hibi\Vendor\Jose\Component\Signature\JWSBuilder;
-use Hibi\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManager;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Encryption\JWEBuilder;
+use TKJournal\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManager;
+use TKJournal\Vendor\Jose\Component\Signature\JWSBuilder;
+use TKJournal\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManager;
 use function array_key_exists;
 use function is_array;
 

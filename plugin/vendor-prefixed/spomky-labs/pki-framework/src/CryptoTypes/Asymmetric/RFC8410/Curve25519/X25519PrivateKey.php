@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519;
 
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\X25519AlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\X25519AlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKey;
 
 /**
  * Implements an intermediary object to store X25519 private key.

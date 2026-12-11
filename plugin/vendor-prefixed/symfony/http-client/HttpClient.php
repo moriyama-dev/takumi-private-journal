@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
 use Amp\Http\Client\Connection\ConnectionLimitingPool;
 use Amp\Promise;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * A factory to instantiate the best possible HTTP client for the runtime.

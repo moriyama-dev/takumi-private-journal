@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Output;
+namespace TKJournal\Vendor\Symfony\Component\Console\Output;
 
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
-use Hibi\Vendor\Symfony\Component\Console\Helper\Helper;
-use Hibi\Vendor\Symfony\Component\Console\Terminal;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\Helper;
+use TKJournal\Vendor\Symfony\Component\Console\Terminal;
 
 /**
  * @author Pierre du Plessis <pdples@gmail.com>

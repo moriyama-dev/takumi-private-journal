@@ -9,16 +9,16 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\DescriptorInterface;
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\JsonDescriptor;
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\MarkdownDescriptor;
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\ReStructuredTextDescriptor;
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\TextDescriptor;
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\XmlDescriptor;
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\DescriptorInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\JsonDescriptor;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\MarkdownDescriptor;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\ReStructuredTextDescriptor;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\TextDescriptor;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\XmlDescriptor;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * This class adds helper method to describe objects in various formats.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Promise;
+namespace TKJournal\Vendor\GuzzleHttp\Promise;
 
 final class Each
 {
@@ -91,7 +91,7 @@ final class Each
             return $iterable;
         }
 
-        hibi_vendor_trigger_deprecation(
+        tkjournal_vendor_trigger_deprecation(
             'guzzlehttp/promises',
             '2.5',
             'Passing a non-iterable to %s::%s() is deprecated; guzzlehttp/promises 3.0 will require an iterable.',

@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
 final class TransportSharing
 {

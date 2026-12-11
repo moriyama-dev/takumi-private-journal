@@ -9,16 +9,16 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Psr\Log\LoggerInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\DataChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\FirstChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\LastChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\Canary;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\ClientState;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\DataChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\FirstChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\LastChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\Canary;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\ClientState;
 
 /**
  * Implements common logic for transport-level response classes.

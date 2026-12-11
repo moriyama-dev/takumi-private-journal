@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Exception;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Exception;
 
 use RuntimeException;
 

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\NestedToken;
+namespace TKJournal\Vendor\Jose\Component\NestedToken;
 
-use Hibi\Vendor\Jose\Component\Encryption\JWEBuilderFactory;
-use Hibi\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManagerFactory;
-use Hibi\Vendor\Jose\Component\Signature\JWSBuilderFactory;
-use Hibi\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Encryption\JWEBuilderFactory;
+use TKJournal\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Signature\JWSBuilderFactory;
+use TKJournal\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManagerFactory;
 
 class NestedTokenBuilderFactory
 {

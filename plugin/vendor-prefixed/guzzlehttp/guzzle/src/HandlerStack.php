@@ -1,10 +1,10 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * Creates a composed Guzzle handler function by stacking middlewares on top of
@@ -181,7 +181,7 @@ class HandlerStack
     public function remove($remove): void
     {
         if (!is_string($remove) && !is_callable($remove)) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.4', 'Not passing a callable or string to %s::%s() is deprecated and will cause an error in 8.0.', __CLASS__, __FUNCTION__);
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.4', 'Not passing a callable or string to %s::%s() is deprecated and will cause an error in 8.0.', __CLASS__, __FUNCTION__);
         }
 
         $this->cached = null;

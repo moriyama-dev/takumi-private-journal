@@ -9,18 +9,18 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\OutgoingRequest;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\MockResponse;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\OutgoingRequest;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\MockResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
 use Symfony\Component\HttpKernel\HttpCache\HttpCache;
 use Symfony\Component\HttpKernel\HttpCache\StoreInterface;
 use Symfony\Component\HttpKernel\HttpClientKernel;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Adds caching on top of an HTTP client.

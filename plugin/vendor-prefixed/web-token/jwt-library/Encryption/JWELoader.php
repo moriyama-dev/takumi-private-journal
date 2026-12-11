@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption;
 
-use Hibi\Vendor\Jose\Component\Checker\HeaderCheckerManager;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
-use Hibi\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManager;
+use TKJournal\Vendor\Jose\Component\Checker\HeaderCheckerManager;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManager;
 use RuntimeException;
 use Throwable;
 

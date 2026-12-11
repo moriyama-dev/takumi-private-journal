@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
 use Amp\CancelledException;
 use Amp\Http\Client\DelegateHttpClient;
@@ -18,23 +18,23 @@ use Amp\Http\Client\PooledHttpClient;
 use Amp\Http\Client\Request;
 use Amp\Http\Tunnel\Http1TunnelConnector;
 use Amp\Promise;
-use Hibi\Vendor\Psr\Log\LoggerAwareInterface;
-use Hibi\Vendor\Psr\Log\LoggerAwareTrait;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\AmpClientState;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AmpResponse;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Psr\Log\LoggerAwareInterface;
+use TKJournal\Vendor\Psr\Log\LoggerAwareTrait;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\AmpClientState;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AmpResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 if (!interface_exists(DelegateHttpClient::class)) {
-    throw new \LogicException('You cannot use "Hibi\Vendor\Symfony\Component\HttpClient\AmpHttpClient" as the "amphp/http-client" package is not installed. Try running "composer require amphp/http-client:^4.2.1".');
+    throw new \LogicException('You cannot use "TKJournal\Vendor\Symfony\Component\HttpClient\AmpHttpClient" as the "amphp/http-client" package is not installed. Try running "composer require amphp/http-client:^4.2.1".');
 }
 
 if (!interface_exists(Promise::class)) {
-    throw new \LogicException('You cannot use "Hibi\Vendor\Symfony\Component\HttpClient\AmpHttpClient" as the installed "amphp/http-client" is not compatible with this version of "symfony/http-client". Try downgrading "amphp/http-client" to "^4.2.1".');
+    throw new \LogicException('You cannot use "TKJournal\Vendor\Symfony\Component\HttpClient\AmpHttpClient" as the installed "amphp/http-client" is not compatible with this version of "symfony/http-client". Try downgrading "amphp/http-client" to "^4.2.1".');
 }
 
 /**

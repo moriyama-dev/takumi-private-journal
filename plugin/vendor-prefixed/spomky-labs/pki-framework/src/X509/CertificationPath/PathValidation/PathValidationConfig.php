@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
 
 use function array_values;
 use DateTimeImmutable;
 use InvalidArgumentException;
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
 
 /**
  * Configuration for the certification path validation process.

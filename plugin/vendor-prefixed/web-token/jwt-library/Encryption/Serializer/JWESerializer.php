@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Serializer;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Serializer;
 
-use Hibi\Vendor\Jose\Component\Encryption\JWE;
+use TKJournal\Vendor\Jose\Component\Encryption\JWE;
 
 interface JWESerializer
 {

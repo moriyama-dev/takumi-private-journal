@@ -1,9 +1,9 @@
 <?php
 /**
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
-class Test_Hibi_Entries extends WP_UnitTestCase {
+class Test_TKJournal_Entries extends WP_UnitTestCase {
 
 	/**
 	 * @var int
@@ -17,11 +17,11 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 	}
 
 	private function save( $date, array $fields ) {
-		return Hibi_Entries::save( $this->user_id, $date, $fields );
+		return TKJournal_Entries::save( $this->user_id, $date, $fields );
 	}
 
 	public function test_missing_entry_is_not_an_error() {
-		$entry = Hibi_Entries::get( $this->user_id, '2026-10-14' );
+		$entry = TKJournal_Entries::get( $this->user_id, '2026-10-14' );
 		$this->assertFalse( $entry['exists'] );
 		$this->assertSame( 0, $entry['version'] );
 	}
@@ -48,7 +48,7 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 
 		$ids = get_posts(
 			array(
-				'post_type'   => Hibi_Entry_Type::POST_TYPE,
+				'post_type'   => TKJournal_Entry_Type::POST_TYPE,
 				'post_status' => 'any',
 				'author'      => $this->user_id,
 				'fields'      => 'ids',
@@ -74,11 +74,11 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 		);
 
 		$this->assertWPError( $result );
-		$this->assertSame( 'hibi_conflict', $result->get_error_code() );
+		$this->assertSame( 'tkjournal_conflict', $result->get_error_code() );
 		$data = $result->get_error_data();
 		$this->assertSame( 409, $data['status'] );
 		$this->assertSame( 'phone', $data['entry']['content'] );
-		$this->assertSame( 'phone', Hibi_Entries::get( $this->user_id, '2026-10-14' )['content'] );
+		$this->assertSame( 'phone', TKJournal_Entries::get( $this->user_id, '2026-10-14' )['content'] );
 	}
 
 	public function test_entry_is_always_private_and_dated_noon() {
@@ -89,7 +89,7 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 				'content'      => 'x',
 			)
 		);
-		$post = Hibi_Entries::find( $this->user_id, '2026-10-14' );
+		$post = TKJournal_Entries::find( $this->user_id, '2026-10-14' );
 		$this->assertSame( 'private', $post->post_status );
 		$this->assertSame( '2026-10-14 12:00:00', $post->post_date );
 
@@ -121,7 +121,7 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 		kses_init();
 		$this->assertNotFalse( has_filter( 'content_save_pre', 'wp_filter_post_kses' ) );
 
-		Hibi_Entries::save(
+		TKJournal_Entries::save(
 			$editor,
 			'2026-10-14',
 			array(
@@ -133,11 +133,11 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 	}
 
 	public function test_char_count_ignores_whitespace() {
-		$this->assertSame( 5, Hibi_Entries::char_count( " 今日は\n\t晴れ　 " ) );
+		$this->assertSame( 5, TKJournal_Entries::char_count( " 今日は\n\t晴れ　 " ) );
 	}
 
 	public function test_mood_tags_weather_location() {
-		Hibi_Settings::update( $this->user_id, array( 'location_enabled' => true ) );
+		TKJournal_Settings::update( $this->user_id, array( 'location_enabled' => true ) );
 
 		$entry = $this->save(
 			'2026-10-14',
@@ -194,13 +194,13 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 	}
 
 	public function test_invalid_mood_is_dropped() {
-		$this->assertNull( Hibi_Entries::sanitize_mood( 9 ) );
-		$this->assertNull( Hibi_Entries::sanitize_mood( 0 ) );
-		$this->assertSame( 3, Hibi_Entries::sanitize_mood( '3' ) );
+		$this->assertNull( TKJournal_Entries::sanitize_mood( 9 ) );
+		$this->assertNull( TKJournal_Entries::sanitize_mood( 0 ) );
+		$this->assertSame( 3, TKJournal_Entries::sanitize_mood( '3' ) );
 	}
 
 	private function revision_count( $date ) {
-		return count( wp_get_post_revisions( Hibi_Entries::find( $this->user_id, $date )->ID ) );
+		return count( wp_get_post_revisions( TKJournal_Entries::find( $this->user_id, $date )->ID ) );
 	}
 
 	public function test_revisions_are_thinned() {
@@ -246,8 +246,8 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 		$this->assertSame( 1, $this->revision_count( '2026-10-14' ) );
 
 		global $wpdb;
-		$revision_ids = wp_get_post_revisions( Hibi_Entries::find( $this->user_id, '2026-10-14' )->ID, array( 'fields' => 'ids' ) );
-		$old          = gmdate( 'Y-m-d H:i:s', time() - Hibi_Entries::REVISION_INTERVAL - 5 );
+		$revision_ids = wp_get_post_revisions( TKJournal_Entries::find( $this->user_id, '2026-10-14' )->ID, array( 'fields' => 'ids' ) );
+		$old          = gmdate( 'Y-m-d H:i:s', time() - TKJournal_Entries::REVISION_INTERVAL - 5 );
 		$wpdb->update(
 			$wpdb->posts,
 			array(
@@ -269,7 +269,7 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 	}
 
 	public function test_revisions_to_keep() {
-		$post_id = self::factory()->post->create( array( 'post_type' => Hibi_Entry_Type::POST_TYPE ) );
+		$post_id = self::factory()->post->create( array( 'post_type' => TKJournal_Entry_Type::POST_TYPE ) );
 		$this->assertSame( 50, wp_revisions_to_keep( get_post( $post_id ) ) );
 	}
 
@@ -283,9 +283,9 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 			)
 		);
 
-		$this->assertFalse( Hibi_Entries::get( $other, '2026-10-14' )['exists'] );
+		$this->assertFalse( TKJournal_Entries::get( $other, '2026-10-14' )['exists'] );
 
-		$theirs = Hibi_Entries::save(
+		$theirs = TKJournal_Entries::save(
 			$other,
 			'2026-10-14',
 			array(
@@ -294,6 +294,6 @@ class Test_Hibi_Entries extends WP_UnitTestCase {
 			)
 		);
 		$this->assertSame( 1, $theirs['version'] );
-		$this->assertSame( 'mine', Hibi_Entries::get( $this->user_id, '2026-10-14' )['content'] );
+		$this->assertSame( 'mine', TKJournal_Entries::get( $this->user_id, '2026-10-14' )['content'] );
 	}
 }

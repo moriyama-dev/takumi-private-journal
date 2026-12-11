@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep;
 
 use function preg_match;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception\StringPreparationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception\StringPreparationException;
 
 /**
  * Implements 'Prohibit' step of the Internationalized String Preparation as specified by RFC 4518.

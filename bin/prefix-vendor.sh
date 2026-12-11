@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Installs the plugin's PHP libraries and moves them under the Hibi\Vendor
+# Installs the plugin's PHP libraries and moves them under the TKJournal\Vendor
 # namespace in plugin/vendor-prefixed (Strauss), so another plugin bundling
 # the same libraries cannot clash. Run after changing plugin/composer.json.
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-TOOLS="${HOME}/.cache/hibi-tools"
+TOOLS="${HOME}/.cache/tkjournal-tools"
 STRAUSS="$TOOLS/strauss.phar"
 VERSION="0.31.1"
 

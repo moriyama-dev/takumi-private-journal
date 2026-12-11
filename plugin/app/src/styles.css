@@ -1,4 +1,4 @@
-/* Hibi app styles. Colours are CSS variables; no web fonts. */
+/* Takumi Private Journal app styles. Colours are CSS variables; no web fonts. */
 
 :root {
 	--bg: #f7f6f3;
@@ -1056,6 +1056,22 @@ a.cal-day:hover {
 .settings h2 {
 	margin: 0 0 4px;
 	font-size: 16px;
+}
+
+.feedback-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 20px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.feedback-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 14px;
 }
 
 .hint {

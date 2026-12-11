@@ -1,6 +1,6 @@
 <?php
 
 // Don't redefine the functions if included multiple times.
-if (!\function_exists('Hibi\Vendor\GuzzleHttp\describe_type')) {
+if (!\function_exists('TKJournal\Vendor\GuzzleHttp\describe_type')) {
     require __DIR__.'/functions.php';
 }

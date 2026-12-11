@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Question;
+namespace TKJournal\Vendor\Symfony\Component\Console\Question;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\LogicException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\LogicException;
 
 /**
  * Represents a Question.
@@ -178,7 +178,7 @@ class Question
     public function setAutocompleterCallback(?callable $callback = null): static
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         if ($this->hidden && null !== $callback) {
             throw new LogicException('A hidden question cannot use the autocompleter.');
@@ -197,7 +197,7 @@ class Question
     public function setValidator(?callable $validator = null): static
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         $this->validator = null === $validator ? null : $validator(...);
 

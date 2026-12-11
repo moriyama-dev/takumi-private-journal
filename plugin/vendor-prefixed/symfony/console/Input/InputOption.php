@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Input;
+namespace TKJournal\Vendor\Symfony\Component\Console\Input;
 
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionInput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Suggestion;
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\LogicException;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionInput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Suggestion;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\LogicException;
 
 /**
  * Represents a command line option.
@@ -184,7 +184,7 @@ class InputOption
     public function setDefault(string|bool|int|float|array|null $default = null)
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         if (self::VALUE_NONE === (self::VALUE_NONE & $this->mode) && null !== $default) {
             throw new LogicException('Cannot set a default value when using InputOption::VALUE_NONE mode.');

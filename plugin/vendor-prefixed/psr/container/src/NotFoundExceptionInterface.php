@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Container;
+namespace TKJournal\Vendor\Psr\Container;
 
 /**
  * No entry was found in the container.

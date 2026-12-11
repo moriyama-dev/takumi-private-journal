@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Console;
+namespace TKJournal\Vendor\Jose\Component\Console;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
 use function is_bool;
 
 abstract class GeneratorCommand extends ObjectOutputCommand

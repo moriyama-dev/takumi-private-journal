@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Formatter;
+namespace TKJournal\Vendor\Symfony\Component\Console\Formatter;
 
-use Hibi\Vendor\Symfony\Component\Console\Color;
+use TKJournal\Vendor\Symfony\Component\Console\Color;
 
 /**
  * Formatter style class for defining styles.
@@ -44,7 +44,7 @@ class OutputFormatterStyle implements OutputFormatterStyleInterface
     public function setForeground(?string $color = null)
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         $this->color = new Color($this->foreground = $color ?: '', $this->background, $this->options);
     }
@@ -55,7 +55,7 @@ class OutputFormatterStyle implements OutputFormatterStyleInterface
     public function setBackground(?string $color = null)
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         $this->color = new Color($this->foreground, $this->background = $color ?: '', $this->options);
     }

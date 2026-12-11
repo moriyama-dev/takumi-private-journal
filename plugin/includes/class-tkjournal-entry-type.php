@@ -2,15 +2,15 @@
 /**
  * Registers the journal entry post type, the tag taxonomy and their guards.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Entry_Type {
+class TKJournal_Entry_Type {
 
-	const POST_TYPE = 'hibi_entry';
-	const TAXONOMY  = 'hibi_tag';
+	const POST_TYPE = 'tkjournal_entry';
+	const TAXONOMY  = 'tkjournal_tag';
 
 	/**
 	 * Revisions kept per entry.
@@ -29,13 +29,13 @@ class Hibi_Entry_Type {
 			self::POST_TYPE,
 			array(
 				'labels'              => array(
-					'name'          => __( 'Journal Entries', 'hibi-journal' ),
-					'singular_name' => __( 'Journal Entry', 'hibi-journal' ),
-					'menu_name'     => __( 'Hibi Journal', 'hibi-journal' ),
-					'all_items'     => __( 'All Entries', 'hibi-journal' ),
-					'edit_item'     => __( 'Edit Entry', 'hibi-journal' ),
-					'search_items'  => __( 'Search Entries', 'hibi-journal' ),
-					'not_found'     => __( 'No entries found.', 'hibi-journal' ),
+					'name'          => __( 'Journal Entries', 'takumi-private-journal' ),
+					'singular_name' => __( 'Journal Entry', 'takumi-private-journal' ),
+					'menu_name'     => __( 'Takumi Private Journal', 'takumi-private-journal' ),
+					'all_items'     => __( 'All Entries', 'takumi-private-journal' ),
+					'edit_item'     => __( 'Edit Entry', 'takumi-private-journal' ),
+					'search_items'  => __( 'Search Entries', 'takumi-private-journal' ),
+					'not_found'     => __( 'No entries found.', 'takumi-private-journal' ),
 				),
 				'public'              => false,
 				'publicly_queryable'  => false,
@@ -61,8 +61,8 @@ class Hibi_Entry_Type {
 			self::POST_TYPE,
 			array(
 				'labels'            => array(
-					'name'          => __( 'Journal Tags', 'hibi-journal' ),
-					'singular_name' => __( 'Journal Tag', 'hibi-journal' ),
+					'name'          => __( 'Journal Tags', 'takumi-private-journal' ),
+					'singular_name' => __( 'Journal Tag', 'takumi-private-journal' ),
 				),
 				'public'            => false,
 				'publicly_queryable' => false,

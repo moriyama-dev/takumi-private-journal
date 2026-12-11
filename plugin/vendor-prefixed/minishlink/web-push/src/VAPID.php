@@ -11,15 +11,15 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Minishlink\WebPush;
+namespace TKJournal\Vendor\Minishlink\WebPush;
 
-use Hibi\Vendor\Base64Url\Base64Url;
-use Hibi\Vendor\Jose\Component\Core\AlgorithmManager;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use Hibi\Vendor\Jose\Component\Signature\Algorithm\ES256;
-use Hibi\Vendor\Jose\Component\Signature\JWSBuilder;
-use Hibi\Vendor\Jose\Component\Signature\Serializer\CompactSerializer;
+use TKJournal\Vendor\Base64Url\Base64Url;
+use TKJournal\Vendor\Jose\Component\Core\AlgorithmManager;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
+use TKJournal\Vendor\Jose\Component\Signature\Algorithm\ES256;
+use TKJournal\Vendor\Jose\Component\Signature\JWSBuilder;
+use TKJournal\Vendor\Jose\Component\Signature\Serializer\CompactSerializer;
 
 class VAPID
 {

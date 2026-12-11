@@ -23,6 +23,7 @@ export function SettingsView() {
 			<DaySection />
 			<InstallSection />
 			<DataSection />
+			<FeedbackSection />
 			<LogoutSection />
 		</div>
 	);
@@ -356,7 +357,7 @@ function DataSection() {
 			const blob = await api.exportZip();
 			const a = document.createElement( 'a' );
 			a.href = URL.createObjectURL( blob );
-			a.download = `hibi-${ boot.today }.zip`;
+			a.download = `tkjournal-${ boot.today }.zip`;
 			document.body.appendChild( a );
 			a.click();
 			a.remove();
@@ -405,6 +406,48 @@ function DataSection() {
 					{ message }
 				</p>
 			) }
+		</section>
+	);
+}
+
+const REPOSITORY = 'https://github.com/moriyama-dev/takumi-private-journal';
+
+/** A new GitHub issue with the environment filled in. Nothing from the journal goes into it. */
+function issueUrl( headings: string[] ): string {
+	const when = new Date().toLocaleString( 'sv-SE', { timeZone: 'America/Toronto' } );
+	const body = [
+		...headings.map( ( h ) => `### ${ h }\n\n` ),
+		'---',
+		`Version: ${ boot.version }`,
+		`Browser: ${ navigator.userAgent }`,
+		`Language: ${ boot.locale }`,
+		`Date: ${ when } (America/Toronto)`,
+	].join( '\n' );
+	return `${ REPOSITORY }/issues/new?body=${ encodeURIComponent( body ) }`;
+}
+
+function FeedbackSection() {
+	return (
+		<section class="setting">
+			<h2>{ t( 'settings.feedback' ) }</h2>
+			<ul class="feedback-links">
+				<li>
+					<a href={ issueUrl( [ t( 'feedback.what_happened' ), t( 'feedback.expected' ) ] ) } target="_blank" rel="noopener noreferrer">
+						{ t( 'settings.report_problem' ) }
+					</a>
+				</li>
+				<li>
+					<a href={ issueUrl( [ t( 'feedback.wish' ), t( 'feedback.why' ) ] ) } target="_blank" rel="noopener noreferrer">
+						{ t( 'settings.request_feature' ) }
+					</a>
+				</li>
+				<li>
+					<a href={ REPOSITORY } target="_blank" rel="noopener noreferrer">
+						GitHub
+					</a>
+				</li>
+			</ul>
+			<p class="hint">{ t( 'settings.feedback_hint' ) }</p>
 		</section>
 	);
 }

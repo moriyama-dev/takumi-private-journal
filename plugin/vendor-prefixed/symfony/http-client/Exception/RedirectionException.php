@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Exception;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Exception;
 
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
 
 /**
  * Represents a 3xx response.

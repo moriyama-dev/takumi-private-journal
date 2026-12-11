@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console;
+namespace TKJournal\Vendor\Symfony\Component\Console;
 
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleCommandEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleSignalEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleCommandEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleSignalEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent;
 
 /**
  * Contains all events dispatched by an Application.
@@ -28,7 +28,7 @@ final class ConsoleEvents
      * executed by the console. It also allows you to modify the command, input and output
      * before they are handed to the command.
      *
-     * @Event("Hibi\Vendor\Symfony\Component\Console\Event\ConsoleCommandEvent")
+     * @Event("TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleCommandEvent")
      */
     public const COMMAND = 'console.command';
 
@@ -36,7 +36,7 @@ final class ConsoleEvents
      * The SIGNAL event allows you to perform some actions
      * after the command execution was interrupted.
      *
-     * @Event("Hibi\Vendor\Symfony\Component\Console\Event\ConsoleSignalEvent")
+     * @Event("TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleSignalEvent")
      */
     public const SIGNAL = 'console.signal';
 
@@ -44,7 +44,7 @@ final class ConsoleEvents
      * The TERMINATE event allows you to attach listeners after a command is
      * executed by the console.
      *
-     * @Event("Hibi\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent")
+     * @Event("TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent")
      */
     public const TERMINATE = 'console.terminate';
 
@@ -54,7 +54,7 @@ final class ConsoleEvents
      * This event allows you to deal with the exception/error or
      * to modify the thrown exception.
      *
-     * @Event("Hibi\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent")
+     * @Event("TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent")
      */
     public const ERROR = 'console.error';
 

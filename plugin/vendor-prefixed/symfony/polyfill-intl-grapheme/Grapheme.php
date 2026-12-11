@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Polyfill\Intl\Grapheme;
+namespace TKJournal\Vendor\Symfony\Polyfill\Intl\Grapheme;
 
 \define('SYMFONY_GRAPHEME_CLUSTER_RX', ((float) \PCRE_VERSION >= 10.44) ? '\X' : Grapheme::GRAPHEME_CLUSTER_RX);
 
@@ -52,7 +52,7 @@ final class Grapheme
     // indexed by the $mode argument of grapheme_position()
     private const POSITION_FUNCTIONS = ['grapheme_strpos', 'grapheme_stripos', 'grapheme_strrpos', 'grapheme_strripos'];
 
-    public static function grapheme_extract($s, $size, $type = \HIBI_VENDOR_GRAPHEME_EXTR_COUNT, $start = 0, &$next = 0)
+    public static function grapheme_extract($s, $size, $type = \TKJOURNAL_VENDOR_GRAPHEME_EXTR_COUNT, $start = 0, &$next = 0)
     {
         if (0 > $start) {
             $start = \strlen($s) + $start;
@@ -76,7 +76,7 @@ final class Grapheme
         $type = (int) $type;
         $start = (int) $start;
 
-        if (\HIBI_VENDOR_GRAPHEME_EXTR_COUNT !== $type && \HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES !== $type && \HIBI_VENDOR_GRAPHEME_EXTR_MAXCHARS !== $type) {
+        if (\TKJOURNAL_VENDOR_GRAPHEME_EXTR_COUNT !== $type && \TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES !== $type && \TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXCHARS !== $type) {
             if (80000 > \PHP_VERSION_ID) {
                 return false;
             }
@@ -103,9 +103,9 @@ final class Grapheme
         $ret = '';
 
         do {
-            if (\HIBI_VENDOR_GRAPHEME_EXTR_COUNT === $type) {
+            if (\TKJOURNAL_VENDOR_GRAPHEME_EXTR_COUNT === $type) {
                 --$size;
-            } elseif (\HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES === $type) {
+            } elseif (\TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES === $type) {
                 $size -= \strlen($s[$i]);
             } else {
                 $size -= iconv_strlen($s[$i], 'UTF-8//IGNORE');
@@ -368,7 +368,7 @@ final class Grapheme
             // Use the same case folding mode as mbstring does for mb_stripos().
             // Stick to SIMPLE case folding to avoid changing the length of the string, which
             // might result in offsets being shifted.
-            $mode = \defined('MB_CASE_FOLD_SIMPLE') ? \MB_CASE_FOLD_SIMPLE : \HIBI_VENDOR_MB_CASE_LOWER;
+            $mode = \defined('MB_CASE_FOLD_SIMPLE') ? \MB_CASE_FOLD_SIMPLE : \TKJOURNAL_VENDOR_MB_CASE_LOWER;
             $s = mb_convert_case($s, $mode, 'UTF-8');
             $needle = mb_convert_case($needle, $mode, 'UTF-8');
 

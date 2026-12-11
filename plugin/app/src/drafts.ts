@@ -13,12 +13,12 @@ export interface Draft {
 }
 
 const STORE = 'drafts';
-let dbName = 'hibi';
+let dbName = 'tkjournal';
 let opening: Promise<IDBDatabase> | null = null;
 
 /** One database per user, so two people on one device never mix drafts. */
 export function configureDrafts( userId: number ): void {
-	dbName = `hibi-${ userId }`;
+	dbName = `tkjournal-${ userId }`;
 }
 
 function open(): Promise<IDBDatabase> {

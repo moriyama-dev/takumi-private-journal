@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
 
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Name;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraints\GeneralSubtrees;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy\PolicyNode;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy\PolicyTree;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Name;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\NameConstraints\GeneralSubtrees;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy\PolicyNode;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy\PolicyTree;
 
 /**
  * State class for the certification path validation process.

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Serializer;
+namespace TKJournal\Vendor\Jose\Component\Signature\Serializer;
 
-use Hibi\Vendor\Jose\Component\Signature\JWS;
+use TKJournal\Vendor\Jose\Component\Signature\JWS;
 
 interface JWSSerializer
 {

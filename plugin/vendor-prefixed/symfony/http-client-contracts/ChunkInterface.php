@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\HttpClient;
+namespace TKJournal\Vendor\Symfony\Contracts\HttpClient;
 
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * The interface of chunks returned by ResponseStreamInterface::current().

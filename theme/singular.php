@@ -3,7 +3,7 @@
  * Ordinary posts and pages that are not part of the app, shown plainly so
  * existing content on the site stays readable.
  *
- * @package Hibi
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,10 +15,10 @@ defined( 'ABSPATH' ) || exit;
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php wp_head(); ?>
 </head>
-<body <?php body_class( 'hibi-content' ); ?>>
+<body <?php body_class( 'tkjournal-content' ); ?>>
 <?php wp_body_open(); ?>
-<main class="hibi-page">
-	<p><a href="<?php echo esc_url( class_exists( 'Hibi_App' ) ? Hibi_App::url() : home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to the journal', 'hibi' ); ?></a></p>
+<main class="tkjournal-page">
+	<p><a href="<?php echo esc_url( class_exists( 'TKJournal_App' ) ? TKJournal_App::url() : home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to the journal', 'takumi-private-journal-theme' ); ?></a></p>
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -29,7 +29,7 @@ defined( 'ABSPATH' ) || exit;
 			the_content();
 			wp_link_pages(
 				array(
-					'before' => '<nav class="page-links">' . esc_html__( 'Pages:', 'hibi' ),
+					'before' => '<nav class="page-links">' . esc_html__( 'Pages:', 'takumi-private-journal-theme' ),
 					'after'  => '</nav>',
 				)
 			);

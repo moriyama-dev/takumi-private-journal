@@ -9,20 +9,20 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\Psr\Log\LoggerAwareInterface;
-use Hibi\Vendor\Psr\Log\LoggerInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\CurlClientState;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\PushedResponse;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\CurlResponse;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Psr\Log\LoggerAwareInterface;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\CurlClientState;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\PushedResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\CurlResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\ResponseStream;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseStreamInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 /**
  * A performant implementation of the HttpClientInterface contracts based on the curl extension.
@@ -66,7 +66,7 @@ final class CurlHttpClient implements HttpClientInterface, LoggerAwareInterface,
     public function __construct(array $defaultOptions = [], int $maxHostConnections = 6, int $maxPendingPushes = 0)
     {
         if (!\extension_loaded('curl')) {
-            throw new \LogicException('You cannot use the "Hibi\Vendor\Symfony\Component\HttpClient\CurlHttpClient" as the "curl" extension is not installed.');
+            throw new \LogicException('You cannot use the "TKJournal\Vendor\Symfony\Component\HttpClient\CurlHttpClient" as the "curl" extension is not installed.');
         }
 
         $this->defaultOptions['buffer'] ??= self::shouldBuffer(...);

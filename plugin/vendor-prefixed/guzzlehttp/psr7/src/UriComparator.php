@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * Provides methods to determine if a modified URL should be considered cross-origin.

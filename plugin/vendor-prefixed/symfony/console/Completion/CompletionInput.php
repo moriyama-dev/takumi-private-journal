@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Completion;
+namespace TKJournal\Vendor\Symfony\Component\Console\Completion;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\RuntimeException;
-use Hibi\Vendor\Symfony\Component\Console\Input\ArgvInput;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputDefinition;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\Console\Input\ArgvInput;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputDefinition;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
 
 /**
  * An input specialized for shell completion.

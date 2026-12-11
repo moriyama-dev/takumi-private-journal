@@ -1,24 +1,24 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Cookie\CookieJar;
-use Hibi\Vendor\GuzzleHttp\Cookie\CookieJarInterface;
-use Hibi\Vendor\GuzzleHttp\Exception\GuzzleException;
-use Hibi\Vendor\GuzzleHttp\Exception\InvalidArgumentException;
-use Hibi\Vendor\GuzzleHttp\Handler\CurlShareHandleState;
-use Hibi\Vendor\GuzzleHttp\Handler\CurlVersion;
-use Hibi\Vendor\GuzzleHttp\Promise as P;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Cookie\CookieJar;
+use TKJournal\Vendor\GuzzleHttp\Cookie\CookieJarInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\GuzzleException;
+use TKJournal\Vendor\GuzzleHttp\Exception\InvalidArgumentException;
+use TKJournal\Vendor\GuzzleHttp\Handler\CurlShareHandleState;
+use TKJournal\Vendor\GuzzleHttp\Handler\CurlVersion;
+use TKJournal\Vendor\GuzzleHttp\Promise as P;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * @final
  */
-class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInterface
+class Client implements ClientInterface, \TKJournal\Vendor\Psr\Http\Client\ClientInterface
 {
     use ClientTrait;
 
@@ -45,7 +45,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
      * - handler: (callable) Function that transfers HTTP requests over the
      *   wire. The function is called with a Psr7\Http\Message\RequestInterface
      *   and array of transfer options, and must return a
-     *   Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface that is fulfilled with a
+     *   TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface that is fulfilled with a
      *   Psr7\Http\Message\ResponseInterface on success.
      *   If no handler is provided, a default handler will be created
      *   that enables all of the request options below by attaching all of the
@@ -133,7 +133,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
      */
     public function __call($method, $args)
     {
-        hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.1', '%s::%s() is deprecated and will be removed in 8.0.', __CLASS__, __FUNCTION__);
+        tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.1', '%s::%s() is deprecated and will be removed in 8.0.', __CLASS__, __FUNCTION__);
 
         if (\count($args) < 1) {
             throw new InvalidArgumentException('Magic request methods require a URI and optional options array');
@@ -213,7 +213,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
     {
         $normalizedMethod = Psr7\Utils::asciiToUpper($method);
         if ($method !== $normalizedMethod) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 '7.11',
                 'Passing a non-uppercase HTTP method to Client::requestAsync() is deprecated; guzzlehttp/guzzle 8.0 will preserve HTTP method casing. Pass an uppercase method explicitly if uppercase is required.'
@@ -260,7 +260,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
     {
         $normalizedMethod = Psr7\Utils::asciiToUpper($method);
         if ($method !== $normalizedMethod) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 '7.11',
                 'Passing a non-uppercase HTTP method to Client::request() is deprecated; guzzlehttp/guzzle 8.0 will preserve HTTP method casing. Pass an uppercase method explicitly if uppercase is required.'
@@ -604,7 +604,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
             return;
         }
 
-        hibi_vendor_trigger_deprecation(
+        tkjournal_vendor_trigger_deprecation(
             'guzzlehttp/guzzle',
             '7.12',
             'Passing the "handler" request option is deprecated; guzzlehttp/guzzle 8.0 will ignore request-level handlers. Configure the handler when creating the Client, or use a separate Client instance for requests that need a different handler.'
@@ -1070,7 +1070,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
      */
     private static function warnInvalidRequestOptionType(string $option, string $expected, $value, string $since = '7.11'): void
     {
-        hibi_vendor_trigger_deprecation(
+        tkjournal_vendor_trigger_deprecation(
             'guzzlehttp/guzzle',
             $since,
             'Passing %s to request option "%s" is deprecated; guzzlehttp/guzzle 8.0 requires %s.',
@@ -1095,11 +1095,11 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
         $protocolVersion = $request->getProtocolVersion();
 
         if ('' === $protocolVersion) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
 
             $request = Psr7\Utils::modifyRequest($request, ['version' => '1.1']);
         } elseif (!self::isProtocolVersionValid($protocolVersion)) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with a malformed protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject malformed protocol versions.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with a malformed protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject malformed protocol versions.');
         }
 
         /** @var HandlerStack $handler */
@@ -1198,7 +1198,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
                     $options['curl'][\CURLOPT_USERPWD] = "$value[0]:$value[1]";
                     break;
                 case 'ntlm':
-                    hibi_vendor_trigger_deprecation(
+                    tkjournal_vendor_trigger_deprecation(
                         'guzzlehttp/guzzle',
                         '7.12',
                         'Passing "ntlm" as the built-in auth type is deprecated; guzzlehttp/guzzle 8.0 will no longer apply NTLM through the "auth" request option. NTLM is also deprecated by curl/libcurl and may be unavailable in current or future libcurl builds. Avoid NTLM; if you must use it temporarily, configure cURL HTTP authentication options directly with a libcurl build that still supports NTLM.'
@@ -1320,7 +1320,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
         }
 
         if (\is_scalar($body)) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.12', 'Passing a non-string scalar to the "body" request option is deprecated; guzzlehttp/guzzle 8.0 will reject non-string scalar bodies.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.12', 'Passing a non-string scalar to the "body" request option is deprecated; guzzlehttp/guzzle 8.0 will reject non-string scalar bodies.');
 
             return Psr7\Utils::streamFor(self::stringifyScalar($body));
         }
@@ -1363,7 +1363,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
             if (\is_array($value)) {
                 $values[$key] = self::normalizeNonFiniteFloats($value, $option);
             } elseif (\is_float($value) && !\is_finite($value)) {
-                hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.12', 'Passing a non-finite float in the "%s" request option is deprecated; guzzlehttp/guzzle 8.0 will reject non-finite floats.', $option);
+                tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.12', 'Passing a non-finite float in the "%s" request option is deprecated; guzzlehttp/guzzle 8.0 will reject non-finite floats.', $option);
 
                 $values[$key] = \is_nan($value) ? 'NAN' : ($value > 0 ? 'INF' : '-INF');
             }
@@ -1378,7 +1378,7 @@ class Client implements ClientInterface, \Hibi\Vendor\Psr\Http\Client\ClientInte
     private static function normalizeProtocolVersion($version): string
     {
         if ('' === $version) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing an empty "version" request option is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing an empty "version" request option is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
 
             return '1.1';
         }

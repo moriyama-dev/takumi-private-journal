@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-use Hibi\Vendor\Symfony\Polyfill\Php80 as p;
+use TKJournal\Vendor\Symfony\Polyfill\Php80 as p;
 
 if (\PHP_VERSION_ID >= 80000) {
     return;
 }
 
-if (!defined('HIBI_VENDOR_FILTER_VALIDATE_BOOL') && defined('FILTER_VALIDATE_BOOLEAN')) {
-    define('HIBI_VENDOR_FILTER_VALIDATE_BOOL', \FILTER_VALIDATE_BOOLEAN);
+if (!defined('TKJOURNAL_VENDOR_FILTER_VALIDATE_BOOL') && defined('FILTER_VALIDATE_BOOLEAN')) {
+    define('TKJOURNAL_VENDOR_FILTER_VALIDATE_BOOL', \FILTER_VALIDATE_BOOLEAN);
 }
 
 if (!function_exists('fdiv')) {

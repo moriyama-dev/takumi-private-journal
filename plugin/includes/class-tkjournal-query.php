@@ -4,12 +4,12 @@
  *
  * Every query is limited to one author's private entries.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Query {
+class TKJournal_Query {
 
 	/**
 	 * Characters for each calendar dot size (1: short, 2: medium, 3: long).
@@ -48,7 +48,7 @@ class Hibi_Query {
 		global $wpdb;
 
 		$where  = array( 'p.post_type = %s', "p.post_status = 'private'", 'p.post_author = %d' );
-		$params = array( Hibi_Entry_Type::POST_TYPE, (int) $user_id );
+		$params = array( TKJournal_Entry_Type::POST_TYPE, (int) $user_id );
 		$joins  = '';
 
 		if ( ! empty( $args['from'] ) ) {
@@ -78,7 +78,7 @@ class Hibi_Query {
 			$joins   .= " INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = p.ID
 				INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.taxonomy = %s
 				INNER JOIN {$wpdb->terms} t ON t.term_id = tt.term_id AND t.name = %s";
-			$join_params = array( Hibi_Entry_Type::TAXONOMY, $args['tag'] );
+			$join_params = array( TKJournal_Entry_Type::TAXONOMY, $args['tag'] );
 		}
 		if ( empty( $args['include_empty'] ) ) {
 			$where[] = 'CAST(c.meta_value AS UNSIGNED) > 0 OR ph.photos > 0 OR m.meta_value IS NOT NULL';
@@ -92,9 +92,9 @@ class Hibi_Query {
 		$sql = "SELECT p.ID AS id, d.meta_value AS day, CAST(c.meta_value AS UNSIGNED) AS chars,
 				m.meta_value AS mood, COALESCE(ph.photos, 0) AS photos{$excerpt}
 			FROM {$wpdb->posts} p
-			INNER JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = '_hibi_date'
-			LEFT JOIN {$wpdb->postmeta} c ON c.post_id = p.ID AND c.meta_key = '_hibi_char_count'
-			LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_hibi_mood'
+			INNER JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = '_tkjournal_date'
+			LEFT JOIN {$wpdb->postmeta} c ON c.post_id = p.ID AND c.meta_key = '_tkjournal_char_count'
+			LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_tkjournal_mood'
 			LEFT JOIN (
 				SELECT post_parent, COUNT(*) AS photos FROM {$wpdb->posts}
 				WHERE post_type = 'attachment' AND post_author = %d
@@ -237,12 +237,12 @@ class Hibi_Query {
 			return array();
 		}
 		$ids = wp_list_pluck( $rows, 'id' );
-		update_object_term_cache( $ids, Hibi_Entry_Type::POST_TYPE );
-		$photos = Hibi_Photos::for_entries( $ids );
+		update_object_term_cache( $ids, TKJournal_Entry_Type::POST_TYPE );
+		$photos = TKJournal_Photos::for_entries( $ids );
 
 		$items = array();
 		foreach ( $rows as $row ) {
-			$terms   = get_the_terms( (int) $row->id, Hibi_Entry_Type::TAXONOMY );
+			$terms   = get_the_terms( (int) $row->id, TKJournal_Entry_Type::TAXONOMY );
 			$items[] = array(
 				'date'    => $row->day,
 				'mood'    => null === $row->mood ? null : (int) $row->mood,
@@ -290,8 +290,8 @@ class Hibi_Query {
 				GROUP BY t.term_id, t.name
 				ORDER BY uses DESC, t.name ASC
 				LIMIT 200",
-				Hibi_Entry_Type::TAXONOMY,
-				Hibi_Entry_Type::POST_TYPE,
+				TKJournal_Entry_Type::TAXONOMY,
+				TKJournal_Entry_Type::POST_TYPE,
 				(int) $user_id
 			)
 		);

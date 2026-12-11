@@ -9,15 +9,15 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Descriptor;
+namespace TKJournal\Vendor\Symfony\Component\Console\Descriptor;
 
-use Hibi\Vendor\Symfony\Component\Console\Application;
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputArgument;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputDefinition;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Application;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputDefinition;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * @author Jean-François Simon <jeanfrancois.simon@sensiolabs.com>

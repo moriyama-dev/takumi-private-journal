@@ -9,35 +9,35 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
 use Http\Discovery\Psr17Factory;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Nyholm\Psr7\Factory\Psr17Factory as NyholmPsr17Factory;
 use Nyholm\Psr7\Request;
 use Nyholm\Psr7\Uri;
-use Hibi\Vendor\Psr\Http\Client\ClientInterface;
-use Hibi\Vendor\Psr\Http\Client\NetworkExceptionInterface;
-use Hibi\Vendor\Psr\Http\Client\RequestExceptionInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UriFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\HttplugWaitLoop;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Psr\Http\Client\ClientInterface;
+use TKJournal\Vendor\Psr\Http\Client\NetworkExceptionInterface;
+use TKJournal\Vendor\Psr\Http\Client\RequestExceptionInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\HttplugWaitLoop;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 if (!interface_exists(ClientInterface::class)) {
-    throw new \LogicException('You cannot use the "Hibi\Vendor\Symfony\Component\HttpClient\Psr18Client" as the "psr/http-client" package is not installed. Try running "composer require php-http/discovery psr/http-client-implementation:*".');
+    throw new \LogicException('You cannot use the "TKJournal\Vendor\Symfony\Component\HttpClient\Psr18Client" as the "psr/http-client" package is not installed. Try running "composer require php-http/discovery psr/http-client-implementation:*".');
 }
 
 if (!interface_exists(RequestFactoryInterface::class)) {
-    throw new \LogicException('You cannot use the "Hibi\Vendor\Symfony\Component\HttpClient\Psr18Client" as the "psr/http-factory" package is not installed. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
+    throw new \LogicException('You cannot use the "TKJournal\Vendor\Symfony\Component\HttpClient\Psr18Client" as the "psr/http-factory" package is not installed. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
 }
 
 /**
@@ -65,7 +65,7 @@ final class Psr18Client implements ClientInterface, RequestFactoryInterface, Str
             } elseif (class_exists(NyholmPsr17Factory::class)) {
                 $psr17Factory = new NyholmPsr17Factory();
             } else {
-                throw new \LogicException('You cannot use the "Hibi\Vendor\Symfony\Component\HttpClient\Psr18Client" as no PSR-17 factories have been provided. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
+                throw new \LogicException('You cannot use the "TKJournal\Vendor\Symfony\Component\HttpClient\Psr18Client" as no PSR-17 factories have been provided. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
             }
 
             $responseFactory ??= $psr17Factory;

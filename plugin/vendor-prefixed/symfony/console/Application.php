@@ -9,52 +9,52 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console;
+namespace TKJournal\Vendor\Symfony\Component\Console;
 
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Command\CompleteCommand;
-use Hibi\Vendor\Symfony\Component\Console\Command\DumpCompletionCommand;
-use Hibi\Vendor\Symfony\Component\Console\Command\HelpCommand;
-use Hibi\Vendor\Symfony\Component\Console\Command\LazyCommand;
-use Hibi\Vendor\Symfony\Component\Console\Command\ListCommand;
-use Hibi\Vendor\Symfony\Component\Console\Command\SignalableCommandInterface;
-use Hibi\Vendor\Symfony\Component\Console\CommandLoader\CommandLoaderInterface;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionInput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Suggestion;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleCommandEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleSignalEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent;
-use Hibi\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Component\Console\Exception\LogicException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\NamespaceNotFoundException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\RuntimeException;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
-use Hibi\Vendor\Symfony\Component\Console\Helper\DebugFormatterHelper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\DescriptorHelper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\FormatterHelper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\Helper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\HelperSet;
-use Hibi\Vendor\Symfony\Component\Console\Helper\ProcessHelper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\QuestionHelper;
-use Hibi\Vendor\Symfony\Component\Console\Input\ArgvInput;
-use Hibi\Vendor\Symfony\Component\Console\Input\ArrayInput;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputArgument;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputAwareInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputDefinition;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutput;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\SignalRegistry\SignalRegistry;
-use Hibi\Vendor\Symfony\Component\Console\Style\SymfonyStyle;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Command\CompleteCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Command\DumpCompletionCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Command\HelpCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Command\LazyCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Command\ListCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Command\SignalableCommandInterface;
+use TKJournal\Vendor\Symfony\Component\Console\CommandLoader\CommandLoaderInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionInput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Suggestion;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleCommandEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleSignalEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\LogicException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\NamespaceNotFoundException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\DebugFormatterHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\DescriptorHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\FormatterHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\Helper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\HelperSet;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\ProcessHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\QuestionHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Input\ArgvInput;
+use TKJournal\Vendor\Symfony\Component\Console\Input\ArrayInput;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputAwareInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputDefinition;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\SignalRegistry\SignalRegistry;
+use TKJournal\Vendor\Symfony\Component\Console\Style\SymfonyStyle;
 use Symfony\Component\ErrorHandler\ErrorHandler;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface as ComponentEventDispatcherInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 /**
  * An Application is the container for a collection of commands.
@@ -1067,7 +1067,7 @@ class Application implements ResetInterface
                             $exitCode = $command->handleSignal($signal, $exitCode);
                             // BC layer for Symfony <= 5
                             if (null === $exitCode) {
-                                hibi_vendor_trigger_deprecation('symfony/console', '6.3', 'Not returning an exit code from "%s::handleSignal()" is deprecated, return "false" to keep the command running or "0" to exit successfully.', get_debug_type($command));
+                                tkjournal_vendor_trigger_deprecation('symfony/console', '6.3', 'Not returning an exit code from "%s::handleSignal()" is deprecated, return "false" to keep the command running or "0" to exit successfully.', get_debug_type($command));
                                 $exitCode = 0;
                             }
                         }
@@ -1090,7 +1090,7 @@ class Application implements ResetInterface
                     $exitCode = $command->handleSignal($signal);
                     // BC layer for Symfony <= 5
                     if (null === $exitCode) {
-                        hibi_vendor_trigger_deprecation('symfony/console', '6.3', 'Not returning an exit code from "%s::handleSignal()" is deprecated, return "false" to keep the command running or "0" to exit successfully.', get_debug_type($command));
+                        tkjournal_vendor_trigger_deprecation('symfony/console', '6.3', 'Not returning an exit code from "%s::handleSignal()" is deprecated, return "false" to keep the command running or "0" to exit successfully.', get_debug_type($command));
                         $exitCode = 0;
                     }
 

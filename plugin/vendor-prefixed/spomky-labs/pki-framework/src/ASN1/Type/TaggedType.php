@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ExplicitTagging;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitTagging;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ExplicitTagging;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitTagging;
 use UnexpectedValueException;
 
 /**

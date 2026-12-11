@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Signature;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Signature;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
 use function strval;
 
 /**

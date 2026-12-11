@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement;
 
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use RuntimeException;
 use function is_array;
 

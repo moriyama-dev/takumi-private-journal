@@ -1,12 +1,12 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Promise as P;
-use Hibi\Vendor\GuzzleHttp\Promise\EachPromise;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\GuzzleHttp\Promise\PromisorInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\GuzzleHttp\Promise as P;
+use TKJournal\Vendor\GuzzleHttp\Promise\EachPromise;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromisorInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
 
 /**
  * Sends an iterator of requests concurrently using a capped pool size.
@@ -52,7 +52,7 @@ class Pool implements PromisorInterface
         }
 
         if (!\is_iterable($requests)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 '7.11',
                 'Passing a non-iterable request collection to %s::__construct() or %s::batch() is deprecated; guzzlehttp/guzzle 8.0 will require an iterable.',

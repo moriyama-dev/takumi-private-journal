@@ -2,8 +2,8 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Hibi 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/moriyama-dev/hibi/issues\n"
+"Project-Id-Version: Takumi Private Journal Theme 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/moriyama-dev/takumi-private-journal/issues\n"
 "Last-Translator: Yoshiro Moriyama\n"
 "Language-Team: Japanese\n"
 "MIME-Version: 1.0\n"
@@ -14,22 +14,22 @@ msgstr ""
 "POT-Creation-Date: 2026-10-15T11:15:34+00:00\n"
 "PO-Revision-Date: 2026-10-15 00:00-0400\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: hibi\n"
+"X-Domain: takumi-private-journal-theme\n"
 
 #. Theme Name of the theme
 #: style.css
-msgid "Hibi"
-msgstr "Hibi"
+msgid "Takumi Private Journal Theme"
+msgstr "Takumi Private Journal Theme"
 
 #. Theme URI of the theme
 #: style.css
-msgid "https://github.com/moriyama-dev/hibi"
-msgstr "https://github.com/moriyama-dev/hibi"
+msgid "https://github.com/moriyama-dev/takumi-private-journal"
+msgstr "https://github.com/moriyama-dev/takumi-private-journal"
 
 #. Description of the theme
 #: style.css
-msgid "Makes the Hibi Journal app the front page of the site. Requires the Hibi Journal plugin."
-msgstr "Hibi Journal のアプリを、サイトのトップページにします。Hibi Journal プラグインが必要です。"
+msgid "Makes the Takumi Private Journal app the front page of the site. Requires the Takumi Private Journal plugin."
+msgstr "Takumi Private Journal のアプリを、サイトのトップページにします。Takumi Private Journal プラグインが必要です。"
 
 #. Author of the theme
 #: style.css
@@ -42,8 +42,8 @@ msgid "https://takumi.ca"
 msgstr "https://takumi.ca"
 
 #: index.php:23
-msgid "Please activate the Hibi Journal plugin."
-msgstr "Hibi Journal プラグインを有効にしてください。"
+msgid "Please activate the Takumi Private Journal plugin."
+msgstr "Takumi Private Journal プラグインを有効にしてください。"
 
 #: index.php:25
 msgid "Page not found"

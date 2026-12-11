@@ -2,30 +2,30 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric;
 
 use function in_array;
 use LogicException;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\ECPublicKeyAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\Attribute\OneAsymmetricKeyAttributes;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\Ed25519PrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\X25519PrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\Ed448PrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\X448PrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSAPrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSASSAPSSPrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Asymmetric\ECPublicKeyAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\Attribute\OneAsymmetricKeyAttributes;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\Ed25519PrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve25519\X25519PrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\Ed448PrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RFC8410\Curve448\X448PrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSAPrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSASSAPSSPrivateKey;
 use UnexpectedValueException;
 
 /**

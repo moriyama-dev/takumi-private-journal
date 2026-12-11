@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\Feature\PrintableStringValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\Feature\PrintableStringValue;
 
 /**
  * 'countryName' attribute value.

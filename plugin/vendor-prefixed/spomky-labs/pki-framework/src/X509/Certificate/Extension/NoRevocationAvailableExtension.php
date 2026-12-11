@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\NullType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\NullType;
 
 /**
  * Implements 'No Revocation Available' certificate extension.

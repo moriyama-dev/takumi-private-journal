@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Random;
+namespace TKJournal\Vendor\Random;
 
-use Hibi\Vendor\Symfony\Polyfill\Php82\NoDynamicProperties;
+use TKJournal\Vendor\Symfony\Polyfill\Php82\NoDynamicProperties;
 
 if (\PHP_VERSION_ID < 80200) {
     class RandomException extends \Exception

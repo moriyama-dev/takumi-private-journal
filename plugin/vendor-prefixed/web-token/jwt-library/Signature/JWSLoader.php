@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature;
+namespace TKJournal\Vendor\Jose\Component\Signature;
 
 use Exception;
-use Hibi\Vendor\Jose\Component\Checker\HeaderCheckerManager;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
-use Hibi\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManager;
+use TKJournal\Vendor\Jose\Component\Checker\HeaderCheckerManager;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManager;
 use Throwable;
 
 /**

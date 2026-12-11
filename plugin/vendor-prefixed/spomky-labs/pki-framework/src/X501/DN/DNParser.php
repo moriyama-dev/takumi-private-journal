@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\DN;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\DN;
 
 use function mb_strlen;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
 use function sprintf;
 use UnexpectedValueException;
 

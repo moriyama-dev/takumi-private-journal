@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Exception;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Exception;
 
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
 
 /**
  * Represents a 5xx response.

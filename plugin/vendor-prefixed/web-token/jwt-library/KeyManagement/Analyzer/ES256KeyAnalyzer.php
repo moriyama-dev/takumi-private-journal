@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement\Analyzer;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\Curve;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\NistCurve;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\Curve;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\NistCurve;
 
 final class ES256KeyAnalyzer extends ESKeyAnalyzer
 {

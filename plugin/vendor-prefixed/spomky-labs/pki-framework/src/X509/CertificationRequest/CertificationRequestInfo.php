@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationRequest;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationRequest;
 
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Name;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extensions;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationRequest\Attribute\ExtensionRequestValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Name;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extensions;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationRequest\Attribute\ExtensionRequestValue;
 use UnexpectedValueException;
 
 /**

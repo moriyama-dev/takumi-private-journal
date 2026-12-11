@@ -11,7 +11,7 @@ declare(strict_types=1);
  * of the MIT license.  See the LICENSE file for details.
  */
 
-namespace Hibi\Vendor\Base64Url;
+namespace TKJournal\Vendor\Base64Url;
 
 use function base64_decode;
 use function base64_encode;

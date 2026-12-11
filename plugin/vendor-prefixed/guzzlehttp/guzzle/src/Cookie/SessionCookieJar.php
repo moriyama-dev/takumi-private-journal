@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Cookie;
+namespace TKJournal\Vendor\GuzzleHttp\Cookie;
 
 /**
  * Persists cookies in the client session

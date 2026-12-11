@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule;
 
 /**
  * Base class for attribute matching rules.

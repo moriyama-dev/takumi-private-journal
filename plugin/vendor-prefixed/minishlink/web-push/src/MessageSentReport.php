@@ -4,10 +4,10 @@
  * @started: 03.09.2018 9:21
  */
 
-namespace Hibi\Vendor\Minishlink\WebPush;
+namespace TKJournal\Vendor\Minishlink\WebPush;
 
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * Standardized response from sending a message

@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Command;
+namespace TKJournal\Vendor\Symfony\Component\Console\Command;
 
-use Hibi\Vendor\Symfony\Component\Console\Descriptor\ApplicationDescription;
-use Hibi\Vendor\Symfony\Component\Console\Helper\DescriptorHelper;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputArgument;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Descriptor\ApplicationDescription;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\DescriptorHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * HelpCommand displays the help for a given command.

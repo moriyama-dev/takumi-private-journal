@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BMPString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\IA5String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\VisibleString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\StringType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BMPString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\IA5String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\VisibleString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\StringType;
 use Stringable;
 use UnexpectedValueException;
 

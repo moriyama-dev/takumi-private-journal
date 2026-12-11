@@ -1,6 +1,6 @@
 {
-	"name": "moriyama-dev/hibi",
-	"description": "Development tooling for the Hibi Journal plugin and the Hibi theme.",
+	"name": "moriyama-dev/takumi-private-journal",
+	"description": "Development tooling for the Takumi Private Journal plugin and the Takumi Private Journal theme.",
 	"license": "GPL-2.0-or-later",
 	"require-dev": {
 		"phpunit/phpunit": "^9.6",

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\RSAKey;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\RSACrypt;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\RSAKey;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\RSACrypt;
 use function is_string;
 
 final class RSA15 extends RSA

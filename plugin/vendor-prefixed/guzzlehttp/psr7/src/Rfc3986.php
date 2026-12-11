@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
 /**
  * @internal

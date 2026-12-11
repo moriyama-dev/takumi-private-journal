@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Feature;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Feature;
 
 use DateTimeImmutable;
 use DateTimeZone;

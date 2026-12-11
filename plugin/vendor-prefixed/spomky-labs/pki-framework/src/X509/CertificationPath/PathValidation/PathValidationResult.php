@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation;
 
 use function count;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy\PolicyTree;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\AlgorithmIdentifierType;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy\PolicyTree;
 
 /**
  * Result of the path validation process.

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use function in_array;
 use function is_string;
 

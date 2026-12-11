@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Builds the distributable ZIPs into dist-zip/:
-#   hibi-journal-<version>.zip  the plugin (for WordPress.org)
-#   hibi-<version>.zip          the theme
+#   takumi-private-journal-<version>.zip  the plugin (for WordPress.org)
+#   takumi-private-journal-theme-<version>.zip  the theme
 #
 # Left out: dotfiles (Plugin Check rejects them, including vendor/**/.github),
 # tests, development files, and the plugin's .po/.mo (translate.wordpress.org
@@ -17,7 +17,7 @@ trap 'rm -rf "$WORK"' EXIT
 
 header() { grep -m1 -E "^[ \t*]*$2:" "$1" | sed -E "s/^[ \t*]*$2:[ \t]*//" | tr -d '\r'; }
 
-PLUGIN_VERSION="$(header "$ROOT/plugin/hibi-journal.php" 'Version')"
+PLUGIN_VERSION="$(header "$ROOT/plugin/takumi-private-journal.php" 'Version')"
 STABLE_TAG="$(header "$ROOT/plugin/readme.txt" 'Stable tag')"
 THEME_VERSION="$(header "$ROOT/theme/style.css" 'Version')"
 THEME_STABLE="$(header "$ROOT/theme/readme.txt" 'Stable tag')"
@@ -30,8 +30,8 @@ if [ "$THEME_VERSION" != "$THEME_STABLE" ]; then
 	echo "Theme Version ($THEME_VERSION) and readme.txt Stable tag ($THEME_STABLE) differ." >&2
 	exit 1
 fi
-if ! grep -q "define( 'HIBI_VERSION', '$PLUGIN_VERSION' );" "$ROOT/plugin/hibi-journal.php"; then
-	echo "HIBI_VERSION does not match the plugin header ($PLUGIN_VERSION)." >&2
+if ! grep -q "define( 'TKJOURNAL_VERSION', '$PLUGIN_VERSION' );" "$ROOT/plugin/takumi-private-journal.php"; then
+	echo "TKJOURNAL_VERSION does not match the plugin header ($PLUGIN_VERSION)." >&2
 	exit 1
 fi
 
@@ -50,9 +50,9 @@ copy() {
 	rsync -a --files-from="$WORK/files.txt" "$src/" "$dst/"
 }
 
-mkdir -p "$OUT" "$WORK/hibi-journal" "$WORK/hibi"
-copy "$ROOT/plugin" "$WORK/hibi-journal" '\.(po|mo)$|^composer\.lock$'
-copy "$ROOT/theme" "$WORK/hibi"
+mkdir -p "$OUT" "$WORK/takumi-private-journal" "$WORK/takumi-private-journal-theme"
+copy "$ROOT/plugin" "$WORK/takumi-private-journal" '\.(po|mo)$|^composer\.lock$'
+copy "$ROOT/theme" "$WORK/takumi-private-journal-theme"
 
 # Nothing hidden may slip through, at any depth.
 if find "$WORK" -name '.*' -not -path "$WORK" | grep -q .; then
@@ -61,7 +61,7 @@ if find "$WORK" -name '.*' -not -path "$WORK" | grep -q .; then
 	exit 1
 fi
 
-rm -f "$OUT/hibi-journal-$PLUGIN_VERSION.zip" "$OUT/hibi-$THEME_VERSION.zip"
+rm -f "$OUT/takumi-private-journal-$PLUGIN_VERSION.zip" "$OUT/takumi-private-journal-theme-$THEME_VERSION.zip"
 # Python's zipfile, so the build needs no extra package on the server.
 pack() {
 	python3 - "$WORK" "$1" "$2" <<'PY'
@@ -75,8 +75,8 @@ with zipfile.ZipFile(target, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
             z.write(path, os.path.relpath(path, work))
 PY
 }
-pack hibi-journal "$OUT/hibi-journal-$PLUGIN_VERSION.zip"
-pack hibi "$OUT/hibi-$THEME_VERSION.zip"
+pack takumi-private-journal "$OUT/takumi-private-journal-$PLUGIN_VERSION.zip"
+pack takumi-private-journal-theme "$OUT/takumi-private-journal-theme-$THEME_VERSION.zip"
 
-echo "$OUT/hibi-journal-$PLUGIN_VERSION.zip ($(du -h "$OUT/hibi-journal-$PLUGIN_VERSION.zip" | cut -f1))"
-echo "$OUT/hibi-$THEME_VERSION.zip ($(du -h "$OUT/hibi-$THEME_VERSION.zip" | cut -f1))"
+echo "$OUT/takumi-private-journal-$PLUGIN_VERSION.zip ($(du -h "$OUT/takumi-private-journal-$PLUGIN_VERSION.zip" | cut -f1))"
+echo "$OUT/takumi-private-journal-theme-$THEME_VERSION.zip ($(du -h "$OUT/takumi-private-journal-theme-$THEME_VERSION.zip" | cut -f1))"

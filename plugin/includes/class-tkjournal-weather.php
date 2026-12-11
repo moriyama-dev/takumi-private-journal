@@ -3,12 +3,12 @@
  * The day's weather from Open-Meteo (free, no API key), fetched by the
  * server so the browser never talks to a third party.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Weather {
+class TKJournal_Weather {
 
 	const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 	const ARCHIVE_URL  = 'https://archive-api.open-meteo.com/v1/archive';
@@ -30,10 +30,10 @@ class Hibi_Weather {
 		$lat = round( (float) $lat, 2 );
 		$lng = round( (float) $lng, 2 );
 		if ( $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180 ) {
-			return new WP_Error( 'hibi_weather_place', __( 'The location is invalid.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_weather_place', __( 'The location is invalid.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 
-		$key    = 'hibi_weather_' . md5( "{$lat},{$lng},{$date}" );
+		$key    = 'tkjournal_weather_' . md5( "{$lat},{$lng},{$date}" );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -56,18 +56,18 @@ class Hibi_Weather {
 			$url,
 			array(
 				'timeout'    => 8,
-				'user-agent' => 'HibiJournal/' . HIBI_VERSION . '; ' . home_url( '/' ),
+				'user-agent' => 'TakumiPrivateJournal/' . TKJOURNAL_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 		if ( is_wp_error( $response ) ) {
 			self::log( 'Open-Meteo request failed: ' . $response->get_error_message() );
-			return new WP_Error( 'hibi_weather_unavailable', __( 'The weather service could not be reached.', 'hibi-journal' ), array( 'status' => 502 ) );
+			return new WP_Error( 'tkjournal_weather_unavailable', __( 'The weather service could not be reached.', 'takumi-private-journal' ), array( 'status' => 502 ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$data = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		if ( 200 !== $code || ! isset( $data['daily']['weather_code'][0] ) ) {
 			self::log( sprintf( 'Open-Meteo returned HTTP %d for %s', $code, $date ) );
-			return new WP_Error( 'hibi_weather_unavailable', __( 'No weather is available for this day.', 'hibi-journal' ), array( 'status' => 502 ) );
+			return new WP_Error( 'tkjournal_weather_unavailable', __( 'No weather is available for this day.', 'takumi-private-journal' ), array( 'status' => 502 ) );
 		}
 
 		$weather_code = (int) $data['daily']['weather_code'][0];
@@ -94,7 +94,7 @@ class Hibi_Weather {
 		if ( mb_strlen( $name ) < 2 ) {
 			return array();
 		}
-		$key    = 'hibi_geo_' . md5( $name . '|' . $lang );
+		$key    = 'tkjournal_geo_' . md5( $name . '|' . $lang );
 		$cached = get_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached;
@@ -111,12 +111,12 @@ class Hibi_Weather {
 			),
 			array(
 				'timeout'    => 8,
-				'user-agent' => 'HibiJournal/' . HIBI_VERSION . '; ' . home_url( '/' ),
+				'user-agent' => 'TakumiPrivateJournal/' . TKJOURNAL_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
 			self::log( 'Open-Meteo geocoding failed: ' . ( is_wp_error( $response ) ? $response->get_error_message() : wp_remote_retrieve_response_code( $response ) ) );
-			return new WP_Error( 'hibi_weather_unavailable', __( 'The place search could not be reached.', 'hibi-journal' ), array( 'status' => 502 ) );
+			return new WP_Error( 'tkjournal_weather_unavailable', __( 'The place search could not be reached.', 'takumi-private-journal' ), array( 'status' => 502 ) );
 		}
 		$data   = json_decode( (string) wp_remote_retrieve_body( $response ), true );
 		$places = array();
@@ -141,30 +141,30 @@ class Hibi_Weather {
 	 */
 	public static function label( $code ) {
 		if ( 0 === $code ) {
-			return __( 'Clear', 'hibi-journal' );
+			return __( 'Clear', 'takumi-private-journal' );
 		}
 		if ( $code <= 2 ) {
-			return __( 'Partly cloudy', 'hibi-journal' );
+			return __( 'Partly cloudy', 'takumi-private-journal' );
 		}
 		if ( 3 === $code ) {
-			return __( 'Cloudy', 'hibi-journal' );
+			return __( 'Cloudy', 'takumi-private-journal' );
 		}
 		if ( $code <= 48 ) {
-			return __( 'Fog', 'hibi-journal' );
+			return __( 'Fog', 'takumi-private-journal' );
 		}
 		if ( $code <= 57 ) {
-			return __( 'Drizzle', 'hibi-journal' );
+			return __( 'Drizzle', 'takumi-private-journal' );
 		}
 		if ( $code <= 67 || ( $code >= 80 && $code <= 82 ) ) {
-			return __( 'Rain', 'hibi-journal' );
+			return __( 'Rain', 'takumi-private-journal' );
 		}
 		if ( $code <= 77 || 85 === $code || 86 === $code ) {
-			return __( 'Snow', 'hibi-journal' );
+			return __( 'Snow', 'takumi-private-journal' );
 		}
 		if ( $code >= 95 ) {
-			return __( 'Thunderstorm', 'hibi-journal' );
+			return __( 'Thunderstorm', 'takumi-private-journal' );
 		}
-		return __( 'Cloudy', 'hibi-journal' );
+		return __( 'Cloudy', 'takumi-private-journal' );
 	}
 
 	/**
@@ -172,7 +172,7 @@ class Hibi_Weather {
 	 */
 	private static function log( $message ) {
 		if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-			error_log( '[hibi-journal] ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug log only.
+			error_log( '[takumi-private-journal] ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug log only.
 		}
 	}
 }

@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
-use Hibi\Vendor\Psr\Container\ContainerInterface;
+use TKJournal\Vendor\Psr\Container\ContainerInterface;
 
 /**
  * A ServiceProviderInterface exposes the identifiers and the types of services provided by a container.
@@ -35,7 +35,7 @@ interface ServiceProviderInterface extends ContainerInterface
      *
      * Examples:
      *
-     *  * ['logger' => 'Hibi\Vendor\Psr\Log\LoggerInterface'] means the object provides a service named "logger" that implements Hibi\Vendor\Psr\Log\LoggerInterface
+     *  * ['logger' => 'TKJournal\Vendor\Psr\Log\LoggerInterface'] means the object provides a service named "logger" that implements TKJournal\Vendor\Psr\Log\LoggerInterface
      *  * ['foo' => '?'] means the container provides service name "foo" of unspecified type
      *  * ['bar' => '?Bar\Baz'] means the container provides a service "bar" of type Bar\Baz|null
      *

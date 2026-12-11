@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature;
+namespace TKJournal\Vendor\Jose\Component\Signature;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Algorithm;
-use Hibi\Vendor\Jose\Component\Core\AlgorithmManager;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
-use Hibi\Vendor\Jose\Component\Core\Util\KeyChecker;
-use Hibi\Vendor\Jose\Component\Signature\Algorithm\MacAlgorithm;
-use Hibi\Vendor\Jose\Component\Signature\Algorithm\SignatureAlgorithm;
+use TKJournal\Vendor\Jose\Component\Core\Algorithm;
+use TKJournal\Vendor\Jose\Component\Core\AlgorithmManager;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\Core\Util\KeyChecker;
+use TKJournal\Vendor\Jose\Component\Signature\Algorithm\MacAlgorithm;
+use TKJournal\Vendor\Jose\Component\Signature\Algorithm\SignatureAlgorithm;
 use LogicException;
 use RuntimeException;
 use function array_key_exists;

@@ -1,8 +1,8 @@
-=== Hibi Journal ===
+=== Takumi Private Journal ===
 Contributors: yoshiromoriyama
 Tags: journal, diary, private, writing, pwa
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -12,9 +12,9 @@ A private daily journal for WordPress: one page per day, autosave, offline writi
 
 == Description ==
 
-Hibi Journal adds a private journal to any WordPress site. Open yoursite.com/journal/ and today's page is ready to type: no editor screens, no publish button. It works with any theme, can be added to a phone's home screen, and keeps working offline.
+Takumi Private Journal adds a private journal to any WordPress site. Open yoursite.com/journal/ and today's page is ready to type: no editor screens, no publish button. It works with any theme, can be added to a phone's home screen, and keeps working offline.
 
-A theme that declares `add_theme_support( 'hibi-app' )` gives the journal the front page of the site instead of /journal/.
+A theme that declares `add_theme_support( 'tkjournal-app' )` gives the journal the front page of the site instead of /journal/.
 
 **What it does**
 
@@ -30,11 +30,11 @@ A theme that declares `add_theme_support( 'hibi-app' )` gives the journal the fr
 * Export everything as a ZIP (JSON, Markdown per day, photos) and import it again.
 * Installable as an app (PWA), with offline writing that is sent when the connection is back.
 * Japanese input friendly: autosave never interrupts an IME composition.
-* WP-CLI: `wp hibi export`, `wp hibi import`, `wp hibi send-reminders`.
+* WP-CLI: `wp takumi-journal export`, `wp takumi-journal import`, `wp takumi-journal send-reminders`.
 
 **Source code**
 
-The app's JavaScript in `assets/app/` is built from the TypeScript source included in the `app/` folder of this plugin (Preact and Vite). The PHP libraries in `vendor-prefixed/` are minishlink/web-push and its dependencies, moved under the `Hibi\Vendor` namespace with Strauss so they cannot clash with other plugins.
+The app's JavaScript in `assets/app/` is built from the TypeScript source included in the `app/` folder of this plugin (Preact and Vite). The PHP libraries in `vendor-prefixed/` are minishlink/web-push and its dependencies, moved under the `TKJournal\Vendor` namespace with Strauss so they cannot clash with other plugins.
 
 **Privacy**
 
@@ -51,13 +51,15 @@ The browser never contacts Open-Meteo directly. Open-Meteo terms: https://open-m
 
 Reminder notifications are delivered through the push service of the user's browser (for example Google Firebase Cloud Messaging for Chrome, Mozilla Push Service for Firefox, Apple Push Notification service for Safari). The notification text is encrypted end to end; the push service sees only the encrypted payload and the device address the browser created.
 
+The settings screen links to GitHub (https://github.com/moriyama-dev/takumi-private-journal) for reporting problems and requesting features. A link only opens GitHub's new issue page in the browser, with the plugin version, browser and language filled in; nothing is sent unless the user submits the issue there. GitHub terms: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service — privacy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+
 == Installation ==
 
 1. Install and activate the plugin.
 2. Open yoursite.com/journal/ and start writing. Logged-out visitors are sent to the login form first.
-3. Optional: to make the journal the front page, use a theme that declares `add_theme_support( 'hibi-app' )`.
+3. Optional: to make the journal the front page, use a theme that declares `add_theme_support( 'tkjournal-app' )`.
 4. For reminders, add a server cron job that runs every five minutes:
-   `*/5 * * * * wp --path=/path/to/wordpress hibi send-reminders --quiet`
+   `*/5 * * * * wp --path=/path/to/wordpress takumi-journal send-reminders --quiet`
    WP-Cron runs the same job as a backup.
 
 Reminders need the PHP extensions OpenSSL and either GMP or BCMath. HEIC photos need Imagick with HEIC support.
@@ -74,7 +76,7 @@ Nothing is deleted. Entries stay in the database as private posts, and photos st
 
 = Can I change the address /journal/? =
 
-Yes, with the `hibi_app_slug` filter, for example `add_filter( 'hibi_app_slug', fn() => 'diary' );`.
+Yes, with the `tkjournal_app_slug` filter, for example `add_filter( 'tkjournal_app_slug', fn() => 'diary' );`.
 
 = Can other people on the site see my journal? =
 
@@ -82,7 +84,7 @@ No. Each user has their own journal, and entries are private posts that only the
 
 = Can I move my journal to another site? =
 
-Yes. Download the ZIP from the settings screen (or run `wp hibi export`) and import it on the other site.
+Yes. Download the ZIP from the settings screen (or run `wp takumi-journal export`) and import it on the other site.
 
 == Credits ==
 

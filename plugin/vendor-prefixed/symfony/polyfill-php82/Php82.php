@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Polyfill\Php82;
+namespace TKJournal\Vendor\Symfony\Polyfill\Php82;
 
 /**
  * @author Alexander M. Turek <me@derrabus.de>

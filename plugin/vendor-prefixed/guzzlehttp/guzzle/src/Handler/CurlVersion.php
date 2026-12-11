@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
 /**
  * @internal

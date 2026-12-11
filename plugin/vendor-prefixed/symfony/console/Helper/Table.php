@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\RuntimeException;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\WrappableOutputFormatterInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\WrappableOutputFormatterInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * Provides helpers to display a table.

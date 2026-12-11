@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\Attribute;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\Attribute;
 
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection\SetOfAttributes;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection\SetOfAttributes;
 
 /**
  * Implements *OneAsymmetricKey*'s *Attribute* ASN.1 type.

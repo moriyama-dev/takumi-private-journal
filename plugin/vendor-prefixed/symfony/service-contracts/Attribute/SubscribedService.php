@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service\Attribute;
+namespace TKJournal\Vendor\Symfony\Contracts\Service\Attribute;
 
-use Hibi\Vendor\Symfony\Contracts\Service\ServiceMethodsSubscriberTrait;
-use Hibi\Vendor\Symfony\Contracts\Service\ServiceSubscriberInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ServiceMethodsSubscriberTrait;
+use TKJournal\Vendor\Symfony\Contracts\Service\ServiceSubscriberInterface;
 
 /**
  * For use as the return value for {@see ServiceSubscriberInterface}.

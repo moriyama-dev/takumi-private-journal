@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Command;
+namespace TKJournal\Vendor\Symfony\Component\Console\Command;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\LogicException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\LogicException;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\LockInterface;
 use Symfony\Component\Lock\Store\FlockStore;

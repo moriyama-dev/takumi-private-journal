@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Log;
+namespace TKJournal\Vendor\Psr\Log;
 
 /**
  * Describes a logger instance.
@@ -92,7 +92,7 @@ interface LoggerInterface
      * @param mixed $level
      * @param mixed[] $context
      *
-     * @throws \Hibi\Vendor\Psr\Log\InvalidArgumentException
+     * @throws \TKJournal\Vendor\Psr\Log\InvalidArgumentException
      */
     public function log($level, string|\Stringable $message, array $context = []): void;
 }

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component;
 
 use function array_key_exists;
-use Hibi\Vendor\Brick\Math\BigInteger;
-use Hibi\Vendor\Brick\Math\Exception\MathException;
+use TKJournal\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\Exception\MathException;
 use function func_num_args;
 use function mb_strlen;
 use function ord;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Feature\Encodable;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Util\BigInt;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Feature\Encodable;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Util\BigInt;
 use function sprintf;
 
 /**

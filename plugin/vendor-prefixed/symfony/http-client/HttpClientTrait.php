@@ -9,15 +9,15 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\Dechunker;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\StreamableInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\StreamWrapper;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\Dechunker;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\StreamableInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\StreamWrapper;
 use Symfony\Component\Mime\MimeTypes;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
 
 /**
  * Provides the common logic from writing HttpClientInterface implementations.

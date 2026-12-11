@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Input;
+namespace TKJournal\Vendor\Symfony\Component\Console\Input;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RuntimeException;
 
 /**
  * ArgvInput represents an input coming from the CLI arguments.

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature;
+namespace TKJournal\Vendor\Jose\Component\Signature;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Checker\TokenTypeSupport;
-use Hibi\Vendor\Jose\Component\Core\JWT;
+use TKJournal\Vendor\Jose\Component\Checker\TokenTypeSupport;
+use TKJournal\Vendor\Jose\Component\Core\JWT;
 
 final class JWSTokenSupport implements TokenTypeSupport
 {

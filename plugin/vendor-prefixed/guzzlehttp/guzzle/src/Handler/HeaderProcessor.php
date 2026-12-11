@@ -1,8 +1,8 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
-use Hibi\Vendor\GuzzleHttp\Utils;
+use TKJournal\Vendor\GuzzleHttp\Utils;
 
 /**
  * @internal

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption;
 
 use InvalidArgumentException;
 use function array_key_exists;

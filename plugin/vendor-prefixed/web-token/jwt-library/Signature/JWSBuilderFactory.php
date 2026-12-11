@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature;
+namespace TKJournal\Vendor\Jose\Component\Signature;
 
-use Hibi\Vendor\Jose\Component\Core\AlgorithmManagerFactory;
+use TKJournal\Vendor\Jose\Component\Core\AlgorithmManagerFactory;
 
 class JWSBuilderFactory
 {

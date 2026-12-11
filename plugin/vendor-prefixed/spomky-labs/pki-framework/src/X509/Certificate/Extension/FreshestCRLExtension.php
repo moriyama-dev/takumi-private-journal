@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension;
 
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\DistributionPoint\DistributionPoint;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\DistributionPoint\DistributionPoint;
 
 /**
  * Implements 'Freshest CRL' certificate extension.

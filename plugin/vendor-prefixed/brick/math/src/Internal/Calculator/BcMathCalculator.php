@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math\Internal\Calculator;
+namespace TKJournal\Vendor\Brick\Math\Internal\Calculator;
 
-use Hibi\Vendor\Brick\Math\Internal\Calculator;
+use TKJournal\Vendor\Brick\Math\Internal\Calculator;
 use Override;
 
 /**

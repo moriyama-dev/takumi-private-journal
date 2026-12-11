@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath;
 
 use ArrayIterator;
 use function count;
@@ -10,15 +10,15 @@ use Countable;
 use const E_USER_DEPRECATED;
 use IteratorAggregate;
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateBundle;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateChain;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathBuilding\CertificationPathBuilder;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationConfig;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationResult;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidator;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateBundle;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateChain;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathBuilding\CertificationPathBuilder;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationConfig;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationResult;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidator;
 
 /**
  * Implements certification path structure.

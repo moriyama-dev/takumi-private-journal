@@ -19,7 +19,7 @@ PROD_WP=""           # 本番の WordPress のディレクトリ（wp-config.php
 PROD_URL=""          # https:// から始まる本番のURL
 ```
 
-**Hibi の日記データは VM から持っていきません。** VM の DB にあるのはテスト用のデータだけです。本番では空の日記から始め、VM で書いた分があれば、書き出した ZIP を本番で取り込みます。
+**日記の日記データは VM から持っていきません。** VM の DB にあるのはテスト用のデータだけです。本番では空の日記から始め、VM で書いた分があれば、書き出した ZIP を本番で取り込みます。
 
 ## 1. 本番の前提を確かめる（読むだけ）
 
@@ -38,19 +38,19 @@ ssh "$PROD_SSH" "wp --path='$PROD_WP' plugin list --fields=name,status,version; 
 - `zip`（書き出し・取り込みに必要）
 - タイムゾーンが `America/Toronto`、パーマリンクが「基本」以外（`/%postname%/` など）
 - Takumi Private Gate が有効（サイト全体のログイン必須は Gate に任せている）
-- Takumi PWA は有効のままでよい。Hibi の Service Worker の範囲は `/journal/` だけで、その下ではブラウザが範囲の狭い Hibi のほうを使う。アプリのページはテーマの `wp_head` を通らないので、Takumi PWA の manifest も入り込まない（テーマ `hibi` でサイト全体を日記にする場合は、範囲が重なるので Takumi PWA を無効にする）
+- Takumi PWA は有効のままでよい。日記の Service Worker の範囲は `/journal/` だけで、その下ではブラウザが範囲の狭い 日記のほうを使う。アプリのページはテーマの `wp_head` を通らないので、Takumi PWA の manifest も入り込まない（テーマ `takumi-private-journal-theme` でサイト全体を日記にする場合は、範囲が重なるので Takumi PWA を無効にする）
 - サイトが HTTPS で開ける（Service Worker と通知に必須）
 
-既存のサイトなので、**テーマは切り替えません。** プラグインだけを入れると、日記アプリは `$PROD_URL/journal/` に開き、サイトの表側は今のテーマのまま変わりません。テーマ `hibi` は、サイト全体を日記にしたい場合にだけ使います。
+既存のサイトなので、**テーマは切り替えません。** プラグインだけを入れると、日記アプリは `$PROD_URL/journal/` に開き、サイトの表側は今のテーマのまま変わりません。テーマ `takumi-private-journal-theme` は、サイト全体を日記にしたい場合にだけ使います。
 
-wp.org で公開されたあとは、管理画面の「プラグイン → 新規追加」から `Hibi Journal` を検索して入れるのが基本です。下の 3. の zip での手順は、公開前に試す場合や、公開版より新しい版を入れる場合のものです。
+wp.org で公開されたあとは、管理画面の「プラグイン → 新規追加」から `Takumi Private Journal` を検索して入れるのが基本です。下の 3. の zip での手順は、公開前に試す場合や、公開版より新しい版を入れる場合のものです。
 
 ## 2. バックアップ（本番）
 
 ```bash
 STAMP=$(TZ=America/Toronto date +%Y%m%d-%H%M)
-ssh "$PROD_SSH" "mkdir -p ~/backups && wp --path='$PROD_WP' db export ~/backups/before-hibi-$STAMP.sql && chmod 600 ~/backups/before-hibi-$STAMP.sql"
-ssh "$PROD_SSH" "tar -czf ~/backups/before-hibi-$STAMP-wp-content.tgz -C '$PROD_WP' wp-content/plugins wp-content/themes"
+ssh "$PROD_SSH" "mkdir -p ~/backups && wp --path='$PROD_WP' db export ~/backups/before-tkjournal-$STAMP.sql && chmod 600 ~/backups/before-tkjournal-$STAMP.sql"
+ssh "$PROD_SSH" "tar -czf ~/backups/before-tkjournal-$STAMP-wp-content.tgz -C '$PROD_WP' wp-content/plugins wp-content/themes"
 ```
 
 `~/backups` はドキュメントルートの外にあり、Web から見えません。
@@ -60,29 +60,29 @@ ssh "$PROD_SSH" "tar -czf ~/backups/before-hibi-$STAMP-wp-content.tgz -C '$PROD_
 VM で zip を作ります。
 
 ```bash
-cd ~/projects/hibi && bin/build.sh
+cd ~/projects/takumi-private-journal && bin/build.sh
 ```
 
-`dist-zip/hibi-journal-<版>.zip` と `dist-zip/hibi-<版>.zip` ができます。送る方法は2つあります。
+`dist-zip/takumi-private-journal-<版>.zip` と `dist-zip/tkjournal-<版>.zip` ができます。送る方法は2つあります。
 
 - **管理画面からアップロード**（プラグイン → 新規追加 → アップロード、外観 → テーマ → 新規追加 → アップロード）。手元のブラウザで、画面を確かめながら操作します
 - **rsync**。必ず `--dry-run` で一覧を見てから本実行します。`--delete` は使いません
 
 ```bash
-cd ~/projects/hibi && rm -rf /tmp/hibi-deploy && mkdir /tmp/hibi-deploy && unzip -q dist-zip/hibi-journal-0.1.0.zip -d /tmp/hibi-deploy && unzip -q dist-zip/hibi-0.1.0.zip -d /tmp/hibi-deploy
-rsync -avz --dry-run /tmp/hibi-deploy/hibi-journal/ "$PROD_SSH:$PROD_WP/wp-content/plugins/hibi-journal/"
+cd ~/projects/takumi-private-journal && rm -rf /tmp/tkjournal-deploy && mkdir /tmp/tkjournal-deploy && unzip -q dist-zip/takumi-private-journal-0.1.0.zip -d /tmp/tkjournal-deploy && unzip -q dist-zip/takumi-private-journal-theme-0.1.0.zip -d /tmp/tkjournal-deploy
+rsync -avz --dry-run /tmp/tkjournal-deploy/takumi-private-journal/ "$PROD_SSH:$PROD_WP/wp-content/plugins/takumi-private-journal/"
 ```
 
-テーマ `hibi` は、既存のサイトには送りません。
+テーマ `takumi-private-journal-theme` は、既存のサイトには送りません。
 
 ## 4. 有効化と初期設定（本番）
 
 ```bash
-ssh "$PROD_SSH" "wp --path='$PROD_WP' plugin activate hibi-journal"
+ssh "$PROD_SSH" "wp --path='$PROD_WP' plugin activate takumi-private-journal"
 ssh "$PROD_SSH" "wp --path='$PROD_WP' rewrite flush"
 ```
 
-- プラグインを有効にすると、通知用の鍵（`hibi_vapid_keys`）が作られます
+- プラグインを有効にすると、通知用の鍵（`tkjournal_vapid_keys`）が作られます
 - 日記を書くユーザーの言語設定（プロフィール → 言語）を「日本語」にします。画面はこの設定に従います
 
 ## 5. cron（リマインダー）
@@ -90,7 +90,7 @@ ssh "$PROD_SSH" "wp --path='$PROD_WP' rewrite flush"
 Dreamhost のパネルの Cron Jobs で、5分ごとに次のコマンドを実行する設定を作ります。パネルは手元のブラウザで、画面を確かめながら操作します。
 
 ```
-wp --path=<PROD_WP の値> hibi send-reminders --quiet
+wp --path=<PROD_WP の値> takumi-journal send-reminders --quiet
 ```
 
 WP-Cron にも5分ごとの予備が登録されていますが、ログイン必須のサイトはアクセスが少なく、WP-Cron だけでは時刻どおりに動きません。
@@ -101,19 +101,19 @@ VM のシェルから行う確認：
 
 ```bash
 # 写真フォルダは直接開けない（403）
-curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/wp-content/uploads/hibi-private/index.php"
+curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/wp-content/uploads/tkjournal-private/index.php"
 # Service Worker と manifest は返る（200）
-curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/hibi-sw.js"
-curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/hibi-manifest.webmanifest"
+curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/tkjournal-sw.js"
+curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/tkjournal-manifest.webmanifest"
 # アプリ本体は未ログインならログイン画面へ（302）
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "$PROD_URL/journal/"
 # サイトのトップページは今のテーマのまま（200）
 curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/"
 # cron が動いた記録
-ssh "$PROD_SSH" "wp --path='$PROD_WP' cron event list --fields=hook,next_run_relative | grep hibi"
+ssh "$PROD_SSH" "wp --path='$PROD_WP' cron event list --fields=hook,next_run_relative | grep tkjournal"
 ```
 
-`hibi-private` の確認では、`uploads/hibi-private/` が最初の写真のアップロードで作られるので、写真を1枚上げてから確かめます。
+`tkjournal-private` の確認では、`uploads/tkjournal-private/` が最初の写真のアップロードで作られるので、写真を1枚上げてから確かめます。
 
 実機での確認（VM では HTTPS が無く、確かめていないもの）：
 
@@ -127,7 +127,7 @@ ssh "$PROD_SSH" "wp --path='$PROD_WP' cron event list --fields=hook,next_run_rel
 ## 7. 元に戻す
 
 ```bash
-ssh "$PROD_SSH" "wp --path='$PROD_WP' plugin deactivate hibi-journal"
+ssh "$PROD_SSH" "wp --path='$PROD_WP' plugin deactivate takumi-private-journal"
 ```
 
 テーマは切り替えていないので、戻すのはプラグインだけです。

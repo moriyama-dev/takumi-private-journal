@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep;
 
 use function in_array;
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\T61String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\T61String;
 use function sprintf;
 
 /**

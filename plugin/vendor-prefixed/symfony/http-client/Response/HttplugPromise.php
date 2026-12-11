@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\GuzzleHttp\Promise\Create;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface as GuzzlePromiseInterface;
+use TKJournal\Vendor\GuzzleHttp\Promise\Create;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface as GuzzlePromiseInterface;
 use Http\Promise\Promise as HttplugPromiseInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface as Psr7ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface as Psr7ResponseInterface;
 
 /**
  * @author Tobias Nyholm <tobias.nyholm@gmail.com>

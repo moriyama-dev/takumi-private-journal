@@ -1,19 +1,19 @@
 /*
-Theme Name:        Hibi
-Theme URI:         https://github.com/moriyama-dev/hibi
+Theme Name:        Takumi Private Journal Theme
+Theme URI:         https://github.com/moriyama-dev/takumi-private-journal
 Author:            Yoshiro Moriyama (Takumi Web Services)
 Author URI:        https://takumi.ca
-Description:       Makes the Hibi Journal app the front page of the site. Requires the Hibi Journal plugin.
+Description:       Makes the Takumi Private Journal app the front page of the site. Requires the Takumi Private Journal plugin.
 Version:           0.1.0
 Requires at least: 6.6
 Tested up to:      7.1
 Requires PHP:      8.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain:       hibi
+Text Domain:       takumi-private-journal-theme
 Domain Path:       /languages
 Tags:              one-column, translation-ready
 
-Hibi, Copyright 2026 Yoshiro Moriyama.
-Hibi is distributed under the terms of the GNU GPL v2 or later.
+Takumi Private Journal Theme, Copyright 2026 Yoshiro Moriyama.
+Takumi Private Journal Theme is distributed under the terms of the GNU GPL v2 or later.
 */

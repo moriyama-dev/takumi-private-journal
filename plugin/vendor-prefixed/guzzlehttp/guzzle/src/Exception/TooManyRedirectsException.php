@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Exception;
+namespace TKJournal\Vendor\GuzzleHttp\Exception;
 
 class TooManyRedirectsException extends RequestException
 {

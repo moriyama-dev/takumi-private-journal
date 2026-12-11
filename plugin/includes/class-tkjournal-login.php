@@ -1,15 +1,15 @@
 <?php
 /**
  * Login behaviour for the app: land on today's entry, stay logged in, no
- * admin bar. Applies only while the active theme declares "hibi-app", so
+ * admin bar. Applies only while the active theme declares "tkjournal-app", so
  * activating the plugin alone never changes how another site's theme works.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Login {
+class TKJournal_Login {
 
 	public static function init() {
 		add_filter( 'login_redirect', array( __CLASS__, 'login_redirect' ), 20, 3 );
@@ -22,7 +22,7 @@ class Hibi_Login {
 	 * @return bool
 	 */
 	public static function app_theme_active() {
-		return current_theme_supports( 'hibi-app' );
+		return current_theme_supports( 'tkjournal-app' );
 	}
 
 	/**
@@ -75,6 +75,6 @@ class Hibi_Login {
 		if ( ! self::app_theme_active() ) {
 			return;
 		}
-		wp_print_inline_script_tag( 'var hibiRemember=document.getElementById("rememberme");if(hibiRemember){hibiRemember.checked=true;}' );
+		wp_print_inline_script_tag( 'var tkjournalRemember=document.getElementById("rememberme");if(tkjournalRemember){tkjournalRemember.checked=true;}' );
 	}
 }

@@ -2,14 +2,14 @@
 /**
  * Per-user settings stored as JSON in user meta.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Settings {
+class TKJournal_Settings {
 
-	const META_KEY = 'hibi_settings';
+	const META_KEY = 'tkjournal_settings';
 
 	/**
 	 * Default values. Every key here is the full list of accepted keys.

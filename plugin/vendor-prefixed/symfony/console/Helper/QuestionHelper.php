@@ -9,23 +9,23 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
-use Hibi\Vendor\Symfony\Component\Console\Cursor;
-use Hibi\Vendor\Symfony\Component\Console\Exception\MissingInputException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\RuntimeException;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatterStyle;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\StreamableInputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Question\ChoiceQuestion;
-use Hibi\Vendor\Symfony\Component\Console\Question\Question;
-use Hibi\Vendor\Symfony\Component\Console\Terminal;
+use TKJournal\Vendor\Symfony\Component\Console\Cursor;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\MissingInputException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterStyle;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\StreamableInputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Question\ChoiceQuestion;
+use TKJournal\Vendor\Symfony\Component\Console\Question\Question;
+use TKJournal\Vendor\Symfony\Component\Console\Terminal;
 
-use function Hibi\Vendor\Symfony\Component\String\s;
+use function TKJournal\Vendor\Symfony\Component\String\s;
 
 /**
  * The QuestionHelper class provides helpers to interact with the user.

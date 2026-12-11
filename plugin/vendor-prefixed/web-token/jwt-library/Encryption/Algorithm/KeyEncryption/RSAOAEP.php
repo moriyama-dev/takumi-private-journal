@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\RSACrypt;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\RSACrypt;
 
 final class RSAOAEP extends RSA
 {

@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service\Test;
+namespace TKJournal\Vendor\Symfony\Contracts\Service\Test;
 
 /**
  * @deprecated since PHPUnit 9.6

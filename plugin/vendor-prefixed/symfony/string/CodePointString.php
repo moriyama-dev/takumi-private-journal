@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\String;
+namespace TKJournal\Vendor\Symfony\Component\String;
 
-use Hibi\Vendor\Symfony\Component\String\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Component\String\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\String\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\String\Exception\InvalidArgumentException;
 
 /**
  * Represents a string of Unicode code points encoded as UTF-8.

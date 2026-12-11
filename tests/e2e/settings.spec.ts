@@ -53,34 +53,43 @@ test( 'a question is offered on an empty day and can be turned off', async ( { p
 	await expect( page.getByLabel( '本文' ) ).toHaveValue( `> ${ question }\n\n` );
 	await expect( prompt ).toHaveCount( 0 );
 
-	php( `Hibi_Settings::update( ${ userId() }, array( 'prompts_enabled' => false ) ); echo '1';` );
+	php( `TKJournal_Settings::update( ${ userId() }, array( 'prompts_enabled' => false ) ); echo '1';` );
 	clearEntries();
 	await page.goto( '/' );
 	await page.getByLabel( '本文' ).waitFor();
 	await expect( prompt ).toHaveCount( 0 );
 } );
 
+// Python's zipfile instead of unzip, which many systems do not have.
+function zipList( file: string ): string {
+	return execFileSync( 'python3', [ '-I', '-c', 'import sys, zipfile; print("\\n".join(zipfile.ZipFile(sys.argv[1]).namelist()))', file ], { encoding: 'utf8' } );
+}
+
+function zipRead( file: string, name: string ): string {
+	return execFileSync( 'python3', [ '-I', '-c', 'import sys, zipfile; sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read(sys.argv[2]))', file, name ], { encoding: 'utf8' } );
+}
+
 test( 'export downloads every entry as JSON, Markdown and photos', async ( { page } ) => {
 	writeOnServer( shift( today(), -1 ), '昨日の日記 "引用"', { mood: 4, tags: [ '家族' ] } );
-	php( `Hibi_Photos::store( ${ userId() }, '${ shift( today(), -1 ) }', '${ resolve( import.meta.dirname, 'fixtures/gps.jpg' ) }' ) ? print '1' : print '0';` );
+	php( `TKJournal_Photos::store( ${ userId() }, '${ shift( today(), -1 ) }', '${ resolve( import.meta.dirname, 'fixtures/gps.jpg' ) }' ) ? print '1' : print '0';` );
 
 	await page.goto( '/settings/' );
 	const download = page.waitForEvent( 'download' );
 	await page.getByRole( 'button', { name: 'すべて書き出す（ZIP）' } ).click();
-	const file = join( mkdtempSync( join( tmpdir(), 'hibi-export-' ) ), 'export.zip' );
+	const file = join( mkdtempSync( join( tmpdir(), 'tkjournal-export-' ) ), 'export.zip' );
 	await ( await download ).saveAs( file );
 
-	const list = execFileSync( 'unzip', [ '-Z1', file ], { encoding: 'utf8' } );
+	const list = zipList( file );
 	const day = shift( today(), -1 );
 	expect( list ).toContain( 'entries.json' );
 	expect( list ).toContain( `markdown/${ day.slice( 0, 4 ) }/${ day }.md` );
 	expect( list ).toMatch( new RegExp( `photos/${ day }-\\d+\\.jpg` ) );
 
-	const json = JSON.parse( execFileSync( 'unzip', [ '-p', file, 'entries.json' ], { encoding: 'utf8' } ) );
+	const json = JSON.parse( zipRead( file, 'entries.json' ) );
 	expect( json.schema_version ).toBe( 1 );
 	expect( json.entries[ 0 ] ).toMatchObject( { date: day, content: '昨日の日記 "引用"', mood: 4, tags: [ '家族' ] } );
 
-	const md = execFileSync( 'unzip', [ '-p', file, `markdown/${ day.slice( 0, 4 ) }/${ day }.md` ], { encoding: 'utf8' } );
+	const md = zipRead( file, `markdown/${ day.slice( 0, 4 ) }/${ day }.md` );
 	expect( md ).toContain( `date: ${ day }` );
 	expect( md ).toContain( 'tags: ["家族"]' );
 	expect( md ).toContain( '昨日の日記 "引用"' );
@@ -90,7 +99,7 @@ test( 'import adds new days and skips days that already have an entry', async ( 
 	const a = shift( today(), -10 );
 	const b = shift( today(), -11 );
 	writeOnServer( a, 'もとからある' );
-	const file = join( mkdtempSync( join( tmpdir(), 'hibi-import-' ) ), 'entries.json' );
+	const file = join( mkdtempSync( join( tmpdir(), 'tkjournal-import-' ) ), 'entries.json' );
 	writeFileSync(
 		file,
 		JSON.stringify( {
@@ -103,7 +112,7 @@ test( 'import adds new days and skips days that already have an entry', async ( 
 	);
 
 	await page.goto( '/settings/' );
-	await page.getByLabel( 'Hibi の ZIP または JSON を取り込む' ).setInputFiles( file );
+	await page.getByLabel( '日記の ZIP または JSON を取り込む' ).setInputFiles( file );
 	await expect( page.locator( '.settings' ) ).toContainText( '1日分を取り込み、1日分を飛ばしました。' );
 	expect( serverEntry( a ).content ).toBe( 'もとからある' );
 	expect( serverEntry( b ) ).toMatchObject( { content: '取り込んだ', mood: 2, tags: [ '旅行' ] } );
@@ -122,4 +131,26 @@ test( 'log out', async ( { browser, baseURL } ) => {
 	await page.goto( '/' );
 	await expect( page ).toHaveURL( /wp-login\.php/ );
 	await context.close();
+} );
+
+test( 'feedback links open a filled-in GitHub issue without journal text', async ( { page } ) => {
+	await page.goto( '/settings/' );
+	const report = page.getByRole( 'link', { name: '問題を報告' } );
+	const request = page.getByRole( 'link', { name: '要望を伝える' } );
+	await expect( report ).toBeVisible();
+	await expect( request ).toBeVisible();
+	await expect( page.getByRole( 'link', { name: 'GitHub', exact: true } ) ).toHaveAttribute( 'href', 'https://github.com/moriyama-dev/takumi-private-journal' );
+
+	const reportUrl = new URL( ( await report.getAttribute( 'href' ) ) as string );
+	expect( reportUrl.origin + reportUrl.pathname ).toBe( 'https://github.com/moriyama-dev/takumi-private-journal/issues/new' );
+	const body = reportUrl.searchParams.get( 'body' ) ?? '';
+	expect( body ).toContain( '### 起きたこと' );
+	expect( body ).toMatch( /Version: \d+\.\d+\.\d+/ );
+	expect( body ).toContain( 'Language: ja' );
+	expect( body ).toContain( '(America/Toronto)' );
+
+	const wish = new URL( ( await request.getAttribute( 'href' ) ) as string ).searchParams.get( 'body' ) ?? '';
+	expect( wish ).toContain( '### してほしいこと' );
+	expect( wish ).toContain( '### それがあると何が楽になるか' );
+	await expect( report ).toHaveAttribute( 'target', '_blank' );
 } );

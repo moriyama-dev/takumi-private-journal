@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception;
 
 use UnexpectedValueException;
 

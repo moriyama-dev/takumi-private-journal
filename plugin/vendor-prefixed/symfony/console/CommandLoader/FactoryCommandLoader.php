@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\CommandLoader;
+namespace TKJournal\Vendor\Symfony\Component\Console\CommandLoader;
 
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
 
 /**
  * A simple command loader using factories to instantiate commands lazily.

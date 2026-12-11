@@ -1,5 +1,5 @@
 {
-    "name": "moriyama-dev/hibi-journal",
+    "name": "moriyama-dev/takumi-private-journal",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {
@@ -14,9 +14,9 @@
     "extra": {
         "strauss": {
             "target_directory": "vendor-prefixed",
-            "namespace_prefix": "Hibi\\Vendor\\",
-            "classmap_prefix": "Hibi_Vendor_",
-            "constant_prefix": "HIBI_VENDOR_",
+            "namespace_prefix": "TKJournal\\Vendor\\",
+            "classmap_prefix": "TKJournal_Vendor_",
+            "constant_prefix": "TKJOURNAL_VENDOR_",
             "packages": [
                 "minishlink/web-push"
             ],

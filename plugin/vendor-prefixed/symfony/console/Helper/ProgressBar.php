@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
-use Hibi\Vendor\Symfony\Component\Console\Cursor;
-use Hibi\Vendor\Symfony\Component\Console\Exception\LogicException;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Terminal;
+use TKJournal\Vendor\Symfony\Component\Console\Cursor;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\LogicException;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Terminal;
 
 /**
  * The ProgressBar provides helpers to display progress output.

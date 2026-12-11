@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\NestedToken;
+namespace TKJournal\Vendor\Jose\Component\NestedToken;
 
-use Hibi\Vendor\Jose\Component\Encryption\JWELoaderFactory;
-use Hibi\Vendor\Jose\Component\Signature\JWSLoaderFactory;
+use TKJournal\Vendor\Jose\Component\Encryption\JWELoaderFactory;
+use TKJournal\Vendor\Jose\Component\Signature\JWSLoaderFactory;
 
 class NestedTokenLoaderFactory
 {

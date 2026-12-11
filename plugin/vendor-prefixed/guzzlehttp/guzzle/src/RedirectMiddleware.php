@@ -1,14 +1,14 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Exception\BadResponseException;
-use Hibi\Vendor\GuzzleHttp\Exception\RequestException;
-use Hibi\Vendor\GuzzleHttp\Exception\TooManyRedirectsException;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\BadResponseException;
+use TKJournal\Vendor\GuzzleHttp\Exception\RequestException;
+use TKJournal\Vendor\GuzzleHttp\Exception\TooManyRedirectsException;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * Request redirect middleware.

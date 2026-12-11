@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
-use Hibi\Vendor\Jose\Component\Core\Algorithm;
-use Hibi\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Algorithm;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
 
 interface MacAlgorithm extends Algorithm
 {

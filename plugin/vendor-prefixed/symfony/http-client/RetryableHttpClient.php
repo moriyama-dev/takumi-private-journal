@@ -9,18 +9,18 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\Psr\Log\LoggerInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AsyncContext;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\AsyncResponse;
-use Hibi\Vendor\Symfony\Component\HttpClient\Retry\GenericRetryStrategy;
-use Hibi\Vendor\Symfony\Component\HttpClient\Retry\RetryStrategyInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AsyncContext;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\AsyncResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Retry\GenericRetryStrategy;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Retry\RetryStrategyInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Automatically retries failing HTTP requests.

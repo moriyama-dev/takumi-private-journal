@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Internal;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Internal;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\CurlResponse;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\CurlResponse;
 
 /**
  * A pushed response with its request headers.

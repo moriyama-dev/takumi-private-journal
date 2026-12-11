@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption;
 
-use Hibi\Vendor\Jose\Component\Checker\HeaderCheckerManagerFactory;
-use Hibi\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Checker\HeaderCheckerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManagerFactory;
 
 class JWELoaderFactory
 {

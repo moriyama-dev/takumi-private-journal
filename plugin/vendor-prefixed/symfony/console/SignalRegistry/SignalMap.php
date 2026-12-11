@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\SignalRegistry;
+namespace TKJournal\Vendor\Symfony\Component\Console\SignalRegistry;
 
 /**
  * @author Grégoire Pineau <lyrixx@lyrixx.info>

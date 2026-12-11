@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-use Hibi\Vendor\Symfony\Polyfill\Ctype as p;
+use TKJournal\Vendor\Symfony\Polyfill\Ctype as p;
 
 if (!function_exists('ctype_alnum')) {
     function ctype_alnum(mixed $text): bool { return p\Ctype::ctype_alnum($text); }

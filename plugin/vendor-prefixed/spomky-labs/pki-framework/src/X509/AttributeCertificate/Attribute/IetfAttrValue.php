@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
 
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\ObjectIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\ObjectIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
 use Stringable;
 use UnexpectedValueException;
 

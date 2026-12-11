@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
 
 use BadMethodCallException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\DN\DNParser;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\BinaryMatch;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\TranscodeStep;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\DN\DNParser;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\BinaryMatch;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\TranscodeStep;
 
 /**
  * Class to hold ASN.1 structure of an unimplemented attribute value.

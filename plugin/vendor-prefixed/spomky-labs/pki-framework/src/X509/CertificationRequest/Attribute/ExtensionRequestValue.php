@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationRequest\Attribute;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationRequest\Attribute;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\BinaryMatch;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extensions;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\BinaryMatch;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extensions;
 
 /**
  * Implements value for 'Extension request' attribute.

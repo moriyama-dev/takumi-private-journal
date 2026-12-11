@@ -1,22 +1,22 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
-use Hibi\Vendor\GuzzleHttp\Exception\ConnectException;
-use Hibi\Vendor\GuzzleHttp\Exception\RequestException;
-use Hibi\Vendor\GuzzleHttp\Exception\TransferException;
-use Hibi\Vendor\GuzzleHttp\Multiplexing;
-use Hibi\Vendor\GuzzleHttp\Promise as P;
-use Hibi\Vendor\GuzzleHttp\Promise\FulfilledPromise;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\GuzzleHttp\Psr7;
-use Hibi\Vendor\GuzzleHttp\TransferStats;
-use Hibi\Vendor\GuzzleHttp\TransportSharing;
-use Hibi\Vendor\GuzzleHttp\Utils;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\ConnectException;
+use TKJournal\Vendor\GuzzleHttp\Exception\RequestException;
+use TKJournal\Vendor\GuzzleHttp\Exception\TransferException;
+use TKJournal\Vendor\GuzzleHttp\Multiplexing;
+use TKJournal\Vendor\GuzzleHttp\Promise as P;
+use TKJournal\Vendor\GuzzleHttp\Promise\FulfilledPromise;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\GuzzleHttp\Psr7;
+use TKJournal\Vendor\GuzzleHttp\TransferStats;
+use TKJournal\Vendor\GuzzleHttp\TransportSharing;
+use TKJournal\Vendor\GuzzleHttp\Utils;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * HTTP handler that uses PHP's HTTP stream wrapper.
@@ -86,7 +86,7 @@ class StreamHandler
     {
         foreach ($options as $name => $_) {
             if (!isset(self::KNOWN_CONSTRUCTOR_OPTIONS[$name])) {
-                hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.14', \sprintf('The "%s" StreamHandler constructor option is unknown; guzzlehttp/guzzle 8.0 will reject unknown constructor options.', (string) $name));
+                tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.14', \sprintf('The "%s" StreamHandler constructor option is unknown; guzzlehttp/guzzle 8.0 will reject unknown constructor options.', (string) $name));
             }
         }
 
@@ -148,7 +148,7 @@ class StreamHandler
         $protocolVersion = $request->getProtocolVersion();
 
         if ('' === $protocolVersion) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
 
             $protocolVersion = '1.1';
             $request = Psr7\Utils::modifyRequest($request, ['version' => $protocolVersion]);
@@ -701,11 +701,11 @@ class StreamHandler
             && $options['curl'] !== []
             && !self::isCurlOptionGeneratedByAuth($options)
         ) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing the "curl" request option to the stream handler is deprecated; guzzlehttp/guzzle 8.0 will reject this option because the stream handler ignores cURL options.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing the "curl" request option to the stream handler is deprecated; guzzlehttp/guzzle 8.0 will reject this option because the stream handler ignores cURL options.');
         }
 
         if (\array_key_exists('expect', $options) && $options['expect'] !== false && $request->hasHeader('Expect')) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing the "expect" request option to the stream handler is deprecated when it adds an Expect header; guzzlehttp/guzzle 8.0 will reject this option because the stream handler does not support Expect: 100-Continue.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing the "expect" request option to the stream handler is deprecated when it adds an Expect header; guzzlehttp/guzzle 8.0 will reject this option because the stream handler does not support Expect: 100-Continue.');
         }
     }
 
@@ -723,7 +723,7 @@ class StreamHandler
                     continue;
                 }
 
-                hibi_vendor_trigger_deprecation(
+                tkjournal_vendor_trigger_deprecation(
                     'guzzlehttp/guzzle',
                     '7.12',
                     \sprintf(
@@ -744,7 +744,7 @@ class StreamHandler
             return;
         }
 
-        hibi_vendor_trigger_deprecation(
+        tkjournal_vendor_trigger_deprecation(
             'guzzlehttp/guzzle',
             '7.12',
             \sprintf(

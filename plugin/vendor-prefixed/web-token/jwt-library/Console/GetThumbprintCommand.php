@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Console;
+namespace TKJournal\Vendor\Jose\Component\Console;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
-use Hibi\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputArgument;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 use function is_array;
 use function is_string;
 

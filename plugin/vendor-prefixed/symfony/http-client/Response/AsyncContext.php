@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\DataChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\LastChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\DataChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\LastChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * A DTO to work with AsyncResponse.

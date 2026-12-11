@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Http\Message;
+namespace TKJournal\Vendor\Psr\Http\Message;
 
 /**
  * Representation of an outgoing, client-side request.

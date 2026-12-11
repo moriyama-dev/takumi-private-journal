@@ -2,20 +2,20 @@
 /**
  * Photos attached to entries.
  *
- * Files live in uploads/hibi-private/{user}/{YYYY}/{MM}/, a folder the web
+ * Files live in uploads/tkjournal-private/{user}/{YYYY}/{MM}/, a folder the web
  * server refuses to serve. They reach the browser only through
- * ?hibi_photo=<id>, after a login and ownership check. Every upload is
+ * ?tkjournal_photo=<id>, after a login and ownership check. Every upload is
  * re-encoded as JPEG, which drops EXIF data including GPS.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Photos {
+class TKJournal_Photos {
 
-	const DIR       = 'hibi-private';
-	const META      = '_hibi_photo';
+	const DIR       = 'tkjournal-private';
+	const META      = '_tkjournal_photo';
 	const MAX_EDGE  = 2560;
 	const QUALITY   = 85;
 	const MAX_BYTES = 30 * MB_IN_BYTES;
@@ -56,10 +56,10 @@ class Hibi_Photos {
 	public static function ensure_base_dir() {
 		$dir = self::base_dir();
 		if ( ! wp_mkdir_p( $dir ) ) {
-			return new WP_Error( 'hibi_photo_dir', __( 'The photo folder could not be created.', 'hibi-journal' ), array( 'status' => 500 ) );
+			return new WP_Error( 'tkjournal_photo_dir', __( 'The photo folder could not be created.', 'takumi-private-journal' ), array( 'status' => 500 ) );
 		}
 
-		$htaccess = "# Hibi Journal: photos are served only through WordPress after a login check.\n"
+		$htaccess = "# Takumi Private Journal: photos are served only through WordPress after a login check.\n"
 			. "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n"
 			. "<IfModule !mod_authz_core.c>\n\tOrder deny,allow\n\tDeny from all\n</IfModule>\n";
 
@@ -70,7 +70,7 @@ class Hibi_Photos {
 		foreach ( $files as $name => $contents ) {
 			$path = $dir . '/' . $name;
 			if ( ! file_exists( $path ) && false === file_put_contents( $path, $contents ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Small fixed file inside uploads; WP_Filesystem may need credentials during a REST request.
-				return new WP_Error( 'hibi_photo_dir', __( 'The photo folder could not be protected.', 'hibi-journal' ), array( 'status' => 500 ) );
+				return new WP_Error( 'tkjournal_photo_dir', __( 'The photo folder could not be protected.', 'takumi-private-journal' ), array( 'status' => 500 ) );
 			}
 		}
 		return true;
@@ -86,7 +86,7 @@ class Hibi_Photos {
 	 */
 	public static function upload( $user_id, $date, array $file ) {
 		if ( ! isset( $file['tmp_name'], $file['error'] ) || UPLOAD_ERR_OK !== (int) $file['error'] || ! is_uploaded_file( $file['tmp_name'] ) ) {
-			return new WP_Error( 'hibi_photo_upload', __( 'The photo could not be uploaded.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_photo_upload', __( 'The photo could not be uploaded.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 		return self::store( $user_id, $date, $file['tmp_name'], isset( $file['name'] ) ? (string) $file['name'] : '' );
 	}
@@ -102,12 +102,12 @@ class Hibi_Photos {
 	 */
 	public static function store( $user_id, $date, $source, $filename = '' ) {
 		if ( filesize( $source ) > min( self::MAX_BYTES, wp_max_upload_size() ) ) {
-			return new WP_Error( 'hibi_photo_too_large', __( 'The photo is too large.', 'hibi-journal' ), array( 'status' => 413 ) );
+			return new WP_Error( 'tkjournal_photo_too_large', __( 'The photo is too large.', 'takumi-private-journal' ), array( 'status' => 413 ) );
 		}
 
 		$mime = self::detect_mime( $source );
 		if ( ! in_array( $mime, self::ACCEPTED, true ) ) {
-			return new WP_Error( 'hibi_photo_type', __( 'This file type is not supported. Please choose a JPEG, PNG, WebP or HEIC photo.', 'hibi-journal' ), array( 'status' => 415 ) );
+			return new WP_Error( 'tkjournal_photo_type', __( 'This file type is not supported. Please choose a JPEG, PNG, WebP or HEIC photo.', 'takumi-private-journal' ), array( 'status' => 415 ) );
 		}
 
 		$ready = self::ensure_base_dir();
@@ -118,7 +118,7 @@ class Hibi_Photos {
 		$relative = sprintf( '%d/%s/%s', $user_id, substr( $date, 0, 4 ), substr( $date, 5, 2 ) );
 		$dir      = self::base_dir() . '/' . $relative;
 		if ( ! wp_mkdir_p( $dir ) ) {
-			return new WP_Error( 'hibi_photo_dir', __( 'The photo folder could not be created.', 'hibi-journal' ), array( 'status' => 500 ) );
+			return new WP_Error( 'tkjournal_photo_dir', __( 'The photo folder could not be created.', 'takumi-private-journal' ), array( 'status' => 500 ) );
 		}
 
 		// Unguessable, so a leaked folder listing reveals nothing usable.
@@ -128,7 +128,7 @@ class Hibi_Photos {
 			return $encoded;
 		}
 
-		$entry_id = Hibi_Entries::ensure( $user_id, $date );
+		$entry_id = TKJournal_Entries::ensure( $user_id, $date );
 		if ( is_wp_error( $entry_id ) ) {
 			self::unlink_set( $dir . '/' . $name );
 			return $entry_id;
@@ -174,11 +174,18 @@ class Hibi_Photos {
 	 * @return array{width:int,height:int,taken_at:string}|WP_Error
 	 */
 	private static function encode( $source, $mime, $base ) {
+		$heic = in_array( $mime, array( 'image/heic', 'image/heif' ), true );
 		if ( extension_loaded( 'imagick' ) && class_exists( 'Imagick' ) ) {
-			return self::encode_imagick( $source, $base );
+			$result = self::encode_imagick( $source, $base );
+			// Some servers build Imagick without a JPEG or PNG delegate: let GD
+			// try the formats it can read before giving up.
+			if ( ! is_wp_error( $result ) || $heic ) {
+				return $result;
+			}
+			return self::encode_editor( $source, $base );
 		}
-		if ( in_array( $mime, array( 'image/heic', 'image/heif' ), true ) ) {
-			return new WP_Error( 'hibi_photo_heic', __( 'HEIC photos need the Imagick PHP extension on the server. Please share the photo as JPEG instead.', 'hibi-journal' ), array( 'status' => 415 ) );
+		if ( $heic ) {
+			return new WP_Error( 'tkjournal_photo_heic', __( 'HEIC photos need the Imagick PHP extension on the server. Please share the photo as JPEG instead.', 'takumi-private-journal' ), array( 'status' => 415 ) );
 		}
 		return self::encode_editor( $source, $base );
 	}
@@ -225,7 +232,7 @@ class Hibi_Photos {
 			$image->clear();
 		} catch ( Exception $e ) {
 			self::unlink_set( $base );
-			return new WP_Error( 'hibi_photo_decode', __( 'The photo could not be read.', 'hibi-journal' ), array( 'status' => 422 ) );
+			return new WP_Error( 'tkjournal_photo_decode', __( 'The photo could not be read.', 'takumi-private-journal' ), array( 'status' => 422 ) );
 		}
 
 		return array(
@@ -255,7 +262,7 @@ class Hibi_Photos {
 			$editor = wp_get_image_editor( $source );
 			if ( is_wp_error( $editor ) ) {
 				self::unlink_set( $base );
-				return new WP_Error( 'hibi_photo_decode', __( 'The photo could not be read.', 'hibi-journal' ), array( 'status' => 422 ) );
+				return new WP_Error( 'tkjournal_photo_decode', __( 'The photo could not be read.', 'takumi-private-journal' ), array( 'status' => 422 ) );
 			}
 			$editor->maybe_exif_rotate();
 			$editor->set_quality( self::QUALITY );
@@ -388,7 +395,7 @@ class Hibi_Photos {
 	public static function url( $id, $size ) {
 		return add_query_arg(
 			array(
-				'hibi_photo' => (int) $id,
+				'tkjournal_photo' => (int) $id,
 				'size'       => $size,
 			),
 			home_url( '/' )
@@ -436,7 +443,7 @@ class Hibi_Photos {
 				'posts_per_page'         => -1,
 				'orderby'                => 'ID',
 				'order'                  => 'ASC',
-				'meta_key'               => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Limits to Hibi photos.
+				'meta_key'               => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Limits to journal photos.
 				'update_post_term_cache' => false,
 			)
 		);
@@ -451,7 +458,7 @@ class Hibi_Photos {
 	}
 
 	/**
-	 * The attachment if it is a Hibi photo owned by the user, else null.
+	 * The attachment if it is a journal photo owned by the user, else null.
 	 *
 	 * @param int $id      Attachment ID.
 	 * @param int $user_id User ID.
@@ -474,7 +481,7 @@ class Hibi_Photos {
 	 */
 	public static function delete( $id, $user_id ) {
 		if ( ! self::owned( $id, $user_id ) ) {
-			return new WP_Error( 'hibi_not_found', __( 'Photo not found.', 'hibi-journal' ), array( 'status' => 404 ) );
+			return new WP_Error( 'tkjournal_not_found', __( 'Photo not found.', 'takumi-private-journal' ), array( 'status' => 404 ) );
 		}
 		wp_delete_attachment( (int) $id, true );
 		return true;
@@ -499,7 +506,7 @@ class Hibi_Photos {
 	 * @param int $post_id Post ID.
 	 */
 	public static function delete_entry_photos( $post_id ) {
-		if ( Hibi_Entry_Type::POST_TYPE !== get_post_type( $post_id ) ) {
+		if ( TKJournal_Entry_Type::POST_TYPE !== get_post_type( $post_id ) ) {
 			return;
 		}
 		$ids = get_posts(
@@ -517,7 +524,7 @@ class Hibi_Photos {
 	}
 
 	/**
-	 * Serves ?hibi_photo=<id>&size=<size> to its owner only.
+	 * Serves ?tkjournal_photo=<id>&size=<size> to its owner only.
 	 *
 	 * This is not a REST route on purpose: an <img> request carries the
 	 * login cookie but no REST nonce, and REST treats such a request as
@@ -528,10 +535,10 @@ class Hibi_Photos {
 	public static function maybe_serve( $wp ) {
 		unset( $wp );
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only, owner-checked file download.
-		if ( ! isset( $_GET['hibi_photo'] ) ) {
+		if ( ! isset( $_GET['tkjournal_photo'] ) ) {
 			return;
 		}
-		$id   = absint( wp_unslash( $_GET['hibi_photo'] ) );
+		$id   = absint( wp_unslash( $_GET['tkjournal_photo'] ) );
 		$size = isset( $_GET['size'] ) ? sanitize_key( wp_unslash( $_GET['size'] ) ) : 'medium';
 		// phpcs:enable
 

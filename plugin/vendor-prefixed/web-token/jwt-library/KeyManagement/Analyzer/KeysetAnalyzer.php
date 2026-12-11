@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement\Analyzer;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
 
 interface KeysetAnalyzer
 {

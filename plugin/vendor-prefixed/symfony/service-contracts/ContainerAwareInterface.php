@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
 /**
  * @deprecated use ContainerProviderInterface instead

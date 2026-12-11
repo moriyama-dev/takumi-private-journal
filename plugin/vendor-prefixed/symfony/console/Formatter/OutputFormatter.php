@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Formatter;
+namespace TKJournal\Vendor\Symfony\Component\Console\Formatter;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Helper\Helper;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\Helper;
 
-use function Hibi\Vendor\Symfony\Component\String\b;
+use function TKJournal\Vendor\Symfony\Component\String\b;
 
 /**
  * Formatter class for console output.

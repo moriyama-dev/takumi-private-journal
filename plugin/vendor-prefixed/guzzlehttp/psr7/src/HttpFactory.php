@@ -2,20 +2,20 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
-use Hibi\Vendor\Psr\Http\Message\RequestFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\ServerRequestFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\ServerRequestInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UploadedFileFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\UploadedFileInterface;
-use Hibi\Vendor\Psr\Http\Message\UriFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\ServerRequestFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\ServerRequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UploadedFileFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\UploadedFileInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * Implements all of the PSR-17 interfaces.

@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Test;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Test;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\MockResponse;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\MockResponse;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * See: https://w3c.github.io/web-performance/specs/HAR/Overview.html.

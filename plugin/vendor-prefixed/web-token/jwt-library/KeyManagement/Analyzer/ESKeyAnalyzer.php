@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement\Analyzer;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\Curve;
+use TKJournal\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\Curve;
 use function is_string;
 
 abstract class ESKeyAnalyzer implements KeyAnalyzer

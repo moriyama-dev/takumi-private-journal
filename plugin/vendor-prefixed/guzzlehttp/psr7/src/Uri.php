@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
-use Hibi\Vendor\GuzzleHttp\Psr7\Exception\MalformedUriException;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Psr7\Exception\MalformedUriException;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * PSR-7 URI implementation.
@@ -195,7 +195,7 @@ class Uri implements UriInterface, \JsonSerializable
      * Composes a URI reference string from its various components.
      *
      * Usually this method does not need to be called manually but instead is used indirectly via
-     * `Hibi\Vendor\Psr\Http\Message\UriInterface::__toString`.
+     * `TKJournal\Vendor\Psr\Http\Message\UriInterface::__toString`.
      *
      * PSR-7 UriInterface treats an empty component the same as a missing component as
      * getQuery(), getFragment() etc. always return a string. This explains the slight
@@ -242,7 +242,7 @@ class Uri implements UriInterface, \JsonSerializable
     /**
      * Whether the URI has the default port of the current scheme.
      *
-     * `Hibi\Vendor\Psr\Http\Message\UriInterface::getPort` may return null or the standard port. This method can be used
+     * `TKJournal\Vendor\Psr\Http\Message\UriInterface::getPort` may return null or the standard port. This method can be used
      * independently of the implementation.
      */
     public static function isDefaultPort(UriInterface $uri): bool
@@ -406,7 +406,7 @@ class Uri implements UriInterface, \JsonSerializable
     private static function stringifyQueryValue($value): string
     {
         if (!is_string($value)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.12',
                 'Passing %s to Uri::withQueryValues() is deprecated; cast it to a string. guzzlehttp/psr7 3.0 will only accept string or null query values.',
@@ -580,7 +580,7 @@ class Uri implements UriInterface, \JsonSerializable
     public function withPort($port): UriInterface
     {
         if ($port !== null && !\is_int($port)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to UriInterface::withPort() is deprecated; guzzlehttp/psr7 3.0 requires int|null.',
@@ -699,7 +699,7 @@ class Uri implements UriInterface, \JsonSerializable
         $scheme = Utils::asciiToLower($scheme);
 
         if ($scheme !== '' && !preg_match('/^[a-z][a-z0-9.+-]*$/D', $scheme)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing "%s" as a URI scheme is deprecated; guzzlehttp/psr7 3.0 requires URI schemes to match RFC 3986 syntax and begin with a letter.',

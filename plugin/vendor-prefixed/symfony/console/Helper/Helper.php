@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
-use Hibi\Vendor\Symfony\Component\String\UnicodeString;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
+use TKJournal\Vendor\Symfony\Component\String\UnicodeString;
 
 /**
  * Helper is the base class for all helper classes.
@@ -29,7 +29,7 @@ abstract class Helper implements HelperInterface
     public function setHelperSet(?HelperSet $helperSet = null)
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         $this->helperSet = $helperSet;
     }

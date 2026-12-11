@@ -123,7 +123,7 @@ function blankEntry( date: string, version: number ): Entry {
 	};
 }
 
-/** Translation key for a WMO weather code; matches Hibi_Weather::label(). */
+/** Translation key for a WMO weather code; matches TKJournal_Weather::label(). */
 function weatherKey( code: number ): string {
 	if ( code === 0 ) {
 		return 'weather.clear';
@@ -318,8 +318,8 @@ function Editor( { entry, draft, isToday }: EditorProps ) {
 		el.value = initial.content;
 		grow( el );
 		// Lets the speed checks measure the time until writing can start.
-		if ( ! performance.getEntriesByName( 'hibi-editor-ready' ).length ) {
-			performance.mark( 'hibi-editor-ready' );
+		if ( ! performance.getEntriesByName( 'tkjournal-editor-ready' ).length ) {
+			performance.mark( 'tkjournal-editor-ready' );
 		}
 		if ( finePointer ) {
 			el.focus( { preventScroll: true } );
@@ -498,11 +498,11 @@ function Editor( { entry, draft, isToday }: EditorProps ) {
 				</button>
 			) }
 
-			<label class="visually-hidden" for="hibi-body">
+			<label class="visually-hidden" for="tkjournal-body">
 				{ t( 'day.body' ) }
 			</label>
 			<textarea
-				id="hibi-body"
+				id="tkjournal-body"
 				ref={ textarea }
 				class="body"
 				placeholder={ isToday ? t( 'day.placeholder_today' ) : t( 'day.placeholder_other' ) }

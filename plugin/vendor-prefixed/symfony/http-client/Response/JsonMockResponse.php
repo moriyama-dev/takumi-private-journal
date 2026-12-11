@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
 
 class JsonMockResponse extends MockResponse
 {

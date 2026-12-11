@@ -1,5 +1,5 @@
 /* Plain reading layout for pages that are not part of the app. */
-body.hibi-content {
+body.tkjournal-content {
 	margin: 0;
 	background: #f7f6f3;
 	color: #22252b;
@@ -8,24 +8,24 @@ body.hibi-content {
 }
 
 @media (prefers-color-scheme: dark) {
-	body.hibi-content {
+	body.tkjournal-content {
 		background: #15171b;
 		color: #e6e7ea;
 	}
 }
 
-.hibi-page {
+.tkjournal-page {
 	max-width: 40em;
 	margin: 0 auto;
 	padding: 24px 16px 64px;
 }
 
-.hibi-page img {
+.tkjournal-page img {
 	max-width: 100%;
 	height: auto;
 }
 
-.hibi-page a {
+.tkjournal-page a {
 	color: #35558a;
 }
 

@@ -1,9 +1,9 @@
 <?php
 /**
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
-class Test_Hibi_Rest extends WP_Test_REST_TestCase {
+class Test_TKJournal_Rest extends WP_Test_REST_TestCase {
 
 	/**
 	 * @var WP_REST_Server
@@ -25,7 +25,7 @@ class Test_Hibi_Rest extends WP_Test_REST_TestCase {
 	}
 
 	private function request( $method, $route, array $body = array() ) {
-		$request = new WP_REST_Request( $method, '/hibi/v1' . $route );
+		$request = new WP_REST_Request( $method, '/tkjournal/v1' . $route );
 		if ( $body ) {
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( wp_json_encode( $body ) );
@@ -58,7 +58,7 @@ class Test_Hibi_Rest extends WP_Test_REST_TestCase {
 
 	public function test_put_get_and_conflict() {
 		wp_set_current_user( self::factory()->user->create() );
-		$today = Hibi_Day::today( get_current_user_id() );
+		$today = TKJournal_Day::today( get_current_user_id() );
 
 		$created = $this->request(
 			'PUT',
@@ -84,13 +84,13 @@ class Test_Hibi_Rest extends WP_Test_REST_TestCase {
 				'content'      => 'other device',
 			)
 		);
-		$this->assertErrorResponse( 'hibi_conflict', $stale, 409 );
+		$this->assertErrorResponse( 'tkjournal_conflict', $stale, 409 );
 		$this->assertSame( '今日', $stale->get_data()['data']['entry']['content'] );
 	}
 
 	public function test_other_users_entry_is_invisible() {
 		$owner = self::factory()->user->create();
-		Hibi_Entries::save(
+		TKJournal_Entries::save(
 			$owner,
 			'2026-10-10',
 			array(
@@ -113,7 +113,7 @@ class Test_Hibi_Rest extends WP_Test_REST_TestCase {
 				'content'      => 'mine',
 			)
 		);
-		$this->assertSame( 'secret', Hibi_Entries::get( $owner, '2026-10-10' )['content'] );
+		$this->assertSame( 'secret', TKJournal_Entries::get( $owner, '2026-10-10' )['content'] );
 	}
 
 	public function test_invalid_input() {
@@ -133,7 +133,7 @@ class Test_Hibi_Rest extends WP_Test_REST_TestCase {
 			)->get_status()
 		);
 		$this->assertErrorResponse(
-			'hibi_future_date',
+			'tkjournal_future_date',
 			$this->request(
 				'PUT',
 				'/entries/2099-01-01',
@@ -149,7 +149,7 @@ class Test_Hibi_Rest extends WP_Test_REST_TestCase {
 
 		$this->assertSame( 'Yoshi', $data['user']['display_name'] );
 		$this->assertSame( 'America/Toronto', $data['timezone'] );
-		$this->assertSame( Hibi_Day::today( get_current_user_id() ), $data['today'] );
+		$this->assertSame( TKJournal_Day::today( get_current_user_id() ), $data['today'] );
 		$this->assertFalse( $data['entry']['exists'] );
 		$this->assertArrayHasKey( 'current_streak', $data['stats'] );
 		$this->assertNotEmpty( $data['nonce'] );

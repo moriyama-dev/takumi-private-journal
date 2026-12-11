@@ -2,7 +2,7 @@
 import DOMPurify from 'dompurify';
 import { Marked, type Tokens } from 'marked';
 
-const PHOTO_TOKEN = /^hibi-photo:(\d+)$/;
+const PHOTO_TOKEN = /^tkjournal-photo:(\d+)$/;
 
 function escapeHtml( text: string ): string {
 	return text.replace( /[&<>"']/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' } )[ c ] as string );

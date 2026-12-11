@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Tester;
+namespace TKJournal\Vendor\Symfony\Component\Console\Tester;
 
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionInput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionInput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
 
 /**
  * Eases the testing of command completion.

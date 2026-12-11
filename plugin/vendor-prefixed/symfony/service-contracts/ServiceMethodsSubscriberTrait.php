@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
-use Hibi\Vendor\Psr\Container\ContainerInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\Attribute\Required;
-use Hibi\Vendor\Symfony\Contracts\Service\Attribute\SubscribedService;
+use TKJournal\Vendor\Psr\Container\ContainerInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\Attribute\Required;
+use TKJournal\Vendor\Symfony\Contracts\Service\Attribute\SubscribedService;
 
 /**
  * Implementation of ServiceSubscriberInterface that determines subscribed services

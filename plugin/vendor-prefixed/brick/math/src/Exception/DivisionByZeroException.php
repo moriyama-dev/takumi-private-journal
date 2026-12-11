@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math\Exception;
+namespace TKJournal\Vendor\Brick\Math\Exception;
 
 /**
  * Exception thrown when a division by zero occurs.

@@ -1,12 +1,12 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
-use Hibi\Vendor\GuzzleHttp\Psr7\Response;
-use Hibi\Vendor\GuzzleHttp\Utils;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\GuzzleHttp\Psr7\Response;
+use TKJournal\Vendor\GuzzleHttp\Utils;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
 
 /**
  * Represents a cURL easy handle and the data it populates.

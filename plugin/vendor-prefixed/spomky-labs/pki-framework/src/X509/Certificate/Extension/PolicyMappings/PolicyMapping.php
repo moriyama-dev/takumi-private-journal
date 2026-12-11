@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\PolicyMappings;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\PolicyMappings;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\ObjectIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\ObjectIdentifier;
 
 /**
  * Implements ASN.1 type containing policy mapping values to be used in 'Policy Mappings' certificate extension.

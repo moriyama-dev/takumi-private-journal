@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Chunk;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Chunk;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\JsonException;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\JsonException;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
 
 /**
  * @author Antoine Bluchet <soyuka@gmail.com>

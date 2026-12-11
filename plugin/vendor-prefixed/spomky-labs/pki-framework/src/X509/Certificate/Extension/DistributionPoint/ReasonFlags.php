@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\DistributionPoint;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\DistributionPoint;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Util\Flags;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Util\Flags;
 
 /**
  * Implements *ReasonFlags* ASN.1 type used by 'CRL Distribution Points' certificate extension.

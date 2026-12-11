@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
-use Hibi\Vendor\Symfony\Contracts\Service\Attribute\SubscribedService;
+use TKJournal\Vendor\Symfony\Contracts\Service\Attribute\SubscribedService;
 
 /**
  * A ServiceSubscriber exposes its dependencies via the static {@link getSubscribedServices} method.
@@ -36,24 +36,24 @@ interface ServiceSubscriberInterface
      *
      * For mandatory dependencies:
      *
-     *  * ['logger' => 'Hibi\Vendor\Psr\Log\LoggerInterface'] means the objects use the "logger" name
-     *    internally to fetch a service which must implement Hibi\Vendor\Psr\Log\LoggerInterface.
-     *  * ['loggers' => 'Hibi\Vendor\Psr\Log\LoggerInterface[]'] means the objects use the "loggers" name
-     *    internally to fetch an iterable of Hibi\Vendor\Psr\Log\LoggerInterface instances.
-     *  * ['Hibi\Vendor\Psr\Log\LoggerInterface'] is a shortcut for
-     *  * ['Hibi\Vendor\Psr\Log\LoggerInterface' => 'Hibi\Vendor\Psr\Log\LoggerInterface']
+     *  * ['logger' => 'TKJournal\Vendor\Psr\Log\LoggerInterface'] means the objects use the "logger" name
+     *    internally to fetch a service which must implement TKJournal\Vendor\Psr\Log\LoggerInterface.
+     *  * ['loggers' => 'TKJournal\Vendor\Psr\Log\LoggerInterface[]'] means the objects use the "loggers" name
+     *    internally to fetch an iterable of TKJournal\Vendor\Psr\Log\LoggerInterface instances.
+     *  * ['TKJournal\Vendor\Psr\Log\LoggerInterface'] is a shortcut for
+     *  * ['TKJournal\Vendor\Psr\Log\LoggerInterface' => 'TKJournal\Vendor\Psr\Log\LoggerInterface']
      *
      * otherwise:
      *
-     *  * ['logger' => '?Hibi\Vendor\Psr\Log\LoggerInterface'] denotes an optional dependency
-     *  * ['loggers' => '?Hibi\Vendor\Psr\Log\LoggerInterface[]'] denotes an optional iterable dependency
-     *  * ['?Hibi\Vendor\Psr\Log\LoggerInterface'] is a shortcut for
-     *  * ['Hibi\Vendor\Psr\Log\LoggerInterface' => '?Hibi\Vendor\Psr\Log\LoggerInterface']
+     *  * ['logger' => '?TKJournal\Vendor\Psr\Log\LoggerInterface'] denotes an optional dependency
+     *  * ['loggers' => '?TKJournal\Vendor\Psr\Log\LoggerInterface[]'] denotes an optional iterable dependency
+     *  * ['?TKJournal\Vendor\Psr\Log\LoggerInterface'] is a shortcut for
+     *  * ['TKJournal\Vendor\Psr\Log\LoggerInterface' => '?TKJournal\Vendor\Psr\Log\LoggerInterface']
      *
      * additionally, an array of {@see SubscribedService}'s can be returned:
      *
-     *  * [new SubscribedService('logger', Hibi\Vendor\Psr\Log\LoggerInterface::class)]
-     *  * [new SubscribedService(type: Hibi\Vendor\Psr\Log\LoggerInterface::class, nullable: true)]
+     *  * [new SubscribedService('logger', TKJournal\Vendor\Psr\Log\LoggerInterface::class)]
+     *  * [new SubscribedService(type: TKJournal\Vendor\Psr\Log\LoggerInterface::class, nullable: true)]
      *  * [new SubscribedService('http_client', HttpClientInterface::class, attributes: new Target('githubApi'))]
      *
      * @return string[]|SubscribedService[] The required service types, optionally keyed by service names

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
 
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ExplicitlyTaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\BinaryMatch;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralNames;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\UniformResourceIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ExplicitlyTaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\BinaryMatch;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralName;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralNames;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\UniformResourceIdentifier;
 
 /**
  * Implements value for 'Role' attribute.

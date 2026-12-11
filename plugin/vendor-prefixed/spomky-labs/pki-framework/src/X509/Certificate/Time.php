@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate;
 
 use DateTimeImmutable;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\GeneralizedTime;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTCTime;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\TimeType;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Feature\DateTimeHelper;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\GeneralizedTime;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTCTime;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\TimeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Feature\DateTimeHelper;
 use UnexpectedValueException;
 
 /**

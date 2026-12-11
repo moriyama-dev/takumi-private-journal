@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge;
 
 use function defined;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto\OpenSSLCrypto;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Cipher\CipherAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Signature\Signature;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto\OpenSSLCrypto;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Cipher\CipherAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Signature\Signature;
 
 /**
  * Base class for crypto engine implementations.

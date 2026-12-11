@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type;
 
 use DateTimeImmutable;
 

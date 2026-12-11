@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement\KeyConverter;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPublicKey;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPublicKey;
 use Throwable;
 use function array_key_exists;
 use function is_string;

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\ECKey;
-use Hibi\Vendor\Jose\Component\KeyManagement\KeyConverter\KeyConverter;
-use Hibi\Vendor\Jose\Component\KeyManagement\KeyConverter\RSAKey;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\ECKey;
+use TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter\KeyConverter;
+use TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter\RSAKey;
 use OpenSSLCertificate;
 use RuntimeException;
 use Throwable;

@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service\Test;
+namespace TKJournal\Vendor\Symfony\Contracts\Service\Test;
 
 use PHPUnit\Framework\TestCase;
-use Hibi\Vendor\Psr\Container\ContainerExceptionInterface;
-use Hibi\Vendor\Psr\Container\ContainerInterface;
-use Hibi\Vendor\Psr\Container\NotFoundExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ServiceLocatorTrait;
+use TKJournal\Vendor\Psr\Container\ContainerExceptionInterface;
+use TKJournal\Vendor\Psr\Container\ContainerInterface;
+use TKJournal\Vendor\Psr\Container\NotFoundExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ServiceLocatorTrait;
 
 abstract class ServiceLocatorTestCase extends TestCase
 {

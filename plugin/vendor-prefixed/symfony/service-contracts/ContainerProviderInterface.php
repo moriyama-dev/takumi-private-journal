@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
-use Hibi\Vendor\Psr\Container\ContainerInterface;
+use TKJournal\Vendor\Psr\Container\ContainerInterface;
 
 /**
  * Implemented by objects that expose a service container.

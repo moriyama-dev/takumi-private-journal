@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Debug;
+namespace TKJournal\Vendor\Symfony\Component\Console\Debug;
 
-use Hibi\Vendor\Symfony\Component\Console\Command\TraceableCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Command\TraceableCommand;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 

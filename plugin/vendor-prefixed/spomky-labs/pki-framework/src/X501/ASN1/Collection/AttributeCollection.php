@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection;
 
 use ArrayIterator;
 use function count;
 use Countable;
 use IteratorAggregate;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Structure;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Structure;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
 use UnexpectedValueException;
 
 /**

@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * Allows turning ResponseInterface instances to PHP streams.

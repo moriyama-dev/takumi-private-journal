@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Internal;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Internal;
 
 use Amp\ByteStream\InputStream;
 use Amp\ByteStream\ResourceInputStream;
 use Amp\Http\Client\RequestBody;
 use Amp\Promise;
 use Amp\Success;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
 
 /**
  * @author Nicolas Grekas <p@tchwork.com>

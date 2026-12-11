@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Serializer;
+namespace TKJournal\Vendor\Jose\Component\Signature\Serializer;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
-use Hibi\Vendor\Jose\Component\Signature\JWS;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\Signature\JWS;
 use function count;
 use function is_array;
 

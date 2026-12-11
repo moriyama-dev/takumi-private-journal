@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Output;
+namespace TKJournal\Vendor\Symfony\Component\Console\Output;
 
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
 
 /**
  * OutputInterface is the interface implemented by all Output classes.

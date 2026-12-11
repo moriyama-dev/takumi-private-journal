@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Compression;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Compression;
 
 /**
  * @deprecated This class is deprecated and will be removed in v4.0. Compression is not recommended for JWE.

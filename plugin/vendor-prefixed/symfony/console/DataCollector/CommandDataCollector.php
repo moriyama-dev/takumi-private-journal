@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\DataCollector;
+namespace TKJournal\Vendor\Symfony\Component\Console\DataCollector;
 
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Debug\CliRequest;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\SignalRegistry\SignalMap;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Debug\CliRequest;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\SignalRegistry\SignalMap;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\DataCollector\DataCollector;

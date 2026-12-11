@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util;
+namespace TKJournal\Vendor\Jose\Component\Core\Util;
 
-use Hibi\Vendor\Brick\Math\BigInteger as BrickBigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger as BrickBigInteger;
 use InvalidArgumentException;
 use function chr;
 

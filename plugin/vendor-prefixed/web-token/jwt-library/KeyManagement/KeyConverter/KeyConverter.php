@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement\KeyConverter;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use OpenSSLCertificate;
-use Hibi\Vendor\ParagonIE\Sodium\Core\Ed25519;
+use TKJournal\Vendor\ParagonIE\Sodium\Core\Ed25519;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKey;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSASSAPSSPrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PublicKey;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\RSA\RSASSAPSSPrivateKey;
 use Throwable;
 use function array_key_exists;
 use function assert;

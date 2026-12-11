@@ -9,7 +9,7 @@
 	convertDeprecationsToExceptions="true"
 	>
 	<testsuites>
-		<testsuite name="hibi-journal">
+		<testsuite name="takumi-private-journal">
 			<directory suffix=".php" prefix="test-">tests/php</directory>
 		</testsuite>
 	</testsuites>

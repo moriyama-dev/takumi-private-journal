@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace Hibi\Vendor\ParagonIE\ConstantTime;
+namespace TKJournal\Vendor\ParagonIE\ConstantTime;
 
 use RangeException;
 use SensitiveParameter;

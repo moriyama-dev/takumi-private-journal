@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
 
 /**
  * PSR-7 response implementation.
@@ -133,7 +133,7 @@ class Response implements ResponseInterface
     public function withStatus($code, $reasonPhrase = ''): ResponseInterface
     {
         if (!\is_int($code) && \filter_var($code, \FILTER_VALIDATE_INT) !== false) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to ResponseInterface::withStatus() is deprecated; guzzlehttp/psr7 3.0 requires int for $code.',
@@ -142,7 +142,7 @@ class Response implements ResponseInterface
         }
 
         if (!\is_string($reasonPhrase)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to ResponseInterface::withStatus() is deprecated; guzzlehttp/psr7 3.0 requires string for $reasonPhrase.',

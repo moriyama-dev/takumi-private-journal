@@ -107,6 +107,8 @@ export interface Bootstrap {
 	};
 	push: { public_key: string };
 	locale: string;
+	/** Plugin version, for the feedback links. */
+	version: string;
 	i18n: Record<string, string>;
 	prompts: string[];
 	logout_url: string;

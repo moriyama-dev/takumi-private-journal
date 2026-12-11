@@ -52,7 +52,7 @@ export function TagEditor( { tags, onChange }: Props ) {
 			<input
 				type="text"
 				class="tag-input"
-				list="hibi-tag-list"
+				list="tkjournal-tag-list"
 				placeholder={ t( 'tag.add' ) }
 				aria-label={ t( 'tag.add' ) }
 				value={ text }
@@ -66,7 +66,7 @@ export function TagEditor( { tags, onChange }: Props ) {
 				} }
 				onBlur={ () => text && add( text ) }
 			/>
-			<datalist id="hibi-tag-list">
+			<datalist id="tkjournal-tag-list">
 				{ known.filter( ( k ) => ! tags.includes( k ) ).map( ( k ) => (
 					<option key={ k } value={ k } />
 				) ) }

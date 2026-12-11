@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\HttpClient;
+namespace TKJournal\Vendor\Symfony\Contracts\HttpClient;
 
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\DecodingExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\DecodingExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * A (lazily retrieved) HTTP response.

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\BigInteger;
-use Hibi\Vendor\Jose\Component\Core\Util\Hash;
-use Hibi\Vendor\Jose\Component\Core\Util\RSAKey;
+use TKJournal\Vendor\Jose\Component\Core\Util\BigInteger;
+use TKJournal\Vendor\Jose\Component\Core\Util\Hash;
+use TKJournal\Vendor\Jose\Component\Core\Util\RSAKey;
 use LogicException;
 use RuntimeException;
 use function chr;

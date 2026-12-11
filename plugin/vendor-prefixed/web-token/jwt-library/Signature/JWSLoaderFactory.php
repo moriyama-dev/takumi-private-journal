@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature;
+namespace TKJournal\Vendor\Jose\Component\Signature;
 
-use Hibi\Vendor\Jose\Component\Checker\HeaderCheckerManagerFactory;
-use Hibi\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Checker\HeaderCheckerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManagerFactory;
 
 class JWSLoaderFactory
 {

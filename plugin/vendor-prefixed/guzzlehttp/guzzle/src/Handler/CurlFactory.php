@@ -1,21 +1,21 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Handler;
+namespace TKJournal\Vendor\GuzzleHttp\Handler;
 
-use Hibi\Vendor\GuzzleHttp\Exception\ConnectException;
-use Hibi\Vendor\GuzzleHttp\Exception\RequestException;
-use Hibi\Vendor\GuzzleHttp\Multiplexing;
-use Hibi\Vendor\GuzzleHttp\Promise as P;
-use Hibi\Vendor\GuzzleHttp\Promise\FulfilledPromise;
-use Hibi\Vendor\GuzzleHttp\Promise\PromiseInterface;
-use Hibi\Vendor\GuzzleHttp\Psr7;
-use Hibi\Vendor\GuzzleHttp\Psr7\LazyOpenStream;
-use Hibi\Vendor\GuzzleHttp\Psr7\Uri;
-use Hibi\Vendor\GuzzleHttp\TransferStats;
-use Hibi\Vendor\GuzzleHttp\TransportSharing;
-use Hibi\Vendor\GuzzleHttp\Utils;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\ConnectException;
+use TKJournal\Vendor\GuzzleHttp\Exception\RequestException;
+use TKJournal\Vendor\GuzzleHttp\Multiplexing;
+use TKJournal\Vendor\GuzzleHttp\Promise as P;
+use TKJournal\Vendor\GuzzleHttp\Promise\FulfilledPromise;
+use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
+use TKJournal\Vendor\GuzzleHttp\Psr7;
+use TKJournal\Vendor\GuzzleHttp\Psr7\LazyOpenStream;
+use TKJournal\Vendor\GuzzleHttp\Psr7\Uri;
+use TKJournal\Vendor\GuzzleHttp\TransferStats;
+use TKJournal\Vendor\GuzzleHttp\TransportSharing;
+use TKJournal\Vendor\GuzzleHttp\Utils;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * Creates curl resources from a request
@@ -153,7 +153,7 @@ class CurlFactory implements CurlFactoryInterface
         $protocolVersion = $request->getProtocolVersion();
 
         if ('' === $protocolVersion) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Sending a request with an empty protocol version is deprecated; guzzlehttp/guzzle 8.0 will reject empty protocol versions.');
 
             $protocolVersion = '1.1';
             $request = Psr7\Utils::modifyRequest($request, ['version' => $protocolVersion]);
@@ -685,7 +685,7 @@ class CurlFactory implements CurlFactoryInterface
             $replacement = $conflictingOptions[$option];
             $since = $sinceOverrides[$option] ?? '7.11';
             if ($replacement !== null) {
-                hibi_vendor_trigger_deprecation(
+                tkjournal_vendor_trigger_deprecation(
                     'guzzlehttp/guzzle',
                     $since,
                     \sprintf(
@@ -698,7 +698,7 @@ class CurlFactory implements CurlFactoryInterface
                 continue;
             }
 
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 $since,
                 \sprintf(
@@ -720,7 +720,7 @@ class CurlFactory implements CurlFactoryInterface
             && \array_key_exists((int) \constant('CURLOPT_PROXYHEADER'), $options['curl'])
             && !CurlVersion::supportsProxyHeaderSeparation()
         ) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 '7.15',
                 \sprintf(
@@ -742,7 +742,7 @@ class CurlFactory implements CurlFactoryInterface
                 continue;
             }
 
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 '7.12',
                 \sprintf(
@@ -756,7 +756,7 @@ class CurlFactory implements CurlFactoryInterface
     private static function triggerUnsupportedRequestOptionDeprecations(array $options): void
     {
         if (\array_key_exists('stream_context', $options)) {
-            hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing the "stream_context" request option to a cURL handler is deprecated; guzzlehttp/guzzle 8.0 will reject this option because cURL handlers ignore PHP stream context options.');
+            tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', 'Passing the "stream_context" request option to a cURL handler is deprecated; guzzlehttp/guzzle 8.0 will reject this option because cURL handlers ignore PHP stream context options.');
         }
     }
 

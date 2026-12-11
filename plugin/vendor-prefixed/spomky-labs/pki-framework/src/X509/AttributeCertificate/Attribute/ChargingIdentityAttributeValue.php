@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Attribute;
 
 /**
  * Implements value for 'Charging Identity' attribute.

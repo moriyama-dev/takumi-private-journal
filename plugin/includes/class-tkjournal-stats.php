@@ -2,12 +2,12 @@
 /**
  * Writing statistics: streaks, totals.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Stats {
+class TKJournal_Stats {
 
 	/**
 	 * Dates (ascending) of the author's entries that have any text, with
@@ -24,12 +24,12 @@ class Hibi_Stats {
 			$wpdb->prepare(
 				"SELECT d.meta_value AS day, CAST(c.meta_value AS UNSIGNED) AS chars
 				FROM {$wpdb->posts} p
-				INNER JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = '_hibi_date'
-				INNER JOIN {$wpdb->postmeta} c ON c.post_id = p.ID AND c.meta_key = '_hibi_char_count'
+				INNER JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = '_tkjournal_date'
+				INNER JOIN {$wpdb->postmeta} c ON c.post_id = p.ID AND c.meta_key = '_tkjournal_char_count'
 				WHERE p.post_type = %s AND p.post_status = 'private' AND p.post_author = %d
 				AND CAST(c.meta_value AS UNSIGNED) > 0
 				ORDER BY d.meta_value ASC",
-				Hibi_Entry_Type::POST_TYPE,
+				TKJournal_Entry_Type::POST_TYPE,
 				(int) $user_id
 			)
 		);
@@ -53,23 +53,23 @@ class Hibi_Stats {
 	 * @return array
 	 */
 	public static function get( $user_id, $today = null ) {
-		$today = $today ? $today : Hibi_Day::today( $user_id );
+		$today = $today ? $today : TKJournal_Day::today( $user_id );
 		$days  = self::written_days( $user_id );
 
 		$longest = 0;
 		$run     = 0;
 		$prev    = null;
 		foreach ( array_keys( $days ) as $day ) {
-			$run     = ( null !== $prev && Hibi_Day::shift( $prev, 1 ) === $day ) ? $run + 1 : 1;
+			$run     = ( null !== $prev && TKJournal_Day::shift( $prev, 1 ) === $day ) ? $run + 1 : 1;
 			$longest = max( $longest, $run );
 			$prev    = $day;
 		}
 
 		$current = 0;
-		$cursor  = isset( $days[ $today ] ) ? $today : Hibi_Day::shift( $today, -1 );
+		$cursor  = isset( $days[ $today ] ) ? $today : TKJournal_Day::shift( $today, -1 );
 		while ( isset( $days[ $cursor ] ) ) {
 			++$current;
-			$cursor = Hibi_Day::shift( $cursor, -1 );
+			$cursor = TKJournal_Day::shift( $cursor, -1 );
 		}
 
 		$month       = substr( $today, 0, 7 );

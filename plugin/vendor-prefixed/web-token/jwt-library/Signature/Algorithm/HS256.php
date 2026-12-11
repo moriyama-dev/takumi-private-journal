@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
 
 final class HS256 extends HMAC
 {

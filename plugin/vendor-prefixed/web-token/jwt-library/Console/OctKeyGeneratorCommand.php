@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Console;
+namespace TKJournal\Vendor\Jose\Component\Console;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use Hibi\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputArgument;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
+use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 #[AsCommand(name: 'key:generate:oct', description: 'Generate an octet key (JWK format)',)]
 final class OctKeyGeneratorCommand extends GeneratorCommand

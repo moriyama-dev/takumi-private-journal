@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryption;
 
 final class A128CBCHS256 extends AESCBCHS
 {

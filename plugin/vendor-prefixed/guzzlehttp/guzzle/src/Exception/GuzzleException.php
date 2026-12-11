@@ -1,8 +1,8 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Exception;
+namespace TKJournal\Vendor\GuzzleHttp\Exception;
 
-use Hibi\Vendor\Psr\Http\Client\ClientExceptionInterface;
+use TKJournal\Vendor\Psr\Http\Client\ClientExceptionInterface;
 
 interface GuzzleException extends ClientExceptionInterface
 {

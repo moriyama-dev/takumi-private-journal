@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Internal;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Internal;
 
 use Http\Client\HttpClient;
 use Http\Message\RequestFactory;

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
 
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\Feature\DirectoryString;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\Feature\DirectoryString;
 
 /**
  * 'stateOrProvinceName' attribute value.

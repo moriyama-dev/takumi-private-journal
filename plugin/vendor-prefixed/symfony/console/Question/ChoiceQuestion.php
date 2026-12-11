@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Question;
+namespace TKJournal\Vendor\Symfony\Component\Console\Question;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
 
 /**
  * Represents a choice question.

@@ -1,16 +1,16 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
-use Hibi\Vendor\GuzzleHttp\Exception\InvalidArgumentException;
-use Hibi\Vendor\GuzzleHttp\Handler\CurlHandler;
-use Hibi\Vendor\GuzzleHttp\Handler\CurlMultiHandler;
-use Hibi\Vendor\GuzzleHttp\Handler\CurlShareHandleState;
-use Hibi\Vendor\GuzzleHttp\Handler\CurlVersion;
-use Hibi\Vendor\GuzzleHttp\Handler\Proxy;
-use Hibi\Vendor\GuzzleHttp\Handler\StreamHandler;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\GuzzleHttp\Exception\InvalidArgumentException;
+use TKJournal\Vendor\GuzzleHttp\Handler\CurlHandler;
+use TKJournal\Vendor\GuzzleHttp\Handler\CurlMultiHandler;
+use TKJournal\Vendor\GuzzleHttp\Handler\CurlShareHandleState;
+use TKJournal\Vendor\GuzzleHttp\Handler\CurlVersion;
+use TKJournal\Vendor\GuzzleHttp\Handler\Proxy;
+use TKJournal\Vendor\GuzzleHttp\Handler\StreamHandler;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 final class Utils
 {
@@ -26,7 +26,7 @@ final class Utils
      */
     public static function describeType($input): string
     {
-        hibi_vendor_trigger_deprecation(
+        tkjournal_vendor_trigger_deprecation(
             'guzzlehttp/guzzle',
             '7.12',
             '%s() is deprecated and will be removed in 8.0. Use get_debug_type() instead.',
@@ -268,7 +268,7 @@ final class Utils
      */
     public static function defaultCaBundle(): string
     {
-        hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.1', '%s() is deprecated and will be removed in 8.0. This method is not needed in PHP 5.6+.', __METHOD__);
+        tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.1', '%s() is deprecated and will be removed in 8.0. This method is not needed in PHP 5.6+.', __METHOD__);
 
         static $cached = null;
         static $cafiles = [
@@ -788,7 +788,7 @@ EOT
      */
     public static function jsonDecode(string $json, bool $assoc = false, int $depth = 512, int $options = 0)
     {
-        hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.15', '%s() is deprecated and will be removed in 8.0. Use PHP\'s json_decode() instead.', __METHOD__);
+        tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.15', '%s() is deprecated and will be removed in 8.0. Use PHP\'s json_decode() instead.', __METHOD__);
 
         if ($depth < 1) {
             throw new InvalidArgumentException('json_decode error: Maximum stack depth exceeded');
@@ -816,7 +816,7 @@ EOT
      */
     public static function jsonEncode($value, int $options = 0, int $depth = 512): string
     {
-        hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.15', '%s() is deprecated and will be removed in 8.0. Use PHP\'s json_encode() instead.', __METHOD__);
+        tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.15', '%s() is deprecated and will be removed in 8.0. Use PHP\'s json_encode() instead.', __METHOD__);
 
         $json = \json_encode($value, $options, $depth);
         if (\JSON_ERROR_NONE !== \json_last_error()) {
@@ -860,7 +860,7 @@ EOT
         }
 
         if ((\is_string($value) && \is_numeric($value)) || (\is_float($value) && \is_finite($value))) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/guzzle',
                 '7.11',
                 'Passing %s as the "idn_conversion" request option is deprecated; guzzlehttp/guzzle 8.0 will reject values that are not true, false, null, or an integer IDNA_* bitmask.',

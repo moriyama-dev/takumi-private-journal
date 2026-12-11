@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
-use Hibi\Vendor\Psr\Container\ContainerInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\Attribute\Required;
-use Hibi\Vendor\Symfony\Contracts\Service\Attribute\SubscribedService;
+use TKJournal\Vendor\Psr\Container\ContainerInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\Attribute\Required;
+use TKJournal\Vendor\Symfony\Contracts\Service\Attribute\SubscribedService;
 
-hibi_vendor_trigger_deprecation('symfony/contracts', 'v3.5', '"%s" is deprecated, use "ServiceMethodsSubscriberTrait" instead.', ServiceSubscriberTrait::class);
+tkjournal_vendor_trigger_deprecation('symfony/contracts', 'v3.5', '"%s" is deprecated, use "ServiceMethodsSubscriberTrait" instead.', ServiceSubscriberTrait::class);
 
 /**
  * Implementation of ServiceSubscriberInterface that determines subscribed services

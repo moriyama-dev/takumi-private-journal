@@ -9,17 +9,17 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Command;
+namespace TKJournal\Vendor\Symfony\Component\Console\Command;
 
-use Hibi\Vendor\Symfony\Component\Console\Application;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionInput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Suggestion;
-use Hibi\Vendor\Symfony\Component\Console\Helper\HelperInterface;
-use Hibi\Vendor\Symfony\Component\Console\Helper\HelperSet;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputDefinition;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Application;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionInput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Suggestion;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\HelperInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\HelperSet;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputDefinition;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * @author Nicolas Grekas <p@tchwork.com>
@@ -48,7 +48,7 @@ final class LazyCommand extends Command
     public function setApplication(?Application $application = null): void
     {
         if (1 > \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/console', '6.2', 'Calling "%s()" without any arguments is deprecated, pass null explicitly instead.', __METHOD__);
         }
         if ($this->command instanceof parent) {
             $this->command->setApplication($application);

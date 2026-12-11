@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Tester\Constraint;
+namespace TKJournal\Vendor\Symfony\Component\Console\Tester\Constraint;
 
 use PHPUnit\Framework\Constraint\Constraint;
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
 
 final class CommandIsSuccessful extends Constraint
 {

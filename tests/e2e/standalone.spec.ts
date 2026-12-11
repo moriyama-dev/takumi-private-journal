@@ -2,14 +2,14 @@ import { expect, test } from '@playwright/test';
 import { clearEntries, resetSettings, serverEntry, today } from './entries';
 import { wp } from './wp';
 
-// The plugin on its own, with a theme that knows nothing about Hibi: the
+// The plugin on its own, with a theme that knows nothing about this plugin: the
 // app lives at /journal/ and the front page stays the theme's.
-test.describe.serial( 'plugin without the Hibi theme', () => {
+test.describe.serial( 'plugin without the Takumi Private Journal theme', () => {
 	test.beforeAll( () => {
 		wp( 'theme', 'activate', 'twentytwentyfive' );
 	} );
 	test.afterAll( () => {
-		wp( 'theme', 'activate', 'hibi' );
+		wp( 'theme', 'activate', 'takumi-private-journal-theme' );
 	} );
 	test.beforeEach( () => {
 		clearEntries();
@@ -38,7 +38,7 @@ test.describe.serial( 'plugin without the Hibi theme', () => {
 		await page.getByLabel( '本文' ).waitFor();
 		// The shell is the plugin's own page: no theme stylesheet, no admin bar.
 		const sheets = await page.evaluate( () => [ ...document.querySelectorAll( 'link[rel=stylesheet]' ) ].map( ( l ) => ( l as HTMLLinkElement ).href ) );
-		expect( sheets.every( ( href ) => href.includes( '/plugins/hibi-journal/' ) ) ).toBe( true );
+		expect( sheets.every( ( href ) => href.includes( '/plugins/takumi-private-journal/' ) ) ).toBe( true );
 		await expect( page.locator( '#wpadminbar' ) ).toHaveCount( 0 );
 	} );
 
@@ -46,7 +46,7 @@ test.describe.serial( 'plugin without the Hibi theme', () => {
 		await page.goto( '/journal/' );
 		const scope = await page.evaluate( async () => ( await navigator.serviceWorker.ready ).scope );
 		expect( new URL( scope ).pathname ).toBe( '/journal/' );
-		const manifest = await ( await request.get( '/hibi-manifest.webmanifest' ) ).json();
+		const manifest = await ( await request.get( '/tkjournal-manifest.webmanifest' ) ).json();
 		expect( manifest ).toMatchObject( { start_url: '/journal/', scope: '/journal/' } );
 	} );
 } );

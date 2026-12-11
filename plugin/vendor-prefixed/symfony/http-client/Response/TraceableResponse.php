@@ -9,20 +9,20 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\ClientException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\RedirectionException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\ServerException;
-use Hibi\Vendor\Symfony\Component\HttpClient\TraceableHttpClient;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\ClientException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\RedirectionException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\ServerException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\TraceableHttpClient;
 use Symfony\Component\Stopwatch\StopwatchEvent;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ClientExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\RedirectionExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ServerExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * @author Nicolas Grekas <p@tchwork.com>

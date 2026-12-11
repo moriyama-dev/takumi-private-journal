@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate;
 
 use DateTimeImmutable;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\GeneralizedTime;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Feature\DateTimeHelper;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\GeneralizedTime;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Feature\DateTimeHelper;
 
 /**
  * Implements *AttCertValidityPeriod* ASN.1 type.

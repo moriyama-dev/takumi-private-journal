@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\String;
+namespace TKJournal\Vendor\Symfony\Component\String;
 
 if (!\function_exists(u::class)) {
     function u(?string $string = ''): UnicodeString

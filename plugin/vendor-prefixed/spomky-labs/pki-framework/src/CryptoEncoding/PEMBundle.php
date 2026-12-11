@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoEncoding;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding;
 
 use ArrayIterator;
 use function count;

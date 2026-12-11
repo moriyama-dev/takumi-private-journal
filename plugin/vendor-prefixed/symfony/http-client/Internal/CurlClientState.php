@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Internal;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Internal;
 
-use Hibi\Vendor\Psr\Log\LoggerInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\CurlResponse;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\CurlResponse;
 
 /**
  * Internal representation of the cURL client's state.

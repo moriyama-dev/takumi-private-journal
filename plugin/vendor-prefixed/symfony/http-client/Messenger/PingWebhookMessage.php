@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Messenger;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Messenger;
 
 /**
  * @author Kevin Bond <kevinbond@gmail.com>

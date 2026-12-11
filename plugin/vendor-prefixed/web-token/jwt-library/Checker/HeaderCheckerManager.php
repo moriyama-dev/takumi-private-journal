@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Checker;
+namespace TKJournal\Vendor\Jose\Component\Checker;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWT;
+use TKJournal\Vendor\Jose\Component\Core\JWT;
 use function array_key_exists;
 use function count;
 use function is_array;

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Psr\Http\Message\ServerRequestInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UploadedFileInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\Psr\Http\Message\ServerRequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UploadedFileInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 /**
  * Server-side HTTP request
@@ -186,7 +186,7 @@ class ServerRequest extends Request implements ServerRequestInterface
      */
     private static function getAllHeaders(): array
     {
-        return self::normalizeHeaderValues(hibi_vendor_getallheaders());
+        return self::normalizeHeaderValues(tkjournal_vendor_getallheaders());
     }
 
     /**
@@ -327,7 +327,7 @@ class ServerRequest extends Request implements ServerRequestInterface
         }
 
         if ($invalidUploadedFileFound) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s inside ServerRequestInterface::withUploadedFiles() is deprecated; guzzlehttp/psr7 3.0 requires an UploadedFileInterface[] tree.',
@@ -378,7 +378,7 @@ class ServerRequest extends Request implements ServerRequestInterface
     public function withParsedBody($data): ServerRequestInterface
     {
         if ($data !== null && !\is_array($data) && !\is_object($data)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to ServerRequestInterface::withParsedBody() is deprecated; guzzlehttp/psr7 3.0 requires array|object|null.',
@@ -403,7 +403,7 @@ class ServerRequest extends Request implements ServerRequestInterface
     public function getAttribute($attribute, $default = null)
     {
         if (!\is_string($attribute)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to ServerRequestInterface::getAttribute() is deprecated; guzzlehttp/psr7 3.0 requires string for $attribute.',
@@ -421,7 +421,7 @@ class ServerRequest extends Request implements ServerRequestInterface
     public function withAttribute($attribute, $value): ServerRequestInterface
     {
         if (!\is_string($attribute)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to ServerRequestInterface::withAttribute() is deprecated; guzzlehttp/psr7 3.0 requires string for $attribute.',
@@ -438,7 +438,7 @@ class ServerRequest extends Request implements ServerRequestInterface
     public function withoutAttribute($attribute): ServerRequestInterface
     {
         if (!\is_string($attribute)) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'guzzlehttp/psr7',
                 '2.11',
                 'Passing %s to ServerRequestInterface::withoutAttribute() is deprecated; guzzlehttp/psr7 3.0 requires string for $attribute.',

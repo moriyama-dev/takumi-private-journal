@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Checker;
+namespace TKJournal\Vendor\Jose\Component\Checker;
 
 interface ClaimChecker
 {

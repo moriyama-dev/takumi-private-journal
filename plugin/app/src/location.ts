@@ -49,7 +49,7 @@ export function mapUrl( loc: EntryLocation ): string {
 	return `https://www.openstreetmap.org/?mlat=${ loc.lat }&mlon=${ loc.lng }#map=15/${ loc.lat }/${ loc.lng }`;
 }
 
-const removedKey = ( date: string ) => `hibi-place-removed-${ date }`;
+const removedKey = ( date: string ) => `tkjournal-place-removed-${ date }`;
 
 /** Whether the writer removed the place of this day on this device. */
 export function placeRemoved( date: string ): boolean {

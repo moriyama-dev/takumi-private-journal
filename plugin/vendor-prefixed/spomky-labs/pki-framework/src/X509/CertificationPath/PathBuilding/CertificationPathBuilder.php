@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathBuilding;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathBuilding;
 
 use function count;
 use function hash;
 use function spl_object_id;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception\StringPreparationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateBundle;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\CertificationPath;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathBuildingException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\Exception\StringPreparationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateBundle;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\CertificationPath;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathBuildingException;
 
 /**
  * Class for resolving certification paths.

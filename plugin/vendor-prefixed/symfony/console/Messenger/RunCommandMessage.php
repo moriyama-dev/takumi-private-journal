@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Messenger;
+namespace TKJournal\Vendor\Symfony\Component\Console\Messenger;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\RunCommandFailedException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RunCommandFailedException;
 
 /**
  * @author Kevin Bond <kevinbond@gmail.com>

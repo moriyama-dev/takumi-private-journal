@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Tester;
+namespace TKJournal\Vendor\Symfony\Component\Console\Tester;
 
 use PHPUnit\Framework\Assert;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutput;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\StreamOutput;
-use Hibi\Vendor\Symfony\Component\Console\Tester\Constraint\CommandIsSuccessful;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\StreamOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Tester\Constraint\CommandIsSuccessful;
 
 /**
  * @author Amrouche Hamza <hamza.simperfit@gmail.com>

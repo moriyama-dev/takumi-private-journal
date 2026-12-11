@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Log;
+namespace TKJournal\Vendor\Psr\Log;
 
 /**
  * Describes log levels.

@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Attribute;
+namespace TKJournal\Vendor\Symfony\Component\Console\Attribute;
 
 /**
  * Service tag to autoconfigure commands.

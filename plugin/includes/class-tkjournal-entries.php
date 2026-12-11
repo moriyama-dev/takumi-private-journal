@@ -2,12 +2,12 @@
 /**
  * Reads and writes journal entries: one entry per author per day.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Entries {
+class TKJournal_Entries {
 
 	/**
 	 * A revision is kept when the previous one is at least this old.
@@ -35,10 +35,10 @@ class Hibi_Entries {
 	public static function find( $user_id, $date ) {
 		$query = new WP_Query(
 			array(
-				'post_type'              => Hibi_Entry_Type::POST_TYPE,
+				'post_type'              => TKJournal_Entry_Type::POST_TYPE,
 				'post_status'            => 'private',
 				'author'                 => (int) $user_id,
-				'meta_key'               => '_hibi_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Indexed lookup on a small, per-author set.
+				'meta_key'               => '_tkjournal_date', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Indexed lookup on a small, per-author set.
 				'meta_value'             => $date, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- See above.
 				'posts_per_page'         => 1,
 				'orderby'                => 'ID',
@@ -87,16 +87,16 @@ class Hibi_Entries {
 	 * @param int    $user_id User ID.
 	 * @param string $date    YYYY-MM-DD.
 	 * @param array  $fields  content, mood, tags, weather, location, base_version, final.
-	 * @return array|WP_Error Saved entry, or WP_Error (hibi_conflict carries the server entry).
+	 * @return array|WP_Error Saved entry, or WP_Error (tkjournal_conflict carries the server entry).
 	 */
 	public static function save( $user_id, $date, array $fields ) {
 		global $wpdb;
 
-		$lock = 'hibi_entry_' . (int) $user_id . '_' . $date;
+		$lock = 'tkjournal_entry_' . (int) $user_id . '_' . $date;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Named locks have no WordPress API.
 		$got = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 10)', $lock ) );
 		if ( 1 !== $got ) {
-			return new WP_Error( 'hibi_busy', __( 'The entry is being saved from another request. Please try again.', 'hibi-journal' ), array( 'status' => 503 ) );
+			return new WP_Error( 'tkjournal_busy', __( 'The entry is being saved from another request. Please try again.', 'takumi-private-journal' ), array( 'status' => 503 ) );
 		}
 
 		try {
@@ -119,10 +119,10 @@ class Hibi_Entries {
 	public static function ensure( $user_id, $date ) {
 		global $wpdb;
 
-		$lock = 'hibi_entry_' . (int) $user_id . '_' . $date;
+		$lock = 'tkjournal_entry_' . (int) $user_id . '_' . $date;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Named locks have no WordPress API.
 		if ( 1 !== (int) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, 10)', $lock ) ) ) {
-			return new WP_Error( 'hibi_busy', __( 'The entry is being saved from another request. Please try again.', 'hibi-journal' ), array( 'status' => 503 ) );
+			return new WP_Error( 'tkjournal_busy', __( 'The entry is being saved from another request. Please try again.', 'takumi-private-journal' ), array( 'status' => 503 ) );
 		}
 		try {
 			$post = self::find( $user_id, $date );
@@ -130,21 +130,21 @@ class Hibi_Entries {
 				return $post->ID;
 			}
 			$postarr = array(
-				'post_type'    => Hibi_Entry_Type::POST_TYPE,
+				'post_type'    => TKJournal_Entry_Type::POST_TYPE,
 				'post_status'  => 'private',
 				'post_author'  => (int) $user_id,
 				'post_title'   => $date,
 				'post_content' => '',
 			);
-			list( $postarr['post_date'], $postarr['post_date_gmt'] ) = Hibi_Day::noon( $date );
+			list( $postarr['post_date'], $postarr['post_date_gmt'] ) = TKJournal_Day::noon( $date );
 			$post_id = wp_insert_post( $postarr, true );
 			if ( is_wp_error( $post_id ) ) {
 				return $post_id;
 			}
-			update_post_meta( $post_id, '_hibi_date', $date );
-			update_post_meta( $post_id, '_hibi_version', 0 );
-			update_post_meta( $post_id, '_hibi_char_count', 0 );
-			update_post_meta( $post_id, '_hibi_updated_at', time() );
+			update_post_meta( $post_id, '_tkjournal_date', $date );
+			update_post_meta( $post_id, '_tkjournal_version', 0 );
+			update_post_meta( $post_id, '_tkjournal_char_count', 0 );
+			update_post_meta( $post_id, '_tkjournal_updated_at', time() );
 			return $post_id;
 		} finally {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- See above.
@@ -162,13 +162,13 @@ class Hibi_Entries {
 	 */
 	private static function save_locked( $user_id, $date, array $fields ) {
 		$post    = self::find( $user_id, $date );
-		$current = $post ? (int) get_post_meta( $post->ID, '_hibi_version', true ) : 0;
+		$current = $post ? (int) get_post_meta( $post->ID, '_tkjournal_version', true ) : 0;
 		$base    = isset( $fields['base_version'] ) ? (int) $fields['base_version'] : 0;
 
 		if ( $base !== $current ) {
 			return new WP_Error(
-				'hibi_conflict',
-				__( 'This entry was updated on another device.', 'hibi-journal' ),
+				'tkjournal_conflict',
+				__( 'This entry was updated on another device.', 'takumi-private-journal' ),
 				array(
 					'status' => 409,
 					'entry'  => self::get( $user_id, $date ),
@@ -179,13 +179,13 @@ class Hibi_Entries {
 		$content = isset( $fields['content'] ) ? self::normalize_content( $fields['content'] ) : ( $post ? $post->post_content : '' );
 
 		$postarr = array(
-			'post_type'    => Hibi_Entry_Type::POST_TYPE,
+			'post_type'    => TKJournal_Entry_Type::POST_TYPE,
 			'post_status'  => 'private',
 			'post_author'  => (int) $user_id,
 			'post_title'   => $date,
 			'post_content' => $content,
 		);
-		list( $postarr['post_date'], $postarr['post_date_gmt'] ) = Hibi_Day::noon( $date );
+		list( $postarr['post_date'], $postarr['post_date_gmt'] ) = TKJournal_Day::noon( $date );
 
 		self::$allow_revision = $post ? self::revision_due( $post->ID, ! empty( $fields['final'] ) ) : false;
 
@@ -212,41 +212,41 @@ class Hibi_Entries {
 			return $post_id;
 		}
 
-		update_post_meta( $post_id, '_hibi_date', $date );
-		update_post_meta( $post_id, '_hibi_version', $current + 1 );
-		update_post_meta( $post_id, '_hibi_char_count', self::char_count( $content ) );
+		update_post_meta( $post_id, '_tkjournal_date', $date );
+		update_post_meta( $post_id, '_tkjournal_version', $current + 1 );
+		update_post_meta( $post_id, '_tkjournal_char_count', self::char_count( $content ) );
 		// post_modified equals post_date (noon) on insert, so keep the real time here.
-		update_post_meta( $post_id, '_hibi_updated_at', time() );
+		update_post_meta( $post_id, '_tkjournal_updated_at', time() );
 
 		if ( array_key_exists( 'mood', $fields ) ) {
 			$mood = self::sanitize_mood( $fields['mood'] );
 			if ( null === $mood ) {
-				delete_post_meta( $post_id, '_hibi_mood' );
+				delete_post_meta( $post_id, '_tkjournal_mood' );
 			} else {
-				update_post_meta( $post_id, '_hibi_mood', $mood );
+				update_post_meta( $post_id, '_tkjournal_mood', $mood );
 			}
 		}
 
 		if ( array_key_exists( 'tags', $fields ) ) {
-			wp_set_object_terms( $post_id, self::sanitize_tags( $fields['tags'] ), Hibi_Entry_Type::TAXONOMY, false );
+			wp_set_object_terms( $post_id, self::sanitize_tags( $fields['tags'] ), TKJournal_Entry_Type::TAXONOMY, false );
 		}
 
 		if ( array_key_exists( 'weather', $fields ) ) {
 			$weather = self::sanitize_weather( $fields['weather'] );
 			if ( null === $weather ) {
-				delete_post_meta( $post_id, '_hibi_weather' );
+				delete_post_meta( $post_id, '_tkjournal_weather' );
 			} else {
-				update_post_meta( $post_id, '_hibi_weather', wp_slash( wp_json_encode( $weather ) ) );
+				update_post_meta( $post_id, '_tkjournal_weather', wp_slash( wp_json_encode( $weather ) ) );
 			}
 		}
 
 		if ( array_key_exists( 'location', $fields ) ) {
-			$settings = Hibi_Settings::get( $user_id );
+			$settings = TKJournal_Settings::get( $user_id );
 			$location = $settings['location_enabled'] ? self::sanitize_location( $fields['location'] ) : null;
 			if ( null === $location ) {
-				delete_post_meta( $post_id, '_hibi_location' );
+				delete_post_meta( $post_id, '_tkjournal_location' );
 			} else {
-				update_post_meta( $post_id, '_hibi_location', wp_slash( wp_json_encode( $location ) ) );
+				update_post_meta( $post_id, '_tkjournal_location', wp_slash( wp_json_encode( $location ) ) );
 			}
 		}
 
@@ -257,7 +257,7 @@ class Hibi_Entries {
 		 * @param int    $user_id Author.
 		 * @param string $date    YYYY-MM-DD.
 		 */
-		do_action( 'hibi_entry_saved', $post_id, $user_id, $date );
+		do_action( 'tkjournal_entry_saved', $post_id, $user_id, $date );
 
 		return self::to_array( get_post( $post_id ) );
 	}
@@ -298,7 +298,7 @@ class Hibi_Entries {
 	 */
 	public static function filter_revision( $has_changed, $last_revision, $post ) {
 		unset( $last_revision );
-		if ( $post instanceof WP_Post && Hibi_Entry_Type::POST_TYPE === $post->post_type && ! self::$allow_revision ) {
+		if ( $post instanceof WP_Post && TKJournal_Entry_Type::POST_TYPE === $post->post_type && ! self::$allow_revision ) {
 			return false;
 		}
 		return $has_changed;
@@ -311,21 +311,21 @@ class Hibi_Entries {
 	 * @return array
 	 */
 	public static function to_array( WP_Post $post ) {
-		$mood   = get_post_meta( $post->ID, '_hibi_mood', true );
-		$terms  = wp_get_object_terms( $post->ID, Hibi_Entry_Type::TAXONOMY, array( 'fields' => 'names' ) );
-		$photos = Hibi_Photos::for_entries( array( $post->ID ) );
+		$mood   = get_post_meta( $post->ID, '_tkjournal_mood', true );
+		$terms  = wp_get_object_terms( $post->ID, TKJournal_Entry_Type::TAXONOMY, array( 'fields' => 'names' ) );
+		$photos = TKJournal_Photos::for_entries( array( $post->ID ) );
 
 		return array(
-			'date'       => (string) get_post_meta( $post->ID, '_hibi_date', true ),
+			'date'       => (string) get_post_meta( $post->ID, '_tkjournal_date', true ),
 			'exists'     => true,
 			'content'    => $post->post_content,
 			'mood'       => '' === $mood ? null : (int) $mood,
 			'tags'       => is_wp_error( $terms ) ? array() : array_values( $terms ),
-			'weather'    => self::decode_json_meta( $post->ID, '_hibi_weather' ),
-			'location'   => self::decode_json_meta( $post->ID, '_hibi_location' ),
-			'char_count' => (int) get_post_meta( $post->ID, '_hibi_char_count', true ),
+			'weather'    => self::decode_json_meta( $post->ID, '_tkjournal_weather' ),
+			'location'   => self::decode_json_meta( $post->ID, '_tkjournal_location' ),
+			'char_count' => (int) get_post_meta( $post->ID, '_tkjournal_char_count', true ),
 			'photos'     => isset( $photos[ $post->ID ] ) ? $photos[ $post->ID ] : array(),
-			'version'    => (int) get_post_meta( $post->ID, '_hibi_version', true ),
+			'version'    => (int) get_post_meta( $post->ID, '_tkjournal_version', true ),
 			'updated_at' => self::updated_at( $post ),
 		);
 	}
@@ -337,7 +337,7 @@ class Hibi_Entries {
 	 * @return string
 	 */
 	private static function updated_at( WP_Post $post ) {
-		$time = (int) get_post_meta( $post->ID, '_hibi_updated_at', true );
+		$time = (int) get_post_meta( $post->ID, '_tkjournal_updated_at', true );
 		return $time ? gmdate( 'c', $time ) : (string) get_post_modified_time( 'c', true, $post );
 	}
 

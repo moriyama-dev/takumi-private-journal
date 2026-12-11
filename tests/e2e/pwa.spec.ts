@@ -16,7 +16,7 @@ async function openControlled( page: Page, path = '/' ) {
 	}
 	await expect.poll( () => page.evaluate( () => !! navigator.serviceWorker.controller ) ).toBe( true );
 	// The worker stores the shell itself when it activates.
-	await expect.poll( () => page.evaluate( async () => !! ( await caches.match( '/__hibi_shell__' ) ) ) ).toBe( true );
+	await expect.poll( () => page.evaluate( async () => !! ( await caches.match( '/__tkjournal_shell__' ) ) ) ).toBe( true );
 	await page.getByLabel( '本文' ).waitFor();
 }
 
@@ -25,7 +25,7 @@ test( 'installable: manifest, icons and service worker', async ( { page, request
 	const href = await page.locator( 'link[rel=manifest]' ).getAttribute( 'href' );
 	expect( await page.locator( 'link[rel=manifest]' ).getAttribute( 'crossorigin' ) ).toBe( 'use-credentials' );
 	const manifest = await ( await request.get( href as string ) ).json();
-	expect( manifest ).toMatchObject( { name: 'Hibi', display: 'standalone', start_url: '/' } );
+	expect( manifest ).toMatchObject( { name: 'Takumi Private Journal', display: 'standalone', start_url: '/' } );
 	for ( const icon of manifest.icons ) {
 		expect( ( await request.get( icon.src ) ).status() ).toBe( 200 );
 	}
@@ -58,7 +58,7 @@ test( 'written offline, kept across a reload, sent when back online', async ( { 
 
 	// The draft is gone once the server has it.
 	await expect.poll( () => page.evaluate( () => new Promise( ( r ) => {
-		const req = indexedDB.open( Object.keys( {} ).length ? '' : `hibi-${ ( JSON.parse( document.getElementById( 'hibi-bootstrap' )!.textContent! ) ).user.id }` );
+		const req = indexedDB.open( Object.keys( {} ).length ? '' : `tkjournal-${ ( JSON.parse( document.getElementById( 'tkjournal-bootstrap' )!.textContent! ) ).user.id }` );
 		req.onsuccess = () => {
 			const all = req.result.transaction( 'drafts' ).objectStore( 'drafts' ).getAll();
 			all.onsuccess = () => r( all.result.length );
@@ -118,5 +118,5 @@ test( 'weather place from the settings fills in today', async ( { page } ) => {
 	await page.goto( '/' );
 	// Open-Meteo answers from the network; allow for a slow first response.
 	await expect( page.locator( '.chip.weather' ) ).toBeVisible( { timeout: 20000 } );
-	await expect.poll( () => php<{ weather: { source: string } | null }>( `echo wp_json_encode( Hibi_Entries::get( (int) get_user_by( 'login', 'hibi-e2e' )->ID, '${ today() }' ) );` ).weather?.source, { timeout: 8000 } ).toBe( 'open-meteo' );
+	await expect.poll( () => php<{ weather: { source: string } | null }>( `echo wp_json_encode( TKJournal_Entries::get( (int) get_user_by( 'login', 'tkjournal-e2e' )->ID, '${ today() }' ) );` ).weather?.source, { timeout: 8000 } ).toBe( 'open-meteo' );
 } );

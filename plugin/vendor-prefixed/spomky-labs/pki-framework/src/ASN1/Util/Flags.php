@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Util;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Util;
 
 use function assert;
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use function count;
 use function is_array;
 use function ord;
 use OutOfBoundsException;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
 
 /**
  * Class to handle a bit string as a field of flags.

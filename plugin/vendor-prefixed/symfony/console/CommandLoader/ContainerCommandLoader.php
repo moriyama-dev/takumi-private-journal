@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\CommandLoader;
+namespace TKJournal\Vendor\Symfony\Component\Console\CommandLoader;
 
-use Hibi\Vendor\Psr\Container\ContainerInterface;
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
+use TKJournal\Vendor\Psr\Container\ContainerInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
 
 /**
  * Loads commands from a PSR-11 container.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp;
+namespace TKJournal\Vendor\GuzzleHttp;
 
 /**
  * This class contains a list of built-in Guzzle request options.
@@ -48,7 +48,7 @@ final class RequestOptions
     public const AUTH = 'auth';
 
     /**
-     * body: (resource|string|null|int|float|bool|\Hibi\Vendor\Psr\Http\Message\StreamInterface|(callable&object)|\Iterator|\Stringable)
+     * body: (resource|string|null|int|float|bool|\TKJournal\Vendor\Psr\Http\Message\StreamInterface|(callable&object)|\Iterator|\Stringable)
      * Body to send in the request. Callable arrays are arrays, and arrays are
      * not valid body values in Guzzle.
      */
@@ -71,7 +71,7 @@ final class RequestOptions
     public const CERT_TYPE = 'cert_type';
 
     /**
-     * cookies: (false|Hibi\Vendor\GuzzleHttp\Cookie\CookieJarInterface, default=false)
+     * cookies: (false|TKJournal\Vendor\GuzzleHttp\Cookie\CookieJarInterface, default=false)
      * Specifies whether or not cookies are used in a request or what cookie
      * jar to use or what cookies to send. This option only works if your
      * handler has the `cookie` middleware. Valid values are `false` and
@@ -352,7 +352,7 @@ final class RequestOptions
     public const QUERY = 'query';
 
     /**
-     * sink: (resource|string|\Hibi\Vendor\Psr\Http\Message\StreamInterface) Where the data
+     * sink: (resource|string|\TKJournal\Vendor\Psr\Http\Message\StreamInterface) Where the data
      * of the response is written to. Defaults to a PHP temp stream. Providing
      * a string will write data to a file by the given name.
      */

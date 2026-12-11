@@ -5,12 +5,12 @@
  * Kept in one class so the LIKE scan can later be swapped for a full-text
  * index without touching the API.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Search {
+class TKJournal_Search {
 
 	const PAGE_SIZE = 20;
 
@@ -64,13 +64,13 @@ class Hibi_Search {
 
 		$collate = self::collation_available() ? ' COLLATE ' . self::COLLATION : '';
 		$where   = array( 'p.post_type = %s', "p.post_status = 'private'", 'p.post_author = %d' );
-		$params  = array( Hibi_Entry_Type::POST_TYPE, (int) $user_id );
+		$params  = array( TKJournal_Entry_Type::POST_TYPE, (int) $user_id );
 
 		foreach ( $terms as $term ) {
 			$where[]  = "p.post_content LIKE %s{$collate}";
 			$params[] = '%' . $wpdb->esc_like( $term ) . '%';
 		}
-		if ( Hibi_Day::is_valid( $cursor ) ) {
+		if ( TKJournal_Day::is_valid( $cursor ) ) {
 			$where[]  = 'd.meta_value < %s';
 			$params[] = $cursor;
 		}
@@ -79,8 +79,8 @@ class Hibi_Search {
 		$where_sql = implode( ' AND ', $where );
 		$sql       = "SELECT p.ID AS id, d.meta_value AS day, p.post_content AS content, m.meta_value AS mood
 			FROM {$wpdb->posts} p
-			INNER JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = '_hibi_date'
-			LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_hibi_mood'
+			INNER JOIN {$wpdb->postmeta} d ON d.post_id = p.ID AND d.meta_key = '_tkjournal_date'
+			LEFT JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_tkjournal_mood'
 			WHERE {$where_sql}
 			ORDER BY d.meta_value DESC
 			LIMIT %d";
@@ -95,7 +95,7 @@ class Hibi_Search {
 			$items[] = array(
 				'date'     => $row->day,
 				'mood'     => null === $row->mood ? null : (int) $row->mood,
-				'segments' => self::snippet( Hibi_Query::plain_excerpt( $row->content ), $terms ),
+				'segments' => self::snippet( TKJournal_Query::plain_excerpt( $row->content ), $terms ),
 			);
 		}
 
@@ -189,12 +189,12 @@ class Hibi_Search {
 	private static function collation_available() {
 		static $available = null;
 		if ( null === $available ) {
-			$cached = get_transient( 'hibi_search_collation' );
+			$cached = get_transient( 'tkjournal_search_collation' );
 			if ( false === $cached ) {
 				global $wpdb;
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One-off capability probe, cached for a day.
 				$cached = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM information_schema.COLLATIONS WHERE COLLATION_NAME = %s', self::COLLATION ) ) > 0 ? 'yes' : 'no';
-				set_transient( 'hibi_search_collation', $cached, DAY_IN_SECONDS );
+				set_transient( 'tkjournal_search_collation', $cached, DAY_IN_SECONDS );
 			}
 			$available = 'yes' === $cached;
 		}

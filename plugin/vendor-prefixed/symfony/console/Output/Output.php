@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Output;
+namespace TKJournal\Vendor\Symfony\Component\Console\Output;
 
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterInterface;
 
 /**
  * Base class for output classes.

@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension;
 
 use ArrayIterator;
 use function count;
 use Countable;
 use IteratorAggregate;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Target;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Targets;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Target;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Targets;
 
 /**
  * Implements 'AC Targeting' certificate extension.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Log;
+namespace TKJournal\Vendor\Psr\Log;
 
 /**
  * Basic Implementation of LoggerAwareInterface.

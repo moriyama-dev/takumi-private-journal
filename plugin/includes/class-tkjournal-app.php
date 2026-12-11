@@ -4,19 +4,19 @@
  * web app manifest.
  *
  * The app lives at /journal/ with any theme. When the active theme
- * declares support for "hibi-app" (the Hibi theme does), the app takes the
+ * declares support for "tkjournal-app" (the Takumi Private Journal theme does), the app takes the
  * site's front page instead and its screens move to the root (/d/<date>/,
  * /calendar/ ...).
  *
  * The shell is a page of its own, not a theme template: no theme styles or
  * scripts reach the app, whatever theme is active.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_App {
+class TKJournal_App {
 
 	/**
 	 * Screens besides today and a date, without slashes.
@@ -43,7 +43,7 @@ class Hibi_App {
 	 * @return bool
 	 */
 	public static function theme_mode() {
-		return current_theme_supports( 'hibi-app' );
+		return current_theme_supports( 'tkjournal-app' );
 	}
 
 	/**
@@ -57,7 +57,7 @@ class Hibi_App {
 		 *
 		 * @param string $slug Path segment.
 		 */
-		$slug = sanitize_title( (string) apply_filters( 'hibi_app_slug', 'journal' ) );
+		$slug = sanitize_title( (string) apply_filters( 'tkjournal_app_slug', 'journal' ) );
 		return '' === $slug ? 'journal' : $slug;
 	}
 
@@ -89,15 +89,15 @@ class Hibi_App {
 	}
 
 	public static function rewrites() {
-		add_rewrite_rule( '^hibi-sw\.js$', 'index.php?hibi_asset=sw', 'top' );
-		add_rewrite_rule( '^hibi-manifest\.webmanifest$', 'index.php?hibi_asset=manifest', 'top' );
+		add_rewrite_rule( '^tkjournal-sw\.js$', 'index.php?tkjournal_asset=sw', 'top' );
+		add_rewrite_rule( '^tkjournal-manifest\.webmanifest$', 'index.php?tkjournal_asset=manifest', 'top' );
 
 		$prefix = self::theme_mode() ? '' : preg_quote( self::slug(), '#' ) . '/';
 		if ( '' !== $prefix ) {
-			add_rewrite_rule( '^' . self::slug() . '/?$', 'index.php?hibi_view=today', 'top' );
+			add_rewrite_rule( '^' . self::slug() . '/?$', 'index.php?tkjournal_view=today', 'top' );
 		}
-		add_rewrite_rule( '^' . $prefix . 'd/(\d{4}-\d{2}-\d{2})/?$', 'index.php?hibi_view=day&hibi_date=$matches[1]', 'top' );
-		add_rewrite_rule( '^' . $prefix . '(' . implode( '|', array_map( 'preg_quote', self::VIEWS ) ) . ')/?$', 'index.php?hibi_view=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . $prefix . 'd/(\d{4}-\d{2}-\d{2})/?$', 'index.php?tkjournal_view=day&tkjournal_date=$matches[1]', 'top' );
+		add_rewrite_rule( '^' . $prefix . '(' . implode( '|', array_map( 'preg_quote', self::VIEWS ) ) . ')/?$', 'index.php?tkjournal_view=$matches[1]', 'top' );
 	}
 
 	/**
@@ -106,14 +106,14 @@ class Hibi_App {
 	 */
 	public static function maybe_flush_rewrites() {
 		$signature = self::RULES_VERSION . '|' . ( self::theme_mode() ? 'theme' : self::slug() );
-		if ( get_option( 'hibi_rewrite_signature' ) !== $signature ) {
+		if ( get_option( 'tkjournal_rewrite_signature' ) !== $signature ) {
 			flush_rewrite_rules( false );
-			update_option( 'hibi_rewrite_signature', $signature, false );
+			update_option( 'tkjournal_rewrite_signature', $signature, false );
 		}
 	}
 
 	public static function flush_rewrites() {
-		delete_option( 'hibi_rewrite_signature' );
+		delete_option( 'tkjournal_rewrite_signature' );
 	}
 
 	/**
@@ -121,9 +121,9 @@ class Hibi_App {
 	 * @return string[]
 	 */
 	public static function query_vars( $vars ) {
-		$vars[] = 'hibi_view';
-		$vars[] = 'hibi_date';
-		$vars[] = 'hibi_asset';
+		$vars[] = 'tkjournal_view';
+		$vars[] = 'tkjournal_date';
+		$vars[] = 'tkjournal_asset';
 		return $vars;
 	}
 
@@ -133,7 +133,7 @@ class Hibi_App {
 	 * @return bool
 	 */
 	public static function is_app_request() {
-		return '' !== (string) get_query_var( 'hibi_view' ) || ( self::theme_mode() && is_front_page() );
+		return '' !== (string) get_query_var( 'tkjournal_view' ) || ( self::theme_mode() && is_front_page() );
 	}
 
 	/**
@@ -147,8 +147,8 @@ class Hibi_App {
 		if ( ! is_user_logged_in() ) {
 			auth_redirect();
 		}
-		if ( ! current_user_can( Hibi_Rest::capability() ) ) {
-			wp_die( esc_html__( 'You cannot use the journal.', 'hibi-journal' ), '', array( 'response' => 403 ) );
+		if ( ! current_user_can( TKJournal_Rest::capability() ) ) {
+			wp_die( esc_html__( 'You cannot use the journal.', 'takumi-private-journal' ), '', array( 'response' => 403 ) );
 		}
 
 		// The app speaks the language of the user's profile.
@@ -158,9 +158,9 @@ class Hibi_App {
 		status_header( 200 );
 		header( 'Content-Type: text/html; charset=utf-8' );
 		// Lets the service worker keep this page, and only this kind of page, for offline use.
-		header( 'X-Hibi-Shell: 1' );
+		header( 'X-TKJournal-Shell: 1' );
 		header( 'X-Robots-Tag: noindex, nofollow' );
-		require HIBI_PLUGIN_DIR . 'templates/app.php';
+		require TKJOURNAL_PLUGIN_DIR . 'templates/app.php';
 		exit;
 	}
 
@@ -174,7 +174,7 @@ class Hibi_App {
 		if ( false !== $build ) {
 			return $build;
 		}
-		$path     = HIBI_PLUGIN_DIR . 'assets/app/manifest.json';
+		$path     = TKJOURNAL_PLUGIN_DIR . 'assets/app/manifest.json';
 		$manifest = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 		if ( ! is_array( $manifest ) || empty( $manifest['src/main.tsx']['file'] ) ) {
 			$build = null;
@@ -206,7 +206,7 @@ class Hibi_App {
 	 * @return string
 	 */
 	public static function asset_url( $file ) {
-		return HIBI_PLUGIN_URL . 'assets/' . ltrim( $file, '/' );
+		return TKJOURNAL_PLUGIN_URL . 'assets/' . ltrim( $file, '/' );
 	}
 
 	/**
@@ -215,10 +215,11 @@ class Hibi_App {
 	 * @return array
 	 */
 	public static function bootstrap() {
-		$data               = Hibi_Rest::bootstrap_data();
+		$data               = TKJournal_Rest::bootstrap_data();
 		$data['locale']     = str_replace( '_', '-', determine_locale() );
-		$data['i18n']       = Hibi_Strings::all();
-		$data['prompts']    = Hibi_Strings::prompts();
+		$data['version']    = TKJOURNAL_VERSION;
+		$data['i18n']       = TKJournal_Strings::all();
+		$data['prompts']    = TKJournal_Strings::prompts();
 		// wp_logout_url() returns an HTML-escaped URL; the app needs it raw.
 		$data['logout_url'] = html_entity_decode( wp_logout_url( wp_login_url( self::url() ) ), ENT_QUOTES );
 		return $data;
@@ -230,7 +231,7 @@ class Hibi_App {
 	 * @return string[]
 	 */
 	public static function precache() {
-		$base  = (string) wp_parse_url( HIBI_PLUGIN_URL, PHP_URL_PATH ) . 'assets/';
+		$base  = (string) wp_parse_url( TKJOURNAL_PLUGIN_URL, PHP_URL_PATH ) . 'assets/';
 		$build = self::build();
 		$paths = array();
 		foreach ( $build ? $build['chunks'] : array() as $file ) {
@@ -243,14 +244,14 @@ class Hibi_App {
 	}
 
 	/**
-	 * Serves /hibi-sw.js and /hibi-manifest.webmanifest. Runs before any
+	 * Serves /tkjournal-sw.js and /tkjournal-manifest.webmanifest. Runs before any
 	 * access gate redirects logged-out visitors: neither file holds journal
 	 * data, and the browser must be able to update the worker at any time.
 	 *
 	 * @param WP $wp Request.
 	 */
 	public static function serve_files( $wp ) {
-		$asset = isset( $wp->query_vars['hibi_asset'] ) ? $wp->query_vars['hibi_asset'] : '';
+		$asset = isset( $wp->query_vars['tkjournal_asset'] ) ? $wp->query_vars['tkjournal_asset'] : '';
 		if ( 'sw' === $asset ) {
 			self::send_service_worker();
 		}
@@ -260,17 +261,17 @@ class Hibi_App {
 	}
 
 	private static function send_service_worker() {
-		$source   = HIBI_PLUGIN_DIR . 'assets/sw.js';
+		$source   = TKJOURNAL_PLUGIN_DIR . 'assets/sw.js';
 		$precache = self::precache();
 		if ( is_user_logged_in() ) {
 			switch_to_user_locale( get_current_user_id() );
 		}
 		$config = array(
-			'version'  => substr( md5( HIBI_VERSION . implode( ',', $precache ) . filemtime( $source ) ), 0, 12 ),
+			'version'  => substr( md5( TKJOURNAL_VERSION . implode( ',', $precache ) . filemtime( $source ) ), 0, 12 ),
 			'home'     => self::base_path(),
 			'precache' => $precache,
 			'icon'     => (string) wp_parse_url( self::asset_url( 'icons/icon-192.png' ), PHP_URL_PATH ),
-			'offline'  => __( 'You are offline. Connect and open the app again.', 'hibi-journal' ),
+			'offline'  => __( 'You are offline. Connect and open the app again.', 'takumi-private-journal' ),
 		);
 
 		status_header( 200 );
@@ -279,7 +280,7 @@ class Hibi_App {
 		header( 'Cache-Control: no-cache' );
 		header( 'X-Content-Type-Options: nosniff' );
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- JSON and a static script shipped with the plugin, sent as JavaScript.
-		echo 'self.HIBI_SW = ' . wp_json_encode( $config, JSON_UNESCAPED_SLASHES ) . ";\n" . file_get_contents( $source );
+		echo 'self.TKJOURNAL_SW = ' . wp_json_encode( $config, JSON_UNESCAPED_SLASHES ) . ";\n" . file_get_contents( $source );
 		exit;
 	}
 
@@ -296,9 +297,9 @@ class Hibi_App {
 			);
 		};
 		$manifest = array(
-			'name'             => 'Hibi',
-			'short_name'       => 'Hibi',
-			'description'      => __( 'A private daily journal.', 'hibi-journal' ),
+			'name'             => 'Takumi Private Journal',
+			'short_name'       => 'Journal',
+			'description'      => __( 'A private daily journal.', 'takumi-private-journal' ),
 			'lang'             => str_replace( '_', '-', determine_locale() ),
 			'id'               => self::base_path(),
 			'start_url'        => self::base_path(),

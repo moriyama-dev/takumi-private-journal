@@ -11,16 +11,16 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Minishlink\WebPush;
+namespace TKJournal\Vendor\Minishlink\WebPush;
 
-use Hibi\Vendor\Base64Url\Base64Url;
-use Hibi\Vendor\GuzzleHttp\Client;
-use Hibi\Vendor\GuzzleHttp\Pool;
-use Hibi\Vendor\GuzzleHttp\Exception\ConnectException;
-use Hibi\Vendor\GuzzleHttp\Exception\RequestException;
-use Hibi\Vendor\GuzzleHttp\Psr7\Request;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\Base64Url\Base64Url;
+use TKJournal\Vendor\GuzzleHttp\Client;
+use TKJournal\Vendor\GuzzleHttp\Pool;
+use TKJournal\Vendor\GuzzleHttp\Exception\ConnectException;
+use TKJournal\Vendor\GuzzleHttp\Exception\RequestException;
+use TKJournal\Vendor\GuzzleHttp\Psr7\Request;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 class WebPush
 {

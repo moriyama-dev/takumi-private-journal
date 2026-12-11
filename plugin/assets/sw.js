@@ -1,6 +1,6 @@
 /**
- * Hibi service worker. Served by WordPress at /hibi-sw.js, which prepends
- * `self.HIBI_SW = { version, home, precache }`.
+ * Takumi Private Journal service worker. Served by WordPress at /tkjournal-sw.js, which prepends
+ * `self.TKJOURNAL_SW = { version, home, precache }`.
  *
  * - App screens: network first, falling back to the last shell, so the app
  *   opens offline.
@@ -11,12 +11,12 @@
  */
 /* eslint-env serviceworker */
 
-const CFG = self.HIBI_SW;
-const STATIC = 'hibi-static-' + CFG.version;
-const SHELL = 'hibi-shell';
-const API = 'hibi-api';
-const PHOTOS = 'hibi-photos';
-const SHELL_KEY = CFG.home + '__hibi_shell__';
+const CFG = self.TKJOURNAL_SW;
+const STATIC = 'tkjournal-static-' + CFG.version;
+const SHELL = 'tkjournal-shell';
+const API = 'tkjournal-api';
+const PHOTOS = 'tkjournal-photos';
+const SHELL_KEY = CFG.home + '__tkjournal_shell__';
 const NAV_TIMEOUT_MS = 4000;
 const LIMITS = { [ API ]: 300, [ PHOTOS ]: 300 };
 
@@ -33,7 +33,7 @@ self.addEventListener( 'activate', ( event ) => {
 	event.waitUntil(
 		caches
 			.keys()
-			.then( ( keys ) => Promise.all( keys.filter( ( k ) => k.startsWith( 'hibi-static-' ) && k !== STATIC ).map( ( k ) => caches.delete( k ) ) ) )
+			.then( ( keys ) => Promise.all( keys.filter( ( k ) => k.startsWith( 'tkjournal-static-' ) && k !== STATIC ).map( ( k ) => caches.delete( k ) ) ) )
 			.then( () => self.clients.claim() )
 			// The page that installed the worker never passed through it, so
 			// fetch the shell now: the app must open offline from the next start.
@@ -54,7 +54,7 @@ async function warmShell() {
 /** Only the logged-in app page is stored, never a login form or an error page. */
 async function keepShell( response ) {
 	const type = response.headers.get( 'Content-Type' ) || '';
-	if ( response.ok && ! response.redirected && type.includes( 'text/html' ) && response.headers.get( 'X-Hibi-Shell' ) === '1' ) {
+	if ( response.ok && ! response.redirected && type.includes( 'text/html' ) && response.headers.get( 'X-TKJournal-Shell' ) === '1' ) {
 		await put( SHELL, SHELL_KEY, response.clone() );
 	}
 }
@@ -90,7 +90,7 @@ function isAppPath( url ) {
 }
 
 function isApi( url ) {
-	return url.pathname.includes( '/wp-json/hibi/v1/' ) || ( url.searchParams.get( 'rest_route' ) || '' ).startsWith( '/hibi/v1/' );
+	return url.pathname.includes( '/wp-json/tkjournal/v1/' ) || ( url.searchParams.get( 'rest_route' ) || '' ).startsWith( '/tkjournal/v1/' );
 }
 
 function timeout( ms ) {
@@ -108,7 +108,7 @@ async function navigation( request ) {
 			return cached;
 		}
 		const text = String( CFG.offline ).replace( /[&<>]/g, ( c ) => ( { '&': '&amp;', '<': '&lt;', '>': '&gt;' } )[ c ] );
-		return new Response( '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Hibi</title><p style="font-family:sans-serif;padding:24px">' + text + '</p>', {
+		return new Response( '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Journal</title><p style="font-family:sans-serif;padding:24px">' + text + '</p>', {
 			status: 503,
 			headers: { 'Content-Type': 'text/html; charset=utf-8' },
 		} );
@@ -154,7 +154,7 @@ self.addEventListener( 'fetch', ( event ) => {
 	}
 
 	if ( request.mode === 'navigate' ) {
-		if ( isAppPath( url ) && ! url.searchParams.has( 'hibi_photo' ) ) {
+		if ( isAppPath( url ) && ! url.searchParams.has( 'tkjournal_photo' ) ) {
 			event.respondWith( navigation( request ) );
 		}
 		return;
@@ -167,7 +167,7 @@ self.addEventListener( 'fetch', ( event ) => {
 		event.respondWith( networkFirst( request, API ) );
 		return;
 	}
-	if ( url.searchParams.has( 'hibi_photo' ) ) {
+	if ( url.searchParams.has( 'tkjournal_photo' ) ) {
 		event.respondWith( url.searchParams.get( 'size' ) === 'thumb' ? cacheFirst( request, PHOTOS ) : networkFirst( request, PHOTOS ) );
 	}
 } );
@@ -180,9 +180,9 @@ self.addEventListener( 'push', ( event ) => {
 		data = { body: event.data ? event.data.text() : '' };
 	}
 	event.waitUntil(
-		self.registration.showNotification( data.title || 'Hibi', {
+		self.registration.showNotification( data.title || 'Journal', {
 			body: data.body || '',
-			tag: data.tag || 'hibi',
+			tag: data.tag || 'tkjournal',
 			icon: CFG.icon,
 			badge: CFG.icon,
 			data: { url: data.url || CFG.home },

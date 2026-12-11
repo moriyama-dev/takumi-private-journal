@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\ClientException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\JsonException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\RedirectionException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\ServerException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\ClientException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\JsonException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\RedirectionException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\ServerException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 /**
  * Implements common logic for response classes.

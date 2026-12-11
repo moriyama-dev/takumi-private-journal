@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm;
 
-use Hibi\Vendor\Jose\Component\Core\Algorithm;
+use TKJournal\Vendor\Jose\Component\Core\Algorithm;
 
 interface ContentEncryptionAlgorithm extends Algorithm
 {

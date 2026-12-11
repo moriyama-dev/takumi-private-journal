@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Http\Message;
+namespace TKJournal\Vendor\Psr\Http\Message;
 
 interface UploadedFileFactoryInterface
 {

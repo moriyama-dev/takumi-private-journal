@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\GuzzleHttp\Psr7;
+namespace TKJournal\Vendor\GuzzleHttp\Psr7;
 
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
 
 final class Utils
 {
@@ -442,7 +442,7 @@ final class Utils
      */
     private static function warnOnInvalidModifyRequestChange(string $key, string $expected, $value): void
     {
-        hibi_vendor_trigger_deprecation(
+        tkjournal_vendor_trigger_deprecation(
             'guzzlehttp/psr7',
             '2.11',
             'Passing %s to Utils::modifyRequest() change "%s" is deprecated; guzzlehttp/psr7 3.0 requires %s.',
@@ -499,7 +499,7 @@ final class Utils
      * - size: Size of the stream.
      *
      * This method accepts the following `$resource` types:
-     * - `Hibi\Vendor\Psr\Http\Message\StreamInterface`: Returns the value as-is.
+     * - `TKJournal\Vendor\Psr\Http\Message\StreamInterface`: Returns the value as-is.
      * - `string`: Creates a stream object that uses the given string as the contents.
      * - `resource`: Creates a stream object that wraps the given PHP stream resource.
      * - `Iterator`: If the provided value implements `Iterator`, then a read-only
@@ -533,7 +533,7 @@ final class Utils
     {
         if (is_scalar($resource)) {
             if (!is_string($resource)) {
-                hibi_vendor_trigger_deprecation(
+                tkjournal_vendor_trigger_deprecation(
                     'guzzlehttp/psr7',
                     '2.12',
                     'Passing %s to Utils::streamFor() is deprecated; cast it to a string. guzzlehttp/psr7 3.0 will only accept string, resource, StreamInterface, Stringable, Iterator, callable, or null.',

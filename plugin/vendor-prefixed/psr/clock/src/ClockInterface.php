@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Clock;
+namespace TKJournal\Vendor\Psr\Clock;
 
 use DateTimeImmutable;
 

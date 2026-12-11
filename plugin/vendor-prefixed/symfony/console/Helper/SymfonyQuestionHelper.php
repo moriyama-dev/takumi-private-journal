@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Helper;
+namespace TKJournal\Vendor\Symfony\Component\Console\Helper;
 
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Question\ChoiceQuestion;
-use Hibi\Vendor\Symfony\Component\Console\Question\ConfirmationQuestion;
-use Hibi\Vendor\Symfony\Component\Console\Question\Question;
-use Hibi\Vendor\Symfony\Component\Console\Style\SymfonyStyle;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Question\ChoiceQuestion;
+use TKJournal\Vendor\Symfony\Component\Console\Question\ConfirmationQuestion;
+use TKJournal\Vendor\Symfony\Component\Console\Question\Question;
+use TKJournal\Vendor\Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * Symfony Style Guide compliant question helper.

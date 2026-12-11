@@ -8,13 +8,13 @@ class ComposerAutoloaderInite15f933abe8ed6a205f6ce49f0e6ab5b
 
     public static function loadClassLoader($class)
     {
-        if ('Hibi\Vendor\Composer\Autoload\ClassLoader' === $class) {
+        if ('TKJournal\Vendor\Composer\Autoload\ClassLoader' === $class) {
             require __DIR__ . '/ClassLoader.php';
         }
     }
 
     /**
-     * @return \Hibi\Vendor\Composer\Autoload\ClassLoader
+     * @return \TKJournal\Vendor\Composer\Autoload\ClassLoader
      */
     public static function getLoader()
     {
@@ -25,16 +25,16 @@ class ComposerAutoloaderInite15f933abe8ed6a205f6ce49f0e6ab5b
         require __DIR__ . '/platform_check.php';
 
         spl_autoload_register(array('ComposerAutoloaderInite15f933abe8ed6a205f6ce49f0e6ab5b', 'loadClassLoader'), true, true);
-        self::$loader = $loader = new \Hibi\Vendor\Composer\Autoload\ClassLoader(\dirname(__DIR__));
+        self::$loader = $loader = new \TKJournal\Vendor\Composer\Autoload\ClassLoader(\dirname(__DIR__));
         spl_autoload_unregister(array('ComposerAutoloaderInite15f933abe8ed6a205f6ce49f0e6ab5b', 'loadClassLoader'));
 
         require __DIR__ . '/autoload_static.php';
-        call_user_func(\Hibi\Vendor\Composer\Autoload\ComposerStaticInite15f933abe8ed6a205f6ce49f0e6ab5b::getInitializer($loader));
+        call_user_func(\TKJournal\Vendor\Composer\Autoload\ComposerStaticInite15f933abe8ed6a205f6ce49f0e6ab5b::getInitializer($loader));
 
         $loader->setClassMapAuthoritative(true);
         $loader->register(true);
 
-        $filesToLoad = \Hibi\Vendor\Composer\Autoload\ComposerStaticInite15f933abe8ed6a205f6ce49f0e6ab5b::$files;
+        $filesToLoad = \TKJournal\Vendor\Composer\Autoload\ComposerStaticInite15f933abe8ed6a205f6ce49f0e6ab5b::$files;
         $requireFile = \Closure::bind(static function ($fileIdentifier, $file) {
             if (empty($GLOBALS['__composer_autoload_files'][$fileIdentifier])) {
                 $GLOBALS['__composer_autoload_files'][$fileIdentifier] = true;

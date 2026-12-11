@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC;
 
 use function assert;
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use function mb_strlen;
 use RangeException;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\OctetString;
 
 /**
  * Implements data type conversions from SEC 1: Elliptic Curve Cryptography.

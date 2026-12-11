@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Collection;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Set;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Set;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
 
 /**
  * Implements *Attributes* ASN.1 type as a *SET OF Attribute*.

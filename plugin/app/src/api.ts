@@ -24,7 +24,7 @@ export function configureApi( boot: Bootstrap ): void {
 }
 
 /**
- * Works for both /wp-json/hibi/v1/ and ?rest_route=/hibi/v1/ roots.
+ * Works for both /wp-json/tkjournal/v1/ and ?rest_route=/tkjournal/v1/ roots.
  * `_locale=user` makes WordPress answer in the user's language.
  */
 function url( path: string ): string {
@@ -40,7 +40,7 @@ async function refreshNonce(): Promise<void> {
 	const res = await fetch( nonceUrl, { credentials: 'same-origin', cache: 'no-store' } );
 	if ( ! res.ok ) {
 		goToLogin();
-		throw new ApiError( res.status, 'hibi_logged_out', 'Logged out' );
+		throw new ApiError( res.status, 'tkjournal_logged_out', 'Logged out' );
 	}
 	const json = await res.json();
 	nonce = json.data.nonce;
@@ -77,7 +77,7 @@ async function request<T>( method: string, path: string, body?: unknown, options
 	}
 
 	const json = await res.json().catch( () => null );
-	const code: string = json?.code ?? 'hibi_http_' + res.status;
+	const code: string = json?.code ?? 'tkjournal_http_' + res.status;
 
 	if ( code === 'rest_cookie_invalid_nonce' && ! options.retried ) {
 		await refreshNonce();
@@ -151,7 +151,7 @@ export const api = {
 	async exportZip(): Promise<Blob> {
 		const res = await fetch( url( 'export' ), { credentials: 'same-origin', cache: 'no-store', headers: { 'X-WP-Nonce': nonce } } );
 		if ( ! res.ok ) {
-			throw new ApiError( res.status, 'hibi_export', res.statusText );
+			throw new ApiError( res.status, 'tkjournal_export', res.statusText );
 		}
 		return res.blob();
 	},

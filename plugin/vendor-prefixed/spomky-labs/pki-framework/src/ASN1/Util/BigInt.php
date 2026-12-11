@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Util;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Util;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use InvalidArgumentException;
 use Stringable;
 use Throwable;

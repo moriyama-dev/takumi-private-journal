@@ -1,6 +1,6 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Cache;
+namespace TKJournal\Vendor\Psr\Cache;
 
 /**
  * Exception interface for all exceptions thrown by an Implementing Library.

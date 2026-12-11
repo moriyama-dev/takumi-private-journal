@@ -1,13 +1,13 @@
 <?php
 /**
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
-class Test_Hibi_Stats_Settings extends WP_UnitTestCase {
+class Test_TKJournal_Stats_Settings extends WP_UnitTestCase {
 
 	private function write( $user_id, $date, $content = 'x' ) {
-		$entry = Hibi_Entries::get( $user_id, $date );
-		Hibi_Entries::save(
+		$entry = TKJournal_Entries::get( $user_id, $date );
+		TKJournal_Entries::save(
 			$user_id,
 			$date,
 			array(
@@ -24,7 +24,7 @@ class Test_Hibi_Stats_Settings extends WP_UnitTestCase {
 		}
 		$this->write( $user_id, '2026-10-11', '   ' );
 
-		$stats = Hibi_Stats::get( $user_id, '2026-10-14' );
+		$stats = TKJournal_Stats::get( $user_id, '2026-10-14' );
 		$this->assertSame( 2, $stats['current_streak'], 'Today is still open, so the streak counts from yesterday.' );
 		$this->assertSame( 4, $stats['longest_streak'], 'The run crosses the month boundary.' );
 		$this->assertSame( 7, $stats['total_entries'], 'A whitespace-only entry does not count.' );
@@ -32,9 +32,9 @@ class Test_Hibi_Stats_Settings extends WP_UnitTestCase {
 		$this->assertFalse( $stats['written_today'] );
 
 		$this->write( $user_id, '2026-10-14' );
-		$this->assertSame( 3, Hibi_Stats::get( $user_id, '2026-10-14' )['current_streak'] );
+		$this->assertSame( 3, TKJournal_Stats::get( $user_id, '2026-10-14' )['current_streak'] );
 
-		$this->assertSame( 0, Hibi_Stats::get( $user_id, '2026-10-20' )['current_streak'] );
+		$this->assertSame( 0, TKJournal_Stats::get( $user_id, '2026-10-20' )['current_streak'] );
 	}
 
 	public function test_stats_ignore_other_users() {
@@ -42,15 +42,15 @@ class Test_Hibi_Stats_Settings extends WP_UnitTestCase {
 		$b = self::factory()->user->create();
 		$this->write( $a, '2026-10-13', 'abc' );
 
-		$this->assertSame( 0, Hibi_Stats::get( $b, '2026-10-14' )['total_entries'] );
-		$this->assertSame( 3, Hibi_Stats::get( $a, '2026-10-14' )['total_chars'] );
+		$this->assertSame( 0, TKJournal_Stats::get( $b, '2026-10-14' )['total_entries'] );
+		$this->assertSame( 3, TKJournal_Stats::get( $a, '2026-10-14' )['total_chars'] );
 	}
 
 	public function test_settings_defaults_and_sanitizing() {
 		$user_id = self::factory()->user->create();
-		$this->assertSame( Hibi_Settings::defaults(), Hibi_Settings::get( $user_id ) );
+		$this->assertSame( TKJournal_Settings::defaults(), TKJournal_Settings::get( $user_id ) );
 
-		$saved = Hibi_Settings::update(
+		$saved = TKJournal_Settings::update(
 			$user_id,
 			array(
 				'day_start_hour'   => 9,
@@ -68,6 +68,6 @@ class Test_Hibi_Stats_Settings extends WP_UnitTestCase {
 		$this->assertSame( 'L', $saved['font_size'] );
 		$this->assertSame( 'auto', $saved['color_theme'] );
 		$this->assertArrayNotHasKey( 'unknown', $saved );
-		$this->assertSame( $saved, Hibi_Settings::get( $user_id ) );
+		$this->assertSame( $saved, TKJournal_Settings::get( $user_id ) );
 	}
 }

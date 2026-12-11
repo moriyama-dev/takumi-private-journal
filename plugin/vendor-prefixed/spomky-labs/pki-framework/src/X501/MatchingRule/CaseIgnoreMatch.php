@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule;
 
-use Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\StringPreparer;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\StringPreparer;
 
 /**
  * Implements 'caseIgnoreMatch' matching rule.

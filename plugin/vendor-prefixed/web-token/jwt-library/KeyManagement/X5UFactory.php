@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement;
 
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\JWKSet;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
-use Hibi\Vendor\Jose\Component\KeyManagement\KeyConverter\KeyConverter;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\JWKSet;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter\KeyConverter;
 use RuntimeException;
 use function is_array;
 use function is_string;

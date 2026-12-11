@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-use Hibi\Vendor\Symfony\Polyfill\Mbstring as p;
+use TKJournal\Vendor\Symfony\Polyfill\Mbstring as p;
 
 if (!function_exists('mb_convert_encoding')) {
     function mb_convert_encoding(array|string|null $string, ?string $to_encoding, array|string|null $from_encoding = null): array|string|false { return p\Mbstring::mb_convert_encoding($string ?? '', (string) $to_encoding, $from_encoding); }
@@ -156,12 +156,12 @@ if (extension_loaded('mbstring')) {
     return;
 }
 
-if (!defined('HIBI_VENDOR_MB_CASE_UPPER')) {
-    define('HIBI_VENDOR_MB_CASE_UPPER', 0);
+if (!defined('TKJOURNAL_VENDOR_MB_CASE_UPPER')) {
+    define('TKJOURNAL_VENDOR_MB_CASE_UPPER', 0);
 }
-if (!defined('HIBI_VENDOR_MB_CASE_LOWER')) {
-    define('HIBI_VENDOR_MB_CASE_LOWER', 1);
+if (!defined('TKJOURNAL_VENDOR_MB_CASE_LOWER')) {
+    define('TKJOURNAL_VENDOR_MB_CASE_LOWER', 1);
 }
-if (!defined('HIBI_VENDOR_MB_CASE_TITLE')) {
-    define('HIBI_VENDOR_MB_CASE_TITLE', 2);
+if (!defined('TKJOURNAL_VENDOR_MB_CASE_TITLE')) {
+    define('TKJOURNAL_VENDOR_MB_CASE_TITLE', 2);
 }

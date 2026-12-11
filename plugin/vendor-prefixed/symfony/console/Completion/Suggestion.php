@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Completion;
+namespace TKJournal\Vendor\Symfony\Component\Console\Completion;
 
 /**
  * Represents a single suggested value.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core;
+namespace TKJournal\Vendor\Jose\Component\Core;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use JsonSerializable;
 use function array_key_exists;
 use function in_array;

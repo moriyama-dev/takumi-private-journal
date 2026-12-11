@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Checker;
+namespace TKJournal\Vendor\Jose\Component\Checker;
 
-use Hibi\Vendor\Psr\Clock\ClockInterface;
+use TKJournal\Vendor\Psr\Clock\ClockInterface;
 use function is_float;
 use function is_int;
 
@@ -23,7 +23,7 @@ final class NotBeforeChecker implements ClaimChecker, HeaderChecker
         ?ClockInterface $clock = null,
     ) {
         if ($clock === null) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'web-token/jwt-library',
                 '3.3.0',
                 'The parameter "$clock" will become mandatory in 4.0.0. Please set a valid PSR Clock implementation instead of "null".'

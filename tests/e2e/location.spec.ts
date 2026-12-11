@@ -8,8 +8,8 @@ interface Place {
 	label: string;
 }
 
-const serverPlace = () => php<{ location: Place | null }>( `echo wp_json_encode( Hibi_Entries::get( ${ userId() }, '${ today() }' ) );` ).location;
-const isEntryPut = ( url: string, method: string ) => method === 'PUT' && /hibi\/v1\/entries\//.test( decodeURIComponent( url ) );
+const serverPlace = () => php<{ location: Place | null }>( `echo wp_json_encode( TKJournal_Entries::get( ${ userId() }, '${ today() }' ) );` ).location;
+const isEntryPut = ( url: string, method: string ) => method === 'PUT' && /tkjournal\/v1\/entries\//.test( decodeURIComponent( url ) );
 
 test.use( { permissions: [ 'geolocation' ], geolocation: { latitude: 43.6532, longitude: -79.3832 } } );
 
@@ -27,7 +27,7 @@ test( 'no place is recorded until it is turned on', async ( { page } ) => {
 } );
 
 test( 'turning it on adds today’s place, named after the nearby weather place', async ( { page } ) => {
-	php( `Hibi_Settings::update( ${ userId() }, array( 'weather_enabled' => false, 'weather_lat' => 43.65, 'weather_lng' => -79.38, 'weather_place' => 'Toronto, Ontario' ) ); echo '1';` );
+	php( `TKJournal_Settings::update( ${ userId() }, array( 'weather_enabled' => false, 'weather_lat' => 43.65, 'weather_lng' => -79.38, 'weather_place' => 'Toronto, Ontario' ) ); echo '1';` );
 	await page.goto( '/settings/' );
 	const saved = page.waitForResponse( ( r ) => r.request().method() === 'PUT' && r.url().includes( 'settings' ) );
 	await page.getByLabel( '今日の日記に現在地を添える' ).check();
@@ -49,7 +49,7 @@ test( 'turning it on adds today’s place, named after the nearby weather place'
 } );
 
 test( 'a removed place stays removed after a reload', async ( { page } ) => {
-	php( `Hibi_Settings::update( ${ userId() }, array( 'location_enabled' => true ) ); echo '1';` );
+	php( `TKJournal_Settings::update( ${ userId() }, array( 'location_enabled' => true ) ); echo '1';` );
 	await page.goto( '/' );
 	const chip = page.locator( '.chip.location' );
 	await expect( chip ).toBeVisible();
@@ -74,5 +74,5 @@ test( 'a refused position leaves the setting off', async ( { page, context } ) =
 	await page.getByLabel( '今日の日記に現在地を添える' ).check();
 	await expect( page.locator( '.settings' ) ).toContainText( '現在地を取得できませんでした' );
 	await expect( page.getByLabel( '今日の日記に現在地を添える' ) ).not.toBeChecked();
-	expect( php<{ location_enabled: boolean }>( `echo wp_json_encode( Hibi_Settings::get( ${ userId() } ) );` ).location_enabled ).toBe( false );
+	expect( php<{ location_enabled: boolean }>( `echo wp_json_encode( TKJournal_Settings::get( ${ userId() } ) );` ).location_enabled ).toBe( false );
 } );

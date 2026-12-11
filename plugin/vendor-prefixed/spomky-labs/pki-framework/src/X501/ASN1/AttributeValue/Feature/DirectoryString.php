@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\Feature;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\Feature;
 
 use function array_key_exists;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BMPString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\PrintableString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\T61String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UniversalString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\DN\DNParser;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\CaseIgnoreMatch;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\StringPrep\TranscodeStep;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BMPString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\PrintableString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\T61String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UniversalString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue\AttributeValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\DN\DNParser;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\CaseIgnoreMatch;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\StringPrep\TranscodeStep;
 use function sprintf;
 use UnexpectedValueException;
 

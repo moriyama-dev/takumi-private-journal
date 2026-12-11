@@ -11,11 +11,11 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Minishlink\WebPush;
+namespace TKJournal\Vendor\Minishlink\WebPush;
 
-use Hibi\Vendor\Base64Url\Base64Url;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Ecc\PublicKey;
+use TKJournal\Vendor\Base64Url\Base64Url;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\PublicKey;
 
 class Utils
 {

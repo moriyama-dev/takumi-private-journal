@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Validation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Validation;
 
 use function array_values;
 use DateTimeImmutable;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateBundle;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Target;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\CertificationPath;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationConfig;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\CertificateBundle;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Target;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\CertificationPath;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationConfig;
 
 /**
  * Provides configuration context for the attribute certificate validation.

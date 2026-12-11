@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\String\Inflector;
+namespace TKJournal\Vendor\Symfony\Component\String\Inflector;
 
 final class EnglishInflector implements InflectorInterface
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Checker;
+namespace TKJournal\Vendor\Jose\Component\Checker;
 
 use DateTimeImmutable;
-use Hibi\Vendor\Psr\Clock\ClockInterface;
+use TKJournal\Vendor\Psr\Clock\ClockInterface;
 
 /**
  * @internal

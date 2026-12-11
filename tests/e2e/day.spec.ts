@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Request } from '@playwright/test';
 import { clearEntries, resetSettings, serverEntry, today, writeOnServer } from './entries';
 
-const isEntryPut = ( r: Request ) => r.method() === 'PUT' && /hibi\/v1\/entries\//.test( decodeURIComponent( r.url() ) );
+const isEntryPut = ( r: Request ) => r.method() === 'PUT' && /tkjournal\/v1\/entries\//.test( decodeURIComponent( r.url() ) );
 
 async function body( page: Page ) {
 	const el = page.getByLabel( '本文' );
@@ -150,7 +150,7 @@ test( 'the shell embeds the entry so the first paint needs no API call', async (
 	page.on( 'request', ( r ) => {
 		const url = decodeURIComponent( r.url() );
 		// "On this day" and the weather load after the editor is up, on purpose.
-		if ( /hibi\/v1/.test( url ) && ! /on-this-day|weather/.test( url ) ) {
+		if ( /tkjournal\/v1/.test( url ) && ! /on-this-day|weather/.test( url ) ) {
 			apiCalls.push( url );
 		}
 	} );

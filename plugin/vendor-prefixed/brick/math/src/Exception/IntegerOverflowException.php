@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math\Exception;
+namespace TKJournal\Vendor\Brick\Math\Exception;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 
 /**
  * Exception thrown when an integer overflow occurs.

@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\String\Slugger;
+namespace TKJournal\Vendor\Symfony\Component\String\Slugger;
 
-use Hibi\Vendor\Symfony\Component\String\AbstractUnicodeString;
+use TKJournal\Vendor\Symfony\Component\String\AbstractUnicodeString;
 
 /**
  * Creates a URL-friendly slug from a given string.

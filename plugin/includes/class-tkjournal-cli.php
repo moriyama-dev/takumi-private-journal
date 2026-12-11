@@ -1,20 +1,20 @@
 <?php
 /**
- * WP-CLI commands: wp hibi <command>.
+ * WP-CLI commands: wp takumi-journal <command>.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_CLI {
+class TKJournal_CLI {
 
-	const SEED_LOGIN = 'hibi-seed';
+	const SEED_LOGIN = 'tkjournal-seed';
 
 	/**
 	 * Fills a dedicated test user's journal with generated entries, or removes them.
 	 *
-	 * The entries belong to the user "hibi-seed", so no real journal is ever
+	 * The entries belong to the user "tkjournal-seed", so no real journal is ever
 	 * touched, and --clean removes that user together with every entry.
 	 *
 	 * ## OPTIONS
@@ -36,8 +36,8 @@ class Hibi_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp hibi seed --days=3000
-	 *     wp hibi seed --clean
+	 *     wp takumi-journal seed --days=3000
+	 *     wp takumi-journal seed --clean
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.
@@ -54,7 +54,7 @@ class Hibi_CLI {
 		$skip = min( 90, max( 0, (int) $assoc_args['skip'] ) );
 
 		$user_id = $this->seed_user();
-		$today   = Hibi_Day::today( $user_id );
+		$today   = TKJournal_Day::today( $user_id );
 
 		wp_defer_term_counting( true );
 		wp_suspend_cache_addition( true );
@@ -65,12 +65,12 @@ class Hibi_CLI {
 
 		for ( $i = 0; $i < $days; $i++ ) {
 			$progress->tick();
-			$date = Hibi_Day::shift( $today, -$i );
+			$date = TKJournal_Day::shift( $today, -$i );
 			if ( wp_rand( 1, 100 ) <= $skip ) {
 				continue;
 			}
-			$existing = Hibi_Entries::get( $user_id, $date );
-			$result   = Hibi_Entries::save(
+			$existing = TKJournal_Entries::get( $user_id, $date );
+			$result   = TKJournal_Entries::save(
 				$user_id,
 				$date,
 				array(
@@ -84,7 +84,7 @@ class Hibi_CLI {
 				WP_CLI::warning( $date . ': ' . $result->get_error_message() );
 				continue;
 			}
-			update_post_meta( $this->entry_id( $user_id, $date ), '_hibi_seed', 1 );
+			update_post_meta( $this->entry_id( $user_id, $date ), '_tkjournal_seed', 1 );
 			++$created;
 		}
 
@@ -103,7 +103,7 @@ class Hibi_CLI {
 	 * @subcommand send-reminders
 	 */
 	public function send_reminders() {
-		$results = Hibi_Push::send_due_reminders();
+		$results = TKJournal_Push::send_due_reminders();
 		foreach ( $results as $user_id => $result ) {
 			if ( is_wp_error( $result ) ) {
 				WP_CLI::warning( sprintf( 'User %d: %s', $user_id, $result->get_error_message() ) );
@@ -123,11 +123,11 @@ class Hibi_CLI {
 	 * : User ID or login.
 	 *
 	 * [--file=<file>]
-	 * : Where to write the ZIP. Defaults to hibi-<login>-<date>.zip here.
+	 * : Where to write the ZIP. Defaults to tkjournal-<login>-<date>.zip here.
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp hibi export --user=yoshi --file=/backups/journal.zip
+	 *     wp takumi-journal export --user=yoshi --file=/backups/journal.zip
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.
@@ -135,8 +135,8 @@ class Hibi_CLI {
 	public function export( $args, $assoc_args ) {
 		unset( $args );
 		$user = $this->user( $assoc_args['user'] );
-		$file = isset( $assoc_args['file'] ) ? $assoc_args['file'] : sprintf( 'hibi-%s-%s.zip', $user->user_login, wp_date( 'Y-m-d' ) );
-		$path = Hibi_Export::build_zip( $user->ID );
+		$file = isset( $assoc_args['file'] ) ? $assoc_args['file'] : sprintf( 'tkjournal-%s-%s.zip', $user->user_login, wp_date( 'Y-m-d' ) );
+		$path = TKJournal_Export::build_zip( $user->ID );
 		if ( is_wp_error( $path ) ) {
 			WP_CLI::error( $path->get_error_message() );
 		}
@@ -149,7 +149,7 @@ class Hibi_CLI {
 	}
 
 	/**
-	 * Imports a Hibi ZIP or entries.json. Days that already have an entry are skipped.
+	 * Imports a Takumi Private Journal ZIP or entries.json. Days that already have an entry are skipped.
 	 *
 	 * ## OPTIONS
 	 *
@@ -161,14 +161,14 @@ class Hibi_CLI {
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp hibi import journal.zip --user=yoshi
+	 *     wp takumi-journal import journal.zip --user=yoshi
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.
 	 */
 	public function import( $args, $assoc_args ) {
 		$user   = $this->user( $assoc_args['user'] );
-		$result = Hibi_Export::import( $user->ID, $args[0] );
+		$result = TKJournal_Export::import( $user->ID, $args[0] );
 		if ( is_wp_error( $result ) ) {
 			WP_CLI::error( $result->get_error_message() );
 		}
@@ -195,14 +195,14 @@ class Hibi_CLI {
 	 */
 	private function clean() {
 		$user = get_user_by( 'login', self::SEED_LOGIN );
-		if ( ! $user || ! get_user_meta( $user->ID, '_hibi_seed', true ) ) {
+		if ( ! $user || ! get_user_meta( $user->ID, '_tkjournal_seed', true ) ) {
 			WP_CLI::success( 'Nothing to clean.' );
 			return;
 		}
 
 		$ids = get_posts(
 			array(
-				'post_type'      => Hibi_Entry_Type::POST_TYPE,
+				'post_type'      => TKJournal_Entry_Type::POST_TYPE,
 				'post_status'    => 'any',
 				'author'         => $user->ID,
 				'posts_per_page' => -1,
@@ -231,7 +231,7 @@ class Hibi_CLI {
 	private function seed_user() {
 		$user = get_user_by( 'login', self::SEED_LOGIN );
 		if ( $user ) {
-			if ( ! get_user_meta( $user->ID, '_hibi_seed', true ) ) {
+			if ( ! get_user_meta( $user->ID, '_tkjournal_seed', true ) ) {
 				WP_CLI::error( sprintf( 'The user %s exists but was not created by this command. Refusing to touch it.', self::SEED_LOGIN ) );
 			}
 			return $user->ID;
@@ -248,7 +248,7 @@ class Hibi_CLI {
 		if ( is_wp_error( $user_id ) ) {
 			WP_CLI::error( $user_id->get_error_message() );
 		}
-		update_user_meta( $user_id, '_hibi_seed', 1 );
+		update_user_meta( $user_id, '_tkjournal_seed', 1 );
 		return $user_id;
 	}
 
@@ -258,7 +258,7 @@ class Hibi_CLI {
 	 * @return int
 	 */
 	private function entry_id( $user_id, $date ) {
-		$post = Hibi_Entries::find( $user_id, $date );
+		$post = TKJournal_Entries::find( $user_id, $date );
 		return $post ? $post->ID : 0;
 	}
 

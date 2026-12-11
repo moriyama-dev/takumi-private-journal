@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util\Ecc;
+namespace TKJournal\Vendor\Jose\Component\Core\Util\Ecc;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use RuntimeException;
 use Stringable;
 use const STR_PAD_LEFT;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Serializer;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Serializer;
 
 use InvalidArgumentException;
 

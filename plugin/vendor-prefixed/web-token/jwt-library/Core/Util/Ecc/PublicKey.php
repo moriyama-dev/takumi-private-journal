@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util\Ecc;
+namespace TKJournal\Vendor\Jose\Component\Core\Util\Ecc;
 
 /**
  * Copyright (C) 2012 Matyas Danter.

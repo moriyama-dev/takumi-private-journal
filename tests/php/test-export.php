@@ -1,16 +1,16 @@
 <?php
 /**
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 require_once __DIR__ . '/test-photos.php';
 
-class Test_Hibi_Export extends WP_UnitTestCase {
+class Test_TKJournal_Export extends WP_UnitTestCase {
 
 	public function test_round_trip_to_another_user() {
 		$from = self::factory()->user->create();
 		$to   = self::factory()->user->create();
-		Hibi_Entries::save(
+		TKJournal_Entries::save(
 			$from,
 			'2026-10-01',
 			array(
@@ -20,7 +20,7 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 				'tags'         => array( '家族', '散歩' ),
 			)
 		);
-		Hibi_Entries::save(
+		TKJournal_Entries::save(
 			$from,
 			'2026-10-02',
 			array(
@@ -28,30 +28,30 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 				'content'      => '二日目',
 			)
 		);
-		Hibi_Photos::store( $from, '2026-10-02', Test_Hibi_Photos::jpeg_with_gps() );
+		TKJournal_Photos::store( $from, '2026-10-02', Test_TKJournal_Photos::jpeg_with_gps() );
 
-		$zip = Hibi_Export::build_zip( $from );
+		$zip = TKJournal_Export::build_zip( $from );
 		$this->assertFileExists( $zip );
 
-		$result = Hibi_Export::import( $to, $zip );
+		$result = TKJournal_Export::import( $to, $zip );
 		$this->assertSame( 2, $result['imported'] );
 		$this->assertSame( 0, $result['skipped'] );
 		$this->assertSame( 1, $result['photos'] );
 
-		$one = Hibi_Entries::get( $to, '2026-10-01' );
+		$one = TKJournal_Entries::get( $to, '2026-10-01' );
 		$this->assertSame( "# 見出し\n本文 \"引用\"", $one['content'] );
 		$this->assertSame( 4, $one['mood'] );
 		$this->assertEqualSets( array( '家族', '散歩' ), $one['tags'] );
-		$this->assertCount( 1, Hibi_Entries::get( $to, '2026-10-02' )['photos'] );
+		$this->assertCount( 1, TKJournal_Entries::get( $to, '2026-10-02' )['photos'] );
 
-		$again = Hibi_Export::import( $to, $zip );
+		$again = TKJournal_Export::import( $to, $zip );
 		$this->assertSame( 0, $again['imported'], 'Importing twice changes nothing.' );
 		$this->assertSame( 2, $again['skipped'] );
 		unlink( $zip );
 	}
 
 	public function test_markdown_has_yaml_header() {
-		$md = Hibi_Export::markdown(
+		$md = TKJournal_Export::markdown(
 			array(
 				'date'    => '2026-10-01',
 				'content' => '本文',
@@ -66,7 +66,7 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 	}
 
 	public function test_markdown_header_has_the_place() {
-		$md = Hibi_Export::markdown(
+		$md = TKJournal_Export::markdown(
 			array(
 				'date'     => '2026-10-02',
 				'content'  => '',
@@ -89,7 +89,7 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 		$zip  = new ZipArchive();
 		$path = wp_tempnam( 'evil.zip' );
 		$zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE );
-		$zip->addFromString( '../../evil.jpg', file_get_contents( Test_Hibi_Photos::jpeg_with_gps() ) );
+		$zip->addFromString( '../../evil.jpg', file_get_contents( Test_TKJournal_Photos::jpeg_with_gps() ) );
 		$zip->addFromString(
 			'entries.json',
 			wp_json_encode(
@@ -107,7 +107,7 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 		);
 		$zip->close();
 
-		$result = Hibi_Export::import( $user, $path );
+		$result = TKJournal_Export::import( $user, $path );
 		$this->assertSame( 1, $result['imported'] );
 		$this->assertSame( 0, $result['photos'] );
 		$this->assertFileDoesNotExist( dirname( $path, 2 ) . '/evil.jpg' );
@@ -119,7 +119,7 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 
 		$path = wp_tempnam( 'x.json' );
 		file_put_contents( $path, '{"hello":"world"}' );
-		$this->assertSame( 'hibi_import_format', Hibi_Export::import( $user, $path )->get_error_code() );
+		$this->assertSame( 'tkjournal_import_format', TKJournal_Export::import( $user, $path )->get_error_code() );
 
 		file_put_contents(
 			$path,
@@ -130,7 +130,7 @@ class Test_Hibi_Export extends WP_UnitTestCase {
 				)
 			)
 		);
-		$this->assertSame( 'hibi_import_version', Hibi_Export::import( $user, $path )->get_error_code() );
+		$this->assertSame( 'tkjournal_import_version', TKJournal_Export::import( $user, $path )->get_error_code() );
 		unlink( $path );
 	}
 }

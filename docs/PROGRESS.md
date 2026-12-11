@@ -20,15 +20,15 @@ All times are America/Toronto.
 
 - Front end: `template_redirect` calls `auth_redirect()` for visitors who are not logged in and not on the IP whitelist.
 - REST: `rest_authentication_errors` rejects unauthenticated requests.
-- There is no filter to exclude a URL. None is needed: every Hibi request (app shell, REST, manifest, service worker) is made by a logged-in user with cookies, so the gate stays as it is.
+- There is no filter to exclude a URL. None is needed: every journal request (app shell, REST, manifest, service worker) is made by a logged-in user with cookies, so the gate stays as it is.
 - The service worker script must be served through WordPress (not as a static theme file) to get a root `/` scope. When logged out, a service worker update fetch is redirected and fails, which keeps the installed worker in place. This is acceptable.
 
 ### Done
 
-- Repository at `~/projects/hibi` with `plugin/` and `theme/`.
-- `plugin/` symlinked to `wp-content/plugins/hibi-journal`, `theme/` to `wp-content/themes/hibi`. Both are detected by WordPress (inactive).
+- Repository at `~/projects/takumi-private-journal` with `plugin/` and `theme/`.
+- `plugin/` symlinked to `wp-content/plugins/takumi-private-journal`, `theme/` to `wp-content/themes/takumi-private-journal-theme`. Both are detected by WordPress (inactive).
 - Plugin and theme headers (version 0.1.0).
-- `hibi-journal` and `hibi` are unused on WordPress.org (plugins and themes).
+- `takumi-private-journal` and `takumi-private-journal-theme` are unused on WordPress.org (plugins and themes).
 
 ### Open items
 
@@ -39,16 +39,16 @@ All times are America/Toronto.
 
 ### Done
 
-- Post type `hibi_entry` (always private, one per author per day, dated local noon) and taxonomy `hibi_tag`.
+- Post type `tkjournal_entry` (always private, one per author per day, dated local noon) and taxonomy `tkjournal_tag`.
 - Day rules: the journal day starts at the user's `day_start_hour` (default 4:00), evaluated on the wall clock in the site timezone, so DST transition days keep the same boundary.
 - Saving runs under a MySQL named lock per author and date. Six simultaneous first saves produced one entry (one 200, five 409).
-- Optimistic locking with `_hibi_version`; a stale `base_version` returns 409 with the server copy.
+- Optimistic locking with `_tkjournal_version`; a stale `base_version` returns 409 with the server copy.
 - Markdown is stored verbatim (kses is bypassed for this post type only and restored afterwards; the reader escapes before rendering).
 - Revisions: at most one per 10 minutes, plus one when the page is left; 50 kept.
-- REST `hibi/v1`: `bootstrap`, `entries/{date}` (GET, PUT), `settings` (GET, PUT), `stats`. Responses are `Cache-Control: private, no-store`.
-- Nonce refresh lives at `admin-ajax.php?action=hibi_nonce` instead of `GET /nonce`: once the REST nonce has expired, WordPress treats REST requests as logged out, so a REST route could not hand out the replacement.
-- `wp hibi seed --days=<n>` writes into a dedicated user `hibi-seed`; `wp hibi seed --clean` removes the user and every entry.
-- PHPUnit suite (`tests/php`) and `bin/install-wp-tests.sh`, which installs a separate WordPress core and the test library under `~/.cache/hibi-wp-tests/` and refuses to use the site database.
+- REST `tkjournal/v1`: `bootstrap`, `entries/{date}` (GET, PUT), `settings` (GET, PUT), `stats`. Responses are `Cache-Control: private, no-store`.
+- Nonce refresh lives at `admin-ajax.php?action=tkjournal_nonce` instead of `GET /nonce`: once the REST nonce has expired, WordPress treats REST requests as logged out, so a REST route could not hand out the replacement.
+- `wp takumi-journal seed --days=<n>` writes into a dedicated user `tkjournal-seed`; `wp takumi-journal seed --clean` removes the user and every entry.
+- PHPUnit suite (`tests/php`) and `bin/install-wp-tests.sh`, which installs a separate WordPress core and the test library under `~/.cache/tkjournal-wp-tests/` and refuses to use the site database.
 
 ### Measurements (2,552 entries over 3,000 days, HTTP on the VM)
 
@@ -57,8 +57,8 @@ All times are America/Toronto.
 | `GET bootstrap` | 37 ms |
 | `GET stats` | 35 ms |
 | `GET entries/{date}` | 12 ms |
-| `wp hibi seed --days=3000` | 259 s |
-| `wp hibi seed --clean` | 207 s |
+| `wp takumi-journal seed --days=3000` | 259 s |
+| `wp takumi-journal seed --clean` | 207 s |
 
 ### Checked over HTTP
 
@@ -73,14 +73,14 @@ All times are America/Toronto.
 
 ### Open items
 
-- PHPUnit: 44 tests pass against the separate test database `wp_hibi_test`.
+- PHPUnit: 44 tests pass against the separate test database `wp_tkjournal_test`.
 - The site uses plain permalinks and Apache has `AllowOverride None`, so `/wp-json/` and `.htaccess` files do not work on the VM. This affects the app URLs (`/d/YYYY-MM-DD`) and the photo folder protection.
 
 ## Phase 2 — Today screen (2026-10-14)
 
 ### Done
 
-- Theme `hibi` (classic theme) serves one shell for `/`, `/d/YYYY-MM-DD/`, `/calendar/`, `/timeline/`, `/search/`, `/on-this-day/` and `/settings/`; other URLs get the shell with a 404 status. Block styles and emoji scripts are dropped from the shell.
+- Theme `takumi-private-journal-theme` (classic theme) serves one shell for `/`, `/d/YYYY-MM-DD/`, `/calendar/`, `/timeline/`, `/search/`, `/on-this-day/` and `/settings/`; other URLs get the shell with a 404 status. Block styles and emoji scripts are dropped from the shell.
 - The shell embeds the bootstrap data (including today's entry), so the first paint makes no API call.
 - Front end: TypeScript, Preact, Preact signals, Vite. Built files are committed in `theme/assets/dist` (JS 14.2 KB gzip, CSS 1.9 KB gzip).
 - Editor: an uncontrolled, self-sizing textarea. Autosave 1.5 s after typing stops and at least every 10 s; an immediate keepalive save on `visibilitychange` (hidden), `pagehide` and in-app navigation.
@@ -89,16 +89,16 @@ All times are America/Toronto.
 - Conflict banner: keep this device's text, keep the other, or join both. Saving pauses until a choice is made; nothing is discarded.
 - Save status with `aria-live`: saved, waiting, saving, offline, error, conflict. Failed saves retry with backoff and on `online`.
 - Toolbar follows the on-screen keyboard through `visualViewport`; bottom tabs hide while the keyboard is open. Left sidebar from 900 px.
-- Login (only while the active theme declares `hibi-app`): redirect to `/` after login unless a specific page was requested, no admin bar on the front end, "Remember me" ticked by default and kept for one year.
+- Login (only while the active theme declares `tkjournal-app`): redirect to `/` after login unless a specific page was requested, no admin bar on the front end, "Remember me" ticked by default and kept for one year.
 
 ### Site changes
 
 - Permalinks set to `/%postname%/`; Apache `AllowOverride All` for `/var/www/` (previous config kept as `/etc/apache2/apache2.conf.bak-20261014`).
-- Active theme switched to `hibi`. Switch back with `wp theme activate takumi-web-services`.
+- Active theme switched to `takumi-private-journal-theme`. Switch back with `wp theme activate takumi-web-services`.
 
 ### Tests
 
-- Playwright, desktop and mobile (Pixel 7) projects: 16 of 16 pass. Covers reload persistence, IME composition, mood, time stamp, save on leaving, day navigation, conflict resolution and the embedded first paint. The tests use a dedicated user `hibi-e2e`, deleted afterwards.
+- Playwright, desktop and mobile (Pixel 7) projects: 16 of 16 pass. Covers reload persistence, IME composition, mood, time stamp, save on leaving, day navigation, conflict resolution and the embedded first paint. The tests use a dedicated user `tkjournal-e2e`, deleted afterwards.
 - Login over HTTP: redirect to `/`, `wordpress_logged_in` cookie expires in one year, "Remember me" pre-ticked.
 
 ### Packages installed
@@ -108,20 +108,20 @@ All times are America/Toronto.
 
 ### Open items
 
-- Takumi PWA is active on the same site and prints its manifest, icons, script and stylesheet into the Hibi shell. This conflicts with the Hibi service worker planned for phase 4.
+- Takumi PWA is active on the same site and prints its manifest, icons, script and stylesheet into the journal shell. This conflicts with the journal service worker planned for phase 4.
 
 ## Phase 3 — Looking back (2026-10-14)
 
 ### Done
 
-- Reading view for past days: Markdown via marked and DOMPurify, loaded on demand (24.5 KB gzip, not part of the first load). `&` and `<` are escaped before parsing, so typed HTML shows as text and a line starting with `<` cannot swallow the lines after it. Only the entry's own photos (`hibi-photo:<id>`) render as images; links open in a new tab with `noopener noreferrer`.
+- Reading view for past days: Markdown via marked and DOMPurify, loaded on demand (24.5 KB gzip, not part of the first load). `&` and `<` are escaped before parsing, so typed HTML shows as text and a line starting with `<` cannot swallow the lines after it. Only the entry's own photos (`tkjournal-photo:<id>`) render as images; links open in a new tab with `noopener noreferrer`.
 - Past days open for reading; "Edit" switches to the editor.
 - Calendar (month grid: dot colour is the mood, size is the length), month totals, year heat map.
 - Timeline with infinite scroll and filters (tag, mood, has photo).
 - Search: every term must match (space or full-width space separates terms), results highlighted from server-side segments, 300 ms debounce, query kept in the URL, Ctrl/Cmd+K from anywhere. On MySQL 8 the comparison uses `utf8mb4_0900_as_ci`: hiragana finds katakana and case is ignored, but は and ば stay different. Elsewhere the column collation is used.
 - On this day: a card on today's page (loaded after the editor is ready) and a full page.
 - Tags: editor with suggestions from the writer's own tags (`GET tags`).
-- Photos: resized to 2560 px and re-encoded in the browser; on the server re-encoded again with Imagick (orientation applied, metadata stripped, sizes 2560/1200/400) or GD as a fallback. Stored in `uploads/hibi-private/{user}/{YYYY}/{MM}/` under unguessable names, with `.htaccess` (`Require all denied` and `Deny from all`) and `index.php`. Served by `?hibi_photo=<id>&size=` after a login and ownership check (`Cache-Control: private, max-age=31536000, immutable`). Not a REST route: an `<img>` request carries the cookie but no REST nonce. Hidden from the media library. Deleting an entry deletes its photos.
+- Photos: resized to 2560 px and re-encoded in the browser; on the server re-encoded again with Imagick (orientation applied, metadata stripped, sizes 2560/1200/400) or GD as a fallback. Stored in `uploads/tkjournal-private/{user}/{YYYY}/{MM}/` under unguessable names, with `.htaccess` (`Require all denied` and `Deny from all`) and `index.php`. Served by `?tkjournal_photo=<id>&size=` after a login and ownership check (`Cache-Control: private, max-age=31536000, immutable`). Not a REST route: an `<img>` request carries the cookie but no REST nonce. Hidden from the media library. Deleting an entry deletes its photos.
 - REST: `entries` (list), `calendar`, `year`, `on-this-day`, `search`, `tags`, `entries/{date}/photos` (POST), `photos/{id}` (DELETE).
 
 ### Measurements (2,536 entries over 3,000 days, HTTP on the VM)
@@ -148,21 +148,21 @@ First load: JS 19.7 KB + CSS 3.4 KB gzip.
 
 ### Done
 
-- Manifest at `/manifest.webmanifest` (linked with `crossorigin="use-credentials"`) and service worker at `/hibi-sw.js` with `Service-Worker-Allowed: /`. Both are answered in `parse_request`, before the access gate, because neither contains journal data and the browser must be able to update the worker while logged out.
+- Manifest at `/manifest.webmanifest` (linked with `crossorigin="use-credentials"`) and service worker at `/tkjournal-sw.js` with `Service-Worker-Allowed: /`. Both are answered in `parse_request`, before the access gate, because neither contains journal data and the browser must be able to update the worker while logged out.
 - Icons (192, 512, maskable 512, Apple touch 180, favicon) drawn from shapes by `bin/make-icons.php`.
-- Service worker: app screens network-first with a 4 s timeout, falling back to the last shell (only pages marked `X-Hibi-Shell: 1` are stored, never a login form); built assets and icons cache-first, precached per build; API GETs network-first with a 300-entry cache; photo thumbnails cache-first, 300 entries. The worker fetches the shell itself on activation, because the page that installed it never passed through it.
-- Unsent edits are written to IndexedDB (`hibi-<user id>`) on every change, before any request. Drafts of the open day are sent by its editor; others are sent in the background on start-up, on `online` and when the app becomes visible. A notice lists days still waiting or in conflict.
+- Service worker: app screens network-first with a 4 s timeout, falling back to the last shell (only pages marked `X-TKJournal-Shell: 1` are stored, never a login form); built assets and icons cache-first, precached per build; API GETs network-first with a 300-entry cache; photo thumbnails cache-first, 300 entries. The worker fetches the shell itself on activation, because the page that installed it never passed through it.
+- Unsent edits are written to IndexedDB (`tkjournal-<user id>`) on every change, before any request. Drafts of the open day are sent by its editor; others are sent in the background on start-up, on `online` and when the app becomes visible. A notice lists days still waiting or in conflict.
 - A 409 whose server copy already matches the unsent fields is treated as saved (a save sent while the page was closing can reach the server after the page is gone).
 - The "leave this page?" prompt was removed: with drafts on the device it only got in the way.
 - Offline, a day that was never loaded can still be written ("write anyway"); the conflict banner handles any clash later.
-- Web Push: VAPID keys created on activation (`hibi_vapid_keys`, not autoloaded); `minishlink/web-push` 9 bundled in `plugin/vendor`. Subscriptions in user meta (up to 10 devices, HTTPS endpoints only). Reminders: once a day, after the reminder time, only if the day is still empty; a reminder time before the day start hour belongs to the evening before. `wp hibi send-reminders` for the server cron, and a five-minute WP-Cron event as a backup, with a lock so both cannot send twice. Endpoints that answer 404/410 are removed.
+- Web Push: VAPID keys created on activation (`tkjournal_vapid_keys`, not autoloaded); `minishlink/web-push` 9 bundled in `plugin/vendor`. Subscriptions in user meta (up to 10 devices, HTTPS endpoints only). Reminders: once a day, after the reminder time, only if the day is still empty; a reminder time before the day start hour belongs to the evening before. `wp takumi-journal send-reminders` for the server cron, and a five-minute WP-Cron event as a backup, with a lock so both cannot send twice. Endpoints that answer 404/410 are removed.
 - Weather from Open-Meteo through the server (`GET weather`), cached for an hour; dates older than 90 days use the archive API. Place chosen in the settings by name search (`GET places`, Open-Meteo geocoding; Japanese queries are searched in Japanese) or the current position. Today's weather is added once, after the editor is ready.
 - Settings screen (first part): reminder on/off, time, test notification, iPhone note; weather on/off and place; day start hour.
 
 ### VM setup
 
-- Takumi PWA deactivated while Hibi is developed (settings kept).
-- `crontab` for yoshi: `*/5 * * * * /usr/local/bin/wp --path=/var/www/html hibi send-reminders --quiet >> ~/logs/hibi-reminders.log 2>&1`. First run at 18:25 without errors.
+- Takumi PWA deactivated while the journal is developed (settings kept).
+- `crontab` for yoshi: `*/5 * * * * /usr/local/bin/wp --path=/var/www/html takumi-journal send-reminders --quiet >> ~/logs/tkjournal-reminders.log 2>&1`. First run at 18:25 without errors.
 
 ### Tests
 
@@ -178,29 +178,29 @@ First load: JS 19.7 KB + CSS 3.4 KB gzip.
 
 ### Done
 
-- Interface text: every string is written in English in `theme/inc/strings.php`, wrapped in `__( ..., 'hibi' )`, and handed to the app with the bootstrap data. The app has no UI text of its own. Dates, weekdays and numbers are formatted with `Intl` in the user's language. The app follows the language in the user's profile (`switch_to_user_locale()`), and API calls carry `_locale=user`.
-- Translations: `theme/languages/hibi.pot`, `ja.po`, `ja.mo`, `ja.l10n.php` (the theme is not on WordPress.org, so no language pack would reach it); `plugin/languages/hibi-journal.pot` only.
+- Interface text: every string is written in English in `theme/inc/strings.php`, wrapped in `__( ..., 'takumi-private-journal-theme' )`, and handed to the app with the bootstrap data. The app has no UI text of its own. Dates, weekdays and numbers are formatted with `Intl` in the user's language. The app follows the language in the user's profile (`switch_to_user_locale()`), and API calls carry `_locale=user`.
+- Translations: `theme/languages/takumi-private-journal-theme.pot`, `ja.po`, `ja.mo`, `ja.l10n.php` (the theme is not on WordPress.org, so no language pack would reach it); `plugin/languages/takumi-private-journal.pot` only.
 - Settings: text size, reading typeface, colours, daily question on/off, add to Home Screen (install button where the browser offers one, instructions otherwise), export, import, log out (asks first if changes are unsent; clears the cached pages and entries).
 - Daily question on an empty today (30 questions, the same on every device for a given day); tapping it quotes it at the top of the entry.
-- Export: ZIP with `entries.json` (schema version 1), `markdown/YYYY/YYYY-MM-DD.md` with a YAML header, and `photos/`. Import of the same ZIP or JSON; days with an entry are skipped, so importing twice changes nothing; ZIP members are read by name only, never extracted by path. `wp hibi export` and `wp hibi import`.
+- Export: ZIP with `entries.json` (schema version 1), `markdown/YYYY/YYYY-MM-DD.md` with a YAML header, and `photos/`. Import of the same ZIP or JSON; days with an entry are skipped, so importing twice changes nothing; ZIP members are read by name only, never extracted by path. `wp takumi-journal export` and `wp takumi-journal import`.
 - `uninstall.php` removes keys, device subscriptions and caches, never entries or photos.
 - `readme.txt` for the plugin (including the external services section) and the theme.
 - Theme: `front-page.php` (the front page is always the app) and `singular.php` (other posts and pages in a plain reading layout instead of a 404).
-- `bin/build.sh`: checks that versions agree, builds the app, and writes `dist-zip/hibi-journal-<version>.zip` and `dist-zip/hibi-<version>.zip` with no dotfiles, tests or development files.
+- `bin/build.sh`: checks that versions agree, builds the app, and writes `dist-zip/takumi-private-journal-<version>.zip` and `dist-zip/tkjournal-<version>.zip` with no dotfiles, tests or development files.
 - `docs/DEPLOY.md`: steps for Dreamhost (not run).
 
 ### Checks
 
 | Check | Result |
 |---|---|
-| Plugin Check (`wp plugin check hibi-journal`) | No errors, no warnings |
-| Theme Check (`wp theme-check run hibi`) | No REQUIRED, no WARNING (22 RECOMMENDED items concern blog features: comments, menus, widgets) |
+| Plugin Check (`wp plugin check takumi-private-journal`) | No errors, no warnings |
+| Theme Check (`wp theme-check run takumi-private-journal-theme`) | No REQUIRED, no WARNING (22 RECOMMENDED items concern blog features: comments, menus, widgets) |
 | PHPUnit | 81 tests pass |
 | Playwright | 85 pass, 3 skipped by design (phone-only measurements on the desktop profile) |
 | axe-core, WCAG 2.2 AA, 7 screens × light/dark | No violations |
 | Keyboard | Every control on the day screen is reachable with Tab and shows a focus outline |
 | Touch targets (phone profile) | All at least 36 px on both sides; the main controls are 44 px |
-| PHP warnings in the Apache log | None from Hibi apart from the two fixed `wp_tempnam()` errors |
+| PHP warnings in the Apache log | None from the plugin apart from the two fixed `wp_tempnam()` errors |
 
 ### Measurements
 
@@ -232,22 +232,22 @@ First load: JS 19.7 KB + CSS 3.4 KB gzip.
 
 ### The plugin now works on its own
 
-- The app (screens, service worker, manifest, icons, UI text) moved from the theme into the plugin. With any theme it opens at `/journal/` (filter `hibi_app_slug`); a theme that declares `hibi-app` (the Hibi theme) gives it the front page and the root URLs instead.
+- The app (screens, service worker, manifest, icons, UI text) moved from the theme into the plugin. With any theme it opens at `/journal/` (filter `tkjournal_app_slug`); a theme that declares `tkjournal-app` (the Takumi Private Journal theme) gives it the front page and the root URLs instead.
 - The shell is the plugin's own page (`plugin/templates/app.php`), not a theme template: no theme stylesheet, script or admin bar reaches it. It requires a login itself (`auth_redirect()`), so it does not depend on an access-gate plugin.
-- The manifest moved to `/hibi-manifest.webmanifest`, so it cannot collide with another plugin's `/manifest.webmanifest`. The service worker stays at `/hibi-sw.js` with `Service-Worker-Allowed` set to the app's path.
+- The manifest moved to `/tkjournal-manifest.webmanifest`, so it cannot collide with another plugin's `/manifest.webmanifest`. The service worker stays at `/tkjournal-sw.js` with `Service-Worker-Allowed` set to the app's path.
 - Source: `plugin/app/src` (TypeScript), built into `plugin/assets/app`. The plugin ZIP carries both, so the minified files have their source alongside.
-- The theme is now thin: it declares `hibi-app`, and shows other pages (`singular.php`) and a not-found page (`index.php`).
-- UI text uses the plugin's text domain `hibi-journal`. The plugin ships `languages/hibi-journal.pot` only; the Japanese translation used on the VM (`~/translations/hibi-journal-ja.po`, compiled into `wp-content/languages/plugins/`) is kept out of the repository.
+- The theme is now thin: it declares `tkjournal-app`, and shows other pages (`singular.php`) and a not-found page (`index.php`).
+- UI text uses the plugin's text domain `takumi-private-journal`. The plugin ships `languages/takumi-private-journal.pot` only; the Japanese translation used on the VM (`~/translations/takumi-private-journal-ja.po`, compiled into `wp-content/languages/plugins/`) is kept out of the repository.
 
 ### Bundled libraries under the plugin's namespace
 
-- `minishlink/web-push` and its dependencies (Guzzle, web-token, brick/math …) are moved under `Hibi\Vendor` with Strauss into `plugin/vendor-prefixed/` (`bin/prefix-vendor.sh`). The plugin loads only `vendor-prefixed/autoload.php`; the unprefixed class names are not defined. Composer's `plugin/vendor/` is no longer in the repository.
+- `minishlink/web-push` and its dependencies (Guzzle, web-token, brick/math …) are moved under `TKJournal\Vendor` with Strauss into `plugin/vendor-prefixed/` (`bin/prefix-vendor.sh`). The plugin loads only `vendor-prefixed/autoload.php`; the unprefixed class names are not defined. Composer's `plugin/vendor/` is no longer in the repository.
 
 ### Checks
 
 - Plugin Check: no errors, no warnings. Theme Check: no REQUIRED, no WARNING.
 - PHPUnit: 81 pass (push delivery with the prefixed library included).
-- Playwright: 91 pass, 3 skipped by design. New: the plugin with Twenty Twenty-Five (app at `/journal/`, saves, screens below `/journal/`, the theme keeps the front page, no theme styles in the shell, service worker and manifest scoped to `/journal/`). The tests now stop at once when `HIBI_BASE_URL` does not match the site.
+- Playwright: 91 pass, 3 skipped by design. New: the plugin with Twenty Twenty-Five (app at `/journal/`, saves, screens below `/journal/`, the theme keeps the front page, no theme styles in the shell, service worker and manifest scoped to `/journal/`). The tests now stop at once when `TKJOURNAL_BASE_URL` does not match the site.
 
 ## Place for each entry (2026-10-29)
 

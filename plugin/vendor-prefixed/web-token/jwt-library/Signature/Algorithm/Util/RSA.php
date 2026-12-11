@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm\Util;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm\Util;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\BigInteger;
-use Hibi\Vendor\Jose\Component\Core\Util\Hash;
-use Hibi\Vendor\Jose\Component\Core\Util\RSAKey;
+use TKJournal\Vendor\Jose\Component\Core\Util\BigInteger;
+use TKJournal\Vendor\Jose\Component\Core\Util\Hash;
+use TKJournal\Vendor\Jose\Component\Core\Util\RSAKey;
 use RuntimeException;
 use function chr;
 use function extension_loaded;

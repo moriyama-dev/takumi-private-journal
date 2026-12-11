@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\BitString;
 
 /**
  * Implements *UniqueIdentifier* ASN.1 type.

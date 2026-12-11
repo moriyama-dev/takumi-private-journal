@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeValue;
 
 use function array_key_exists;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeTypeAndValue;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\Attribute;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\AttributeTypeAndValue;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\MatchingRule\MatchingRule;
 use Stringable;
 
 /**

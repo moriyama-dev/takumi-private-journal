@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-use Hibi\Vendor\Symfony\Polyfill\Intl\Grapheme as p;
+use TKJournal\Vendor\Symfony\Polyfill\Intl\Grapheme as p;
 
 if (\PHP_VERSION_ID >= 80000) {
     return require __DIR__.'/bootstrap80.php';
@@ -21,14 +21,14 @@ if (!class_exists('ValueError', false)) {
     }
 }
 
-if (!defined('HIBI_VENDOR_GRAPHEME_EXTR_COUNT')) {
-    define('HIBI_VENDOR_GRAPHEME_EXTR_COUNT', 0);
+if (!defined('TKJOURNAL_VENDOR_GRAPHEME_EXTR_COUNT')) {
+    define('TKJOURNAL_VENDOR_GRAPHEME_EXTR_COUNT', 0);
 }
-if (!defined('HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES')) {
-    define('HIBI_VENDOR_GRAPHEME_EXTR_MAXBYTES', 1);
+if (!defined('TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES')) {
+    define('TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXBYTES', 1);
 }
-if (!defined('HIBI_VENDOR_GRAPHEME_EXTR_MAXCHARS')) {
-    define('HIBI_VENDOR_GRAPHEME_EXTR_MAXCHARS', 2);
+if (!defined('TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXCHARS')) {
+    define('TKJOURNAL_VENDOR_GRAPHEME_EXTR_MAXCHARS', 2);
 }
 
 if (!function_exists('grapheme_extract')) {

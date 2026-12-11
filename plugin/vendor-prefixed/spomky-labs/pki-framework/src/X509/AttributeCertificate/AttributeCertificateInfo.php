@@ -2,25 +2,25 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use function chr;
 use function count;
 use const E_USER_DEPRECATED;
 use InvalidArgumentException;
 use LogicException;
 use function ord;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKeyInfo;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extensions;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\UniqueIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\Integer;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\Feature\SignatureAlgorithmIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKeyInfo;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extensions;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\UniqueIdentifier;
 use function sprintf;
 use function strval;
 use UnexpectedValueException;

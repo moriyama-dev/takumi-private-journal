@@ -1,7 +1,7 @@
 <?php return array (
   'root' => 
   array (
-    'name' => 'moriyama-dev/hibi-journal',
+    'name' => 'moriyama-dev/takumi-private-journal',
     'pretty_version' => 'dev-main',
     'version' => 'dev-main',
     'reference' => '8fb6b96a58d3eb33b0aed4af4f79f64cffab7934',

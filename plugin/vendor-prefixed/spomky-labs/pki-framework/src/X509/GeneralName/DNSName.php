@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName;
 
 use function mb_strlen;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\IA5String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\TaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\IA5String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\TaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UnspecifiedType;
 use function sprintf;
 use UnexpectedValueException;
 

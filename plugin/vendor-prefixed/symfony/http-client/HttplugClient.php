@@ -9,11 +9,11 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient;
 
-use Hibi\Vendor\GuzzleHttp\Promise\Promise as GuzzlePromise;
-use Hibi\Vendor\GuzzleHttp\Promise\RejectedPromise;
-use Hibi\Vendor\GuzzleHttp\Promise\Utils;
+use TKJournal\Vendor\GuzzleHttp\Promise\Promise as GuzzlePromise;
+use TKJournal\Vendor\GuzzleHttp\Promise\RejectedPromise;
+use TKJournal\Vendor\GuzzleHttp\Promise\Utils;
 use Http\Client\Exception\NetworkException;
 use Http\Client\Exception\RequestException;
 use Http\Client\HttpAsyncClient;
@@ -22,29 +22,29 @@ use Http\Discovery\Psr17FactoryDiscovery;
 use Nyholm\Psr7\Factory\Psr17Factory as NyholmPsr17Factory;
 use Nyholm\Psr7\Request;
 use Nyholm\Psr7\Uri;
-use Hibi\Vendor\Psr\Http\Client\ClientInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface as Psr7ResponseInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\StreamInterface;
-use Hibi\Vendor\Psr\Http\Message\UriFactoryInterface;
-use Hibi\Vendor\Psr\Http\Message\UriInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\HttplugWaitLoop;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\LegacyHttplugInterface;
-use Hibi\Vendor\Symfony\Component\HttpClient\Response\HttplugPromise;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
-use Hibi\Vendor\Symfony\Contracts\Service\ResetInterface;
+use TKJournal\Vendor\Psr\Http\Client\ClientInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface as Psr7ResponseInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\StreamInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriFactoryInterface;
+use TKJournal\Vendor\Psr\Http\Message\UriInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\HttplugWaitLoop;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\LegacyHttplugInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Response\HttplugPromise;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Contracts\Service\ResetInterface;
 
 if (!interface_exists(HttpAsyncClient::class)) {
-    throw new \LogicException('You cannot use "Hibi\Vendor\Symfony\Component\HttpClient\HttplugClient" as the "php-http/httplug" package is not installed. Try running "composer require php-http/discovery php-http/async-client-implementation:*".');
+    throw new \LogicException('You cannot use "TKJournal\Vendor\Symfony\Component\HttpClient\HttplugClient" as the "php-http/httplug" package is not installed. Try running "composer require php-http/discovery php-http/async-client-implementation:*".');
 }
 
 if (!interface_exists(RequestFactoryInterface::class)) {
-    throw new \LogicException('You cannot use the "Hibi\Vendor\Symfony\Component\HttpClient\HttplugClient" as the "psr/http-factory" package is not installed. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
+    throw new \LogicException('You cannot use the "TKJournal\Vendor\Symfony\Component\HttpClient\HttplugClient" as the "psr/http-factory" package is not installed. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
 }
 
 /**
@@ -82,7 +82,7 @@ final class HttplugClient implements ClientInterface, HttpAsyncClient, RequestFa
             } elseif (class_exists(NyholmPsr17Factory::class)) {
                 $psr17Factory = new NyholmPsr17Factory();
             } else {
-                throw new \LogicException('You cannot use the "Hibi\Vendor\Symfony\Component\HttpClient\HttplugClient" as no PSR-17 factories have been provided. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
+                throw new \LogicException('You cannot use the "TKJournal\Vendor\Symfony\Component\HttpClient\HttplugClient" as no PSR-17 factories have been provided. Try running "composer require php-http/discovery psr/http-factory-implementation:*".');
             }
 
             $responseFactory ??= $psr17Factory;
@@ -156,7 +156,7 @@ final class HttplugClient implements ClientInterface, HttpAsyncClient, RequestFa
     public function createRequest($method, $uri, array $headers = [], $body = null, $protocolVersion = '1.1'): RequestInterface
     {
         if (2 < \func_num_args()) {
-            hibi_vendor_trigger_deprecation('symfony/http-client', '6.2', 'Passing more than 2 arguments to "%s()" is deprecated.', __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/http-client', '6.2', 'Passing more than 2 arguments to "%s()" is deprecated.', __METHOD__);
         }
         if ($this->responseFactory instanceof RequestFactoryInterface) {
             $request = $this->responseFactory->createRequest($method, $uri);
@@ -186,7 +186,7 @@ final class HttplugClient implements ClientInterface, HttpAsyncClient, RequestFa
     public function createStream($content = ''): StreamInterface
     {
         if (!\is_string($content)) {
-            hibi_vendor_trigger_deprecation('symfony/http-client', '6.2', 'Passing a "%s" to "%s()" is deprecated, use "createStreamFrom*()" instead.', get_debug_type($content), __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/http-client', '6.2', 'Passing a "%s" to "%s()" is deprecated, use "createStreamFrom*()" instead.', get_debug_type($content), __METHOD__);
         }
 
         if ($content instanceof StreamInterface) {
@@ -228,7 +228,7 @@ final class HttplugClient implements ClientInterface, HttpAsyncClient, RequestFa
     public function createUri($uri = ''): UriInterface
     {
         if (!\is_string($uri)) {
-            hibi_vendor_trigger_deprecation('symfony/http-client', '6.2', 'Passing a "%s" to "%s()" is deprecated, pass a string instead.', get_debug_type($uri), __METHOD__);
+            tkjournal_vendor_trigger_deprecation('symfony/http-client', '6.2', 'Passing a "%s" to "%s()" is deprecated, pass a string instead.', get_debug_type($uri), __METHOD__);
         }
 
         if ($uri instanceof UriInterface) {

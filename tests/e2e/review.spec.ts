@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { clearEntries, resetSettings, serverEntry, shift, today, writeOnServer } from './entries';
 import { php } from './wp';
 
-const BASE = process.env.HIBI_BASE_URL ?? 'http://localhost';
+const BASE = process.env.TKJOURNAL_BASE_URL ?? 'http://localhost';
 
 test.beforeEach( () => {
 	clearEntries();
@@ -100,7 +100,7 @@ test( 'photo upload: thumbnail shows, GPS is gone, the file is private', async (
 
 	const photo = serverEntry( today() ).photos[ 0 ];
 	const info = php<{ path: string; gps: boolean; w: number; h: number }>(
-		`$m = get_post_meta( ${ photo.id }, '_hibi_photo', true ); $p = Hibi_Photos::base_dir() . '/' . $m['path'] . '.jpg'; $x = @exif_read_data( $p ); $s = getimagesize( $p ); echo wp_json_encode( array( 'path' => $p, 'gps' => is_array( $x ) && isset( $x['GPSLatitude'] ), 'w' => $s[0], 'h' => $s[1] ) );`
+		`$m = get_post_meta( ${ photo.id }, '_tkjournal_photo', true ); $p = TKJournal_Photos::base_dir() . '/' . $m['path'] . '.jpg'; $x = @exif_read_data( $p ); $s = getimagesize( $p ); echo wp_json_encode( array( 'path' => $p, 'gps' => is_array( $x ) && isset( $x['GPSLatitude'] ), 'w' => $s[0], 'h' => $s[1] ) );`
 	);
 	expect( info.gps ).toBe( false );
 	expect( info.w ).toBeLessThan( info.h ); // Rotated upright from 400x200.

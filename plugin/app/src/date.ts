@@ -1,4 +1,4 @@
-// Date rules shared with the server (Hibi_Day). The server decides "today";
+// Date rules shared with the server (TKJournal_Day). The server decides "today";
 // these run only when the app has to work it out itself, e.g. offline or
 // after the page stayed open past the day boundary.
 

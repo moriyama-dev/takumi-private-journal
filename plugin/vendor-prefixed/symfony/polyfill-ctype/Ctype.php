@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Polyfill\Ctype;
+namespace TKJournal\Vendor\Symfony\Polyfill\Ctype;
 
 /**
  * Ctype implementation through regex.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWT;
+use TKJournal\Vendor\Jose\Component\Core\JWT;
 use function array_key_exists;
 use function count;
 

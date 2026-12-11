@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util;
+namespace TKJournal\Vendor\Jose\Component\Core\Util;
 
 /**
  *  Copyright (c) 2016 - 2022 Paragon Initiative Enterprises.

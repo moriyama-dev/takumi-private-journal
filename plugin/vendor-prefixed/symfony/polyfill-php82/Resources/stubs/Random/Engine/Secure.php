@@ -9,12 +9,12 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Random\Engine;
+namespace TKJournal\Vendor\Random\Engine;
 
-use Hibi\Vendor\Symfony\Polyfill\Php82 as p;
+use TKJournal\Vendor\Symfony\Polyfill\Php82 as p;
 
 if (\PHP_VERSION_ID < 80200) {
-    final class Secure extends p\Random\Engine\Secure implements \Hibi\Vendor\Random\CryptoSafeEngine
+    final class Secure extends p\Random\Engine\Secure implements \TKJournal\Vendor\Random\CryptoSafeEngine
     {
     }
 }

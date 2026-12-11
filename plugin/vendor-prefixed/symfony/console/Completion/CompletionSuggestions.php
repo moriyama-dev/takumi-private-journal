@@ -9,9 +9,9 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Completion;
+namespace TKJournal\Vendor\Symfony\Component\Console\Completion;
 
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
 
 /**
  * Stores all completion suggestions for the current input.

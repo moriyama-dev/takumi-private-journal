@@ -9,17 +9,17 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\LastChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\LastChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ChunkInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\HttpExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * Provides a single extension point to process a response's content stream.

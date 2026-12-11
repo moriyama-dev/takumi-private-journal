@@ -5,12 +5,12 @@
  * A journal day starts at the user's day_start_hour (4:00 by default), so
  * writing at 1:00 still belongs to the previous day.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Day {
+class TKJournal_Day {
 
 	/**
 	 * Today's journal date for a user.
@@ -20,7 +20,7 @@ class Hibi_Day {
 	 * @return string YYYY-MM-DD
 	 */
 	public static function today( $user_id, $now = null ) {
-		$settings = Hibi_Settings::get( $user_id );
+		$settings = TKJournal_Settings::get( $user_id );
 		return self::date_for( $now ? $now : new DateTimeImmutable( 'now', wp_timezone() ), $settings['day_start_hour'] );
 	}
 

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\DistributionPoint;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\DistributionPoint;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\TaggedType;
-use Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1\RDN;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralNames;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Tagged\ImplicitlyTaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\TaggedType;
+use TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1\RDN;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\GeneralName\GeneralNames;
 use UnexpectedValueException;
 
 /**

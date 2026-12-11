@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Messenger;
+namespace TKJournal\Vendor\Symfony\Component\Console\Messenger;
 
-use Hibi\Vendor\Symfony\Component\Console\Application;
-use Hibi\Vendor\Symfony\Component\Console\Command\Command;
-use Hibi\Vendor\Symfony\Component\Console\Exception\RunCommandFailedException;
-use Hibi\Vendor\Symfony\Component\Console\Input\StringInput;
-use Hibi\Vendor\Symfony\Component\Console\Output\BufferedOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Application;
+use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RunCommandFailedException;
+use TKJournal\Vendor\Symfony\Component\Console\Input\StringInput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Messenger\Exception\RecoverableExceptionInterface;
 use Symfony\Component\Messenger\Exception\UnrecoverableExceptionInterface;
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math\Exception;
+namespace TKJournal\Vendor\Brick\Math\Exception;
 
 /**
  * Base class for all math exceptions.

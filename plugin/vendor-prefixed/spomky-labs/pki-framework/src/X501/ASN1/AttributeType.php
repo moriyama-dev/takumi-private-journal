@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X501\ASN1;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X501\ASN1;
 
 use function array_key_exists;
 use OutOfBoundsException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\ObjectIdentifier;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\PrintableString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\StringType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\ObjectIdentifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\PrintableString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive\UTF8String;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\StringType;
 
 /**
  * Implements *AttributeType* ASN.1 type.

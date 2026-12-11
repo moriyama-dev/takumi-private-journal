@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Checker;
+namespace TKJournal\Vendor\Jose\Component\Checker;
 
 use InvalidArgumentException;
 use function call_user_func;

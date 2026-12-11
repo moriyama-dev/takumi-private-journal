@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Random;
+namespace TKJournal\Vendor\Random;
 
 if (\PHP_VERSION_ID < 80200) {
     class BrokenRandomEngineError extends RandomError

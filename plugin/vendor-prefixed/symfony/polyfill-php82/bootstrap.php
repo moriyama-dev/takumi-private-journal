@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-use Hibi\Vendor\Symfony\Polyfill\Php82 as p;
+use TKJournal\Vendor\Symfony\Polyfill\Php82 as p;
 
 if (\PHP_VERSION_ID >= 80200) {
     return;
 }
 
-if (\extension_loaded('curl') && !defined('HIBI_VENDOR_CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256') && curl_version()['version_number'] >= 0x075000) {
-    define('HIBI_VENDOR_CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256', 10311);
+if (\extension_loaded('curl') && !defined('TKJOURNAL_VENDOR_CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256') && curl_version()['version_number'] >= 0x075000) {
+    define('TKJOURNAL_VENDOR_CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256', 10311);
 }
 
 if (extension_loaded('odbc')) {

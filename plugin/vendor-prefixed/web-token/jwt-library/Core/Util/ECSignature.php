@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util;
+namespace TKJournal\Vendor\Jose\Component\Core\Util;
 
 use InvalidArgumentException;
 use function is_string;

@@ -1,10 +1,10 @@
 <?php
 /**
- * The front page is the app, which the Hibi Journal plugin serves before
+ * The front page is the app, which the Takumi Private Journal plugin serves before
  * this template is reached. Without the plugin, index.php explains what is
  * missing.
  *
- * @package Hibi
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;

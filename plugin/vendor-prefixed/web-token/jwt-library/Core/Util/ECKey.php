@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Core\Util;
+namespace TKJournal\Vendor\Jose\Component\Core\Util;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
 use RuntimeException;
 use function extension_loaded;
 use function is_array;

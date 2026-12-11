@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-use Hibi\Vendor\Symfony\Polyfill\Php83 as p;
+use TKJournal\Vendor\Symfony\Polyfill\Php83 as p;
 
 if (\PHP_VERSION_ID >= 80300) {
     return;
@@ -49,6 +49,6 @@ if (!function_exists('ldap_exop_sync') && function_exists('ldap_exop')) {
     function ldap_exop_sync($ldap, string $request_oid, ?string $request_data = null, ?array $controls = null, &$response_data = null, &$response_oid = null): bool { return ldap_exop($ldap, $request_oid, $request_data, $response_data, $response_oid); }
 }
 
-if (!function_exists('hibi_vendor_ldap_connect_wallet') && function_exists('ldap_connect')) {
-    function hibi_vendor_ldap_connect_wallet(?string $uri, string $wallet, string $password, int $auth_mode = \GSLC_SSL_NO_AUTH) { return ldap_connect($uri, $wallet, $password, $auth_mode); }
+if (!function_exists('tkjournal_vendor_ldap_connect_wallet') && function_exists('ldap_connect')) {
+    function tkjournal_vendor_ldap_connect_wallet(?string $uri, string $wallet, string $password, int $auth_mode = \GSLC_SSL_NO_AUTH) { return ldap_connect($uri, $wallet, $password, $auth_mode); }
 }

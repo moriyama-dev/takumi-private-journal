@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\EventListener;
+namespace TKJournal\Vendor\Symfony\Component\Console\EventListener;
 
-use Hibi\Vendor\Psr\Log\LoggerInterface;
-use Hibi\Vendor\Symfony\Component\Console\ConsoleEvents;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleEvent;
-use Hibi\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\Symfony\Component\Console\ConsoleEvents;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleErrorEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleEvent;
+use TKJournal\Vendor\Symfony\Component\Console\Event\ConsoleTerminateEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 /**

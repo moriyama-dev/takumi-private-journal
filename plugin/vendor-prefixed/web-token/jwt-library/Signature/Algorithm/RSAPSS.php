@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\RSAKey;
-use Hibi\Vendor\Jose\Component\Signature\Algorithm\Util\RSA as JoseRSA;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\RSAKey;
+use TKJournal\Vendor\Jose\Component\Signature\Algorithm\Util\RSA as JoseRSA;
 use function in_array;
 
 abstract class RSAPSS implements SignatureAlgorithm

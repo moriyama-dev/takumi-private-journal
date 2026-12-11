@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Internal;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Internal;
 
 use Amp\CancellationToken;
 use Amp\Deferred;
@@ -30,7 +30,7 @@ use Amp\Socket\Connector;
 use Amp\Socket\DnsConnector;
 use Amp\Socket\SocketAddress;
 use Amp\Success;
-use Hibi\Vendor\Psr\Log\LoggerInterface;
+use TKJournal\Vendor\Psr\Log\LoggerInterface;
 
 /**
  * Internal representation of the Amp client's state.

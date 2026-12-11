@@ -1,8 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const BASE_URL = process.env.HIBI_BASE_URL ?? 'http://localhost';
+const BASE_URL = process.env.TKJOURNAL_BASE_URL ?? 'http://localhost';
 
-// Runs against the WordPress site on the VM with the Hibi theme active.
+// Runs against the WordPress site on the VM with the Takumi Private Journal theme active.
 // The VM serves plain http, so Chromium is told to treat it as secure:
 // service workers, push and geolocation need a secure context.
 export default defineConfig( {

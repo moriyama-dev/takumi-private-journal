@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Brick\Math\Internal;
+namespace TKJournal\Vendor\Brick\Math\Internal;
 
-use Hibi\Vendor\Brick\Math\Exception\RoundingNecessaryException;
-use Hibi\Vendor\Brick\Math\RoundingMode;
+use TKJournal\Vendor\Brick\Math\Exception\RoundingNecessaryException;
+use TKJournal\Vendor\Brick\Math\RoundingMode;
 
 /**
  * Performs basic operations on arbitrary size integers.

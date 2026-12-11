@@ -9,10 +9,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Contracts\Service;
+namespace TKJournal\Vendor\Symfony\Contracts\Service;
 
-use Hibi\Vendor\Psr\Container\ContainerExceptionInterface;
-use Hibi\Vendor\Psr\Container\NotFoundExceptionInterface;
+use TKJournal\Vendor\Psr\Container\ContainerExceptionInterface;
+use TKJournal\Vendor\Psr\Container\NotFoundExceptionInterface;
 
 // Help opcache.preload discover always-needed symbols
 class_exists(ContainerExceptionInterface::class);

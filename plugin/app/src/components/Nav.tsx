@@ -13,7 +13,7 @@ export function Nav() {
 	return (
 		<nav class="tabs" aria-label={ t( 'nav.main' ) }>
 			<span class="brand" aria-hidden="true">
-				Hibi
+				Journal
 			</span>
 			{ ITEMS.map( ( item ) => (
 				<a

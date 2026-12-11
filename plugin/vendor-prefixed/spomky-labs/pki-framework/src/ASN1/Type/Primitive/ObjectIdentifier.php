@@ -2,22 +2,22 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive;
 
-use Hibi\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Brick\Math\BigInteger;
 use function chr;
 use function count;
 use function is_int;
 use function mb_strlen;
 use function ord;
 use RuntimeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Component\Length;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Element;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Feature\ElementBase;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\PrimitiveType;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UniversalClass;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Identifier;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Component\Length;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Element;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Exception\DecodeException;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Feature\ElementBase;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\PrimitiveType;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UniversalClass;
 use function sprintf;
 use Throwable;
 use UnexpectedValueException;

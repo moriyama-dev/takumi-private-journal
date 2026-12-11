@@ -9,13 +9,13 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Logger;
+namespace TKJournal\Vendor\Symfony\Component\Console\Logger;
 
-use Hibi\Vendor\Psr\Log\AbstractLogger;
-use Hibi\Vendor\Psr\Log\InvalidArgumentException;
-use Hibi\Vendor\Psr\Log\LogLevel;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Psr\Log\AbstractLogger;
+use TKJournal\Vendor\Psr\Log\InvalidArgumentException;
+use TKJournal\Vendor\Psr\Log\LogLevel;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * PSR-3 compliant console logger.

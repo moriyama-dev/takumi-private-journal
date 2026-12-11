@@ -3,28 +3,28 @@
  * Reminder notifications over Web Push.
  *
  * One reminder a day, at the user's reminder time, only if today's entry
- * is still empty. Sending is driven by `wp hibi send-reminders` from the
+ * is still empty. Sending is driven by `wp takumi-journal send-reminders` from the
  * server's cron every five minutes; WP-Cron runs the same job as a backup,
  * because a login-only site gets too few visits for WP-Cron alone.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-// Bundled under the Hibi\Vendor namespace (bin/prefix-vendor.sh), so another
+// Bundled under the TKJournal\Vendor namespace (bin/prefix-vendor.sh), so another
 // plugin shipping its own copy of these libraries cannot clash with it.
-use Hibi\Vendor\Minishlink\WebPush\Subscription;
-use Hibi\Vendor\Minishlink\WebPush\VAPID;
-use Hibi\Vendor\Minishlink\WebPush\WebPush;
+use TKJournal\Vendor\Minishlink\WebPush\Subscription;
+use TKJournal\Vendor\Minishlink\WebPush\VAPID;
+use TKJournal\Vendor\Minishlink\WebPush\WebPush;
 
-class Hibi_Push {
+class TKJournal_Push {
 
-	const VAPID_OPTION  = 'hibi_vapid_keys';
-	const SUBS_META     = 'hibi_push_subscriptions';
-	const SENT_META     = 'hibi_reminder_sent';
-	const CRON_HOOK     = 'hibi_send_reminders';
-	const CRON_SCHEDULE = 'hibi_five_minutes';
+	const VAPID_OPTION  = 'tkjournal_vapid_keys';
+	const SUBS_META     = 'tkjournal_push_subscriptions';
+	const SENT_META     = 'tkjournal_reminder_sent';
+	const CRON_HOOK     = 'tkjournal_send_reminders';
+	const CRON_SCHEDULE = 'tkjournal_five_minutes';
 	const MAX_DEVICES   = 10;
 
 	public static function init() {
@@ -52,7 +52,7 @@ class Hibi_Push {
 	public static function cron_schedules( $schedules ) {
 		$schedules[ self::CRON_SCHEDULE ] = array(
 			'interval' => 5 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every five minutes (Hibi Journal)', 'hibi-journal' ),
+			'display'  => __( 'Every five minutes (Takumi Private Journal)', 'takumi-private-journal' ),
 		);
 		return $schedules;
 	}
@@ -69,8 +69,8 @@ class Hibi_Push {
 	 * @return bool
 	 */
 	public static function library_loaded() {
-		if ( ! class_exists( WebPush::class ) && file_exists( HIBI_PLUGIN_DIR . 'vendor-prefixed/autoload.php' ) ) {
-			require_once HIBI_PLUGIN_DIR . 'vendor-prefixed/autoload.php';
+		if ( ! class_exists( WebPush::class ) && file_exists( TKJOURNAL_PLUGIN_DIR . 'vendor-prefixed/autoload.php' ) ) {
+			require_once TKJOURNAL_PLUGIN_DIR . 'vendor-prefixed/autoload.php';
 		}
 		return class_exists( WebPush::class );
 	}
@@ -82,13 +82,13 @@ class Hibi_Push {
 	 */
 	public static function available() {
 		if ( ! extension_loaded( 'openssl' ) ) {
-			return new WP_Error( 'hibi_push_unavailable', __( 'Notifications need the OpenSSL PHP extension.', 'hibi-journal' ), array( 'status' => 501 ) );
+			return new WP_Error( 'tkjournal_push_unavailable', __( 'Notifications need the OpenSSL PHP extension.', 'takumi-private-journal' ), array( 'status' => 501 ) );
 		}
 		if ( ! extension_loaded( 'gmp' ) && ! extension_loaded( 'bcmath' ) ) {
-			return new WP_Error( 'hibi_push_unavailable', __( 'Notifications need the GMP or BCMath PHP extension.', 'hibi-journal' ), array( 'status' => 501 ) );
+			return new WP_Error( 'tkjournal_push_unavailable', __( 'Notifications need the GMP or BCMath PHP extension.', 'takumi-private-journal' ), array( 'status' => 501 ) );
 		}
 		if ( ! self::library_loaded() ) {
-			return new WP_Error( 'hibi_push_unavailable', __( 'The notification library is missing.', 'hibi-journal' ), array( 'status' => 501 ) );
+			return new WP_Error( 'tkjournal_push_unavailable', __( 'The notification library is missing.', 'takumi-private-journal' ), array( 'status' => 501 ) );
 		}
 		return true;
 	}
@@ -147,7 +147,7 @@ class Hibi_Push {
 		$p256dh   = isset( $sub['keys']['p256dh'] ) ? (string) $sub['keys']['p256dh'] : '';
 		$auth     = isset( $sub['keys']['auth'] ) ? (string) $sub['keys']['auth'] : '';
 		if ( '' === $endpoint || ! preg_match( '/^[A-Za-z0-9_-]+={0,2}$/', $p256dh ) || ! preg_match( '/^[A-Za-z0-9_-]+={0,2}$/', $auth ) ) {
-			return new WP_Error( 'hibi_push_invalid', __( 'The notification subscription is invalid.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_push_invalid', __( 'The notification subscription is invalid.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 
 		$subs = array_filter(
@@ -211,7 +211,7 @@ class Hibi_Push {
 				'title' => $title,
 				'body'  => $body,
 				'url'   => home_url( '/' ),
-				'tag'   => 'hibi-reminder',
+				'tag'   => 'tkjournal-reminder',
 			)
 		);
 
@@ -282,11 +282,11 @@ class Hibi_Push {
 		$due = array();
 		foreach ( $users as $user_id ) {
 			$user_id  = (int) $user_id;
-			$settings = Hibi_Settings::get( $user_id );
+			$settings = TKJournal_Settings::get( $user_id );
 			if ( ! $settings['reminder_enabled'] || ! self::subscriptions( $user_id ) ) {
 				continue;
 			}
-			$today = Hibi_Day::today( $user_id, $now );
+			$today = TKJournal_Day::today( $user_id, $now );
 			if ( get_user_meta( $user_id, self::SENT_META, true ) === $today ) {
 				continue;
 			}
@@ -299,7 +299,7 @@ class Hibi_Push {
 			if ( $now < $at ) {
 				continue;
 			}
-			$entry = Hibi_Entries::get( $user_id, $today );
+			$entry = TKJournal_Entries::get( $user_id, $today );
 			if ( $entry['char_count'] > 0 ) {
 				continue;
 			}
@@ -318,20 +318,20 @@ class Hibi_Push {
 		$now = $now instanceof DateTimeImmutable ? $now : null;
 
 		// WP-Cron and the system cron may fire together; one run is enough.
-		if ( get_transient( 'hibi_reminders_running' ) ) {
+		if ( get_transient( 'tkjournal_reminders_running' ) ) {
 			return array();
 		}
-		set_transient( 'hibi_reminders_running', 1, 2 * MINUTE_IN_SECONDS );
+		set_transient( 'tkjournal_reminders_running', 1, 2 * MINUTE_IN_SECONDS );
 
 		$results = array();
 		try {
 			foreach ( self::due_users( $now ) as $user_id ) {
 				// Mark first: a slow push service must never cause a second reminder.
-				update_user_meta( $user_id, self::SENT_META, Hibi_Day::today( $user_id, $now ) );
-				$results[ $user_id ] = self::send( $user_id, __( 'Hibi', 'hibi-journal' ), __( 'Would you like to write a little about today?', 'hibi-journal' ) );
+				update_user_meta( $user_id, self::SENT_META, TKJournal_Day::today( $user_id, $now ) );
+				$results[ $user_id ] = self::send( $user_id, __( 'Journal', 'takumi-private-journal' ), __( 'Would you like to write a little about today?', 'takumi-private-journal' ) );
 			}
 		} finally {
-			delete_transient( 'hibi_reminders_running' );
+			delete_transient( 'tkjournal_reminders_running' );
 		}
 		return $results;
 	}
@@ -341,7 +341,7 @@ class Hibi_Push {
 	 */
 	private static function log( $message ) {
 		if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-			error_log( '[hibi-journal] ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug log only.
+			error_log( '[takumi-private-journal] ' . $message ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Debug log only.
 		}
 	}
 }

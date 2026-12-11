@@ -1,20 +1,20 @@
 <?php
 /**
- * REST API under hibi/v1. Every route requires a logged-in user and only
+ * REST API under tkjournal/v1. Every route requires a logged-in user and only
  * ever touches that user's own entries.
  *
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
 defined( 'ABSPATH' ) || exit;
 
-class Hibi_Rest {
+class TKJournal_Rest {
 
-	const NAMESPACE_V1 = 'hibi/v1';
+	const NAMESPACE_V1 = 'tkjournal/v1';
 
 	public static function init() {
 		add_action( 'rest_api_init', array( __CLASS__, 'register_routes' ) );
-		add_action( 'wp_ajax_hibi_nonce', array( __CLASS__, 'ajax_nonce' ) );
+		add_action( 'wp_ajax_tkjournal_nonce', array( __CLASS__, 'ajax_nonce' ) );
 	}
 
 	public static function register_routes() {
@@ -363,10 +363,10 @@ class Hibi_Rest {
 	 */
 	public static function permission() {
 		if ( ! is_user_logged_in() ) {
-			return new WP_Error( 'hibi_not_logged_in', __( 'Please log in.', 'hibi-journal' ), array( 'status' => 401 ) );
+			return new WP_Error( 'tkjournal_not_logged_in', __( 'Please log in.', 'takumi-private-journal' ), array( 'status' => 401 ) );
 		}
 		if ( ! current_user_can( self::capability() ) ) {
-			return new WP_Error( 'hibi_forbidden', __( 'You cannot use the journal.', 'hibi-journal' ), array( 'status' => 403 ) );
+			return new WP_Error( 'tkjournal_forbidden', __( 'You cannot use the journal.', 'takumi-private-journal' ), array( 'status' => 403 ) );
 		}
 		return true;
 	}
@@ -382,7 +382,7 @@ class Hibi_Rest {
 		 *
 		 * @param string $capability Default "read": every logged-in user has a private journal.
 		 */
-		return (string) apply_filters( 'hibi_capability', 'read' );
+		return (string) apply_filters( 'tkjournal_capability', 'read' );
 	}
 
 	/**
@@ -390,7 +390,7 @@ class Hibi_Rest {
 	 * @return bool
 	 */
 	public static function validate_date( $value ) {
-		return Hibi_Day::is_valid( $value );
+		return TKJournal_Day::is_valid( $value );
 	}
 
 	/**
@@ -401,30 +401,30 @@ class Hibi_Rest {
 	public static function bootstrap_data() {
 		$user_id = get_current_user_id();
 		$user    = wp_get_current_user();
-		$today   = Hibi_Day::today( $user_id );
+		$today   = TKJournal_Day::today( $user_id );
 
 		return array(
 			'user'     => array(
 				'id'           => $user_id,
 				'display_name' => $user->display_name,
 			),
-			'settings' => Hibi_Settings::get( $user_id ),
+			'settings' => TKJournal_Settings::get( $user_id ),
 			'today'    => $today,
 			'timezone' => wp_timezone_string(),
 			'nonce'    => wp_create_nonce( 'wp_rest' ),
-			'stats'    => Hibi_Stats::get( $user_id, $today ),
-			'entry'    => Hibi_Entries::get( $user_id, $today ),
+			'stats'    => TKJournal_Stats::get( $user_id, $today ),
+			'entry'    => TKJournal_Entries::get( $user_id, $today ),
 			'api'      => array(
 				'root'      => esc_url_raw( rest_url( self::NAMESPACE_V1 . '/' ) ),
-				'nonce_url' => esc_url_raw( add_query_arg( 'action', 'hibi_nonce', admin_url( 'admin-ajax.php' ) ) ),
+				'nonce_url' => esc_url_raw( add_query_arg( 'action', 'tkjournal_nonce', admin_url( 'admin-ajax.php' ) ) ),
 				'login_url' => esc_url_raw( wp_login_url() ),
-				// Where the app lives: "/" with the Hibi theme, "/journal/" otherwise.
-				'home_path' => Hibi_App::base_path(),
-				'sw_url'    => (string) wp_parse_url( home_url( '/hibi-sw.js' ), PHP_URL_PATH ),
+				// Where the app lives: "/" with the Takumi Private Journal theme, "/journal/" otherwise.
+				'home_path' => TKJournal_App::base_path(),
+				'sw_url'    => (string) wp_parse_url( home_url( '/tkjournal-sw.js' ), PHP_URL_PATH ),
 				'photo_url' => (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ),
 			),
 			'push'     => array(
-				'public_key' => Hibi_Push::public_key(),
+				'public_key' => TKJournal_Push::public_key(),
 			),
 		);
 	}
@@ -438,7 +438,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function get_entry( WP_REST_Request $request ) {
-		return self::no_store( rest_ensure_response( Hibi_Entries::get( get_current_user_id(), $request['date'] ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Entries::get( get_current_user_id(), $request['date'] ) ) );
 	}
 
 	/**
@@ -449,8 +449,8 @@ class Hibi_Rest {
 		$user_id = get_current_user_id();
 		$date    = $request['date'];
 
-		if ( $date > Hibi_Day::shift( Hibi_Day::today( $user_id ), 1 ) ) {
-			return new WP_Error( 'hibi_future_date', __( 'You cannot write an entry for a future date.', 'hibi-journal' ), array( 'status' => 400 ) );
+		if ( $date > TKJournal_Day::shift( TKJournal_Day::today( $user_id ), 1 ) ) {
+			return new WP_Error( 'tkjournal_future_date', __( 'You cannot write an entry for a future date.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 
 		$fields = array(
@@ -465,7 +465,7 @@ class Hibi_Rest {
 			}
 		}
 
-		$result = Hibi_Entries::save( $user_id, $date, $fields );
+		$result = TKJournal_Entries::save( $user_id, $date, $fields );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -477,7 +477,7 @@ class Hibi_Rest {
 	 * @return bool
 	 */
 	public static function validate_optional_date( $value ) {
-		return '' === $value || null === $value || Hibi_Day::is_valid( $value );
+		return '' === $value || null === $value || TKJournal_Day::is_valid( $value );
 	}
 
 	/**
@@ -487,7 +487,7 @@ class Hibi_Rest {
 	public static function list_entries( WP_REST_Request $request ) {
 		return self::no_store(
 			rest_ensure_response(
-				Hibi_Query::timeline(
+				TKJournal_Query::timeline(
 					get_current_user_id(),
 					array(
 						'from'      => (string) $request['from'],
@@ -508,7 +508,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function get_calendar( WP_REST_Request $request ) {
-		return self::no_store( rest_ensure_response( Hibi_Query::month( get_current_user_id(), (int) $request['year'], (int) $request['month'] ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Query::month( get_current_user_id(), (int) $request['year'], (int) $request['month'] ) ) );
 	}
 
 	/**
@@ -516,7 +516,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function get_year( WP_REST_Request $request ) {
-		return self::no_store( rest_ensure_response( Hibi_Query::year( get_current_user_id(), (int) $request['year'] ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Query::year( get_current_user_id(), (int) $request['year'] ) ) );
 	}
 
 	/**
@@ -524,7 +524,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function get_on_this_day( WP_REST_Request $request ) {
-		return self::no_store( rest_ensure_response( Hibi_Query::on_this_day( get_current_user_id(), $request['date'] ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Query::on_this_day( get_current_user_id(), $request['date'] ) ) );
 	}
 
 	/**
@@ -532,11 +532,11 @@ class Hibi_Rest {
 	 * @return WP_REST_Response
 	 */
 	public static function search( WP_REST_Request $request ) {
-		return self::no_store( rest_ensure_response( Hibi_Search::search( get_current_user_id(), (string) $request['q'], (string) $request['cursor'] ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Search::search( get_current_user_id(), (string) $request['q'], (string) $request['cursor'] ) ) );
 	}
 
 	public static function get_tags() {
-		return self::no_store( rest_ensure_response( Hibi_Query::tags( get_current_user_id() ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Query::tags( get_current_user_id() ) ) );
 	}
 
 	/**
@@ -546,13 +546,13 @@ class Hibi_Rest {
 	public static function upload_photo( WP_REST_Request $request ) {
 		$files = $request->get_file_params();
 		if ( empty( $files['file'] ) || ! is_array( $files['file'] ) ) {
-			return new WP_Error( 'hibi_photo_upload', __( 'No photo was sent.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_photo_upload', __( 'No photo was sent.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
 		$user_id = get_current_user_id();
-		if ( $request['date'] > Hibi_Day::shift( Hibi_Day::today( $user_id ), 1 ) ) {
-			return new WP_Error( 'hibi_future_date', __( 'You cannot write an entry for a future date.', 'hibi-journal' ), array( 'status' => 400 ) );
+		if ( $request['date'] > TKJournal_Day::shift( TKJournal_Day::today( $user_id ), 1 ) ) {
+			return new WP_Error( 'tkjournal_future_date', __( 'You cannot write an entry for a future date.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
-		$photo = Hibi_Photos::upload( $user_id, $request['date'], $files['file'] );
+		$photo = TKJournal_Photos::upload( $user_id, $request['date'], $files['file'] );
 		if ( is_wp_error( $photo ) ) {
 			return $photo;
 		}
@@ -566,7 +566,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function delete_photo( WP_REST_Request $request ) {
-		$result = Hibi_Photos::delete( (int) $request['id'], get_current_user_id() );
+		$result = TKJournal_Photos::delete( (int) $request['id'], get_current_user_id() );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -578,7 +578,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function get_weather( WP_REST_Request $request ) {
-		$weather = Hibi_Weather::get( $request['lat'], $request['lng'], $request['date'] );
+		$weather = TKJournal_Weather::get( $request['lat'], $request['lng'], $request['date'] );
 		if ( is_wp_error( $weather ) ) {
 			return $weather;
 		}
@@ -594,7 +594,7 @@ class Hibi_Rest {
 		// Place names are matched in the result language, so a Japanese query
 		// needs Japanese results whatever the user's locale.
 		$lang   = preg_match( '/[\x{3040}-\x{30FF}\x{4E00}-\x{9FFF}]/u', $query ) ? 'ja' : substr( get_user_locale(), 0, 2 );
-		$places = Hibi_Weather::geocode( $query, $lang );
+		$places = TKJournal_Weather::geocode( $query, $lang );
 		if ( is_wp_error( $places ) ) {
 			return $places;
 		}
@@ -606,11 +606,11 @@ class Hibi_Rest {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function push_subscribe( WP_REST_Request $request ) {
-		$ready = Hibi_Push::available();
+		$ready = TKJournal_Push::available();
 		if ( true !== $ready ) {
 			return $ready;
 		}
-		$result = Hibi_Push::subscribe( get_current_user_id(), (array) $request->get_json_params() );
+		$result = TKJournal_Push::subscribe( get_current_user_id(), (array) $request->get_json_params() );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -623,7 +623,7 @@ class Hibi_Rest {
 	 */
 	public static function push_unsubscribe( WP_REST_Request $request ) {
 		$params = (array) $request->get_json_params();
-		Hibi_Push::unsubscribe( get_current_user_id(), isset( $params['endpoint'] ) ? (string) $params['endpoint'] : '' );
+		TKJournal_Push::unsubscribe( get_current_user_id(), isset( $params['endpoint'] ) ? (string) $params['endpoint'] : '' );
 		return self::no_store( rest_ensure_response( array( 'subscribed' => false ) ) );
 	}
 
@@ -634,11 +634,11 @@ class Hibi_Rest {
 	 * @return WP_Error|void
 	 */
 	public static function export() {
-		$path = Hibi_Export::build_zip( get_current_user_id() );
+		$path = TKJournal_Export::build_zip( get_current_user_id() );
 		if ( is_wp_error( $path ) ) {
 			return $path;
 		}
-		$name = sprintf( 'hibi-%s.zip', wp_date( 'Y-m-d' ) );
+		$name = sprintf( 'tkjournal-%s.zip', wp_date( 'Y-m-d' ) );
 		nocache_headers();
 		header( 'Content-Type: application/zip' );
 		header( 'Content-Disposition: attachment; filename="' . $name . '"' );
@@ -656,9 +656,9 @@ class Hibi_Rest {
 	public static function import( WP_REST_Request $request ) {
 		$files = $request->get_file_params();
 		if ( empty( $files['file']['tmp_name'] ) || ! is_uploaded_file( $files['file']['tmp_name'] ) ) {
-			return new WP_Error( 'hibi_import_file', __( 'No file was sent.', 'hibi-journal' ), array( 'status' => 400 ) );
+			return new WP_Error( 'tkjournal_import_file', __( 'No file was sent.', 'takumi-private-journal' ), array( 'status' => 400 ) );
 		}
-		$result = Hibi_Export::import( get_current_user_id(), $files['file']['tmp_name'] );
+		$result = TKJournal_Export::import( get_current_user_id(), $files['file']['tmp_name'] );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -669,7 +669,7 @@ class Hibi_Rest {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public static function push_test() {
-		$result = Hibi_Push::send( get_current_user_id(), __( 'Hibi', 'hibi-journal' ), __( 'Notifications are working.', 'hibi-journal' ) );
+		$result = TKJournal_Push::send( get_current_user_id(), __( 'Journal', 'takumi-private-journal' ), __( 'Notifications are working.', 'takumi-private-journal' ) );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -677,7 +677,7 @@ class Hibi_Rest {
 	}
 
 	public static function get_settings() {
-		return self::no_store( rest_ensure_response( Hibi_Settings::get( get_current_user_id() ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Settings::get( get_current_user_id() ) ) );
 	}
 
 	/**
@@ -686,11 +686,11 @@ class Hibi_Rest {
 	 */
 	public static function put_settings( WP_REST_Request $request ) {
 		$params = $request->get_json_params();
-		return self::no_store( rest_ensure_response( Hibi_Settings::update( get_current_user_id(), is_array( $params ) ? $params : array() ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Settings::update( get_current_user_id(), is_array( $params ) ? $params : array() ) ) );
 	}
 
 	public static function get_stats() {
-		return self::no_store( rest_ensure_response( Hibi_Stats::get( get_current_user_id() ) ) );
+		return self::no_store( rest_ensure_response( TKJournal_Stats::get( get_current_user_id() ) ) );
 	}
 
 	/**

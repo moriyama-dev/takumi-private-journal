@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Signature\Algorithm;
+namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\ECKey;
-use Hibi\Vendor\Jose\Component\Core\Util\ECSignature;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\ECKey;
+use TKJournal\Vendor\Jose\Component\Core\Util\ECSignature;
 use LogicException;
 use RuntimeException;
 use Throwable;

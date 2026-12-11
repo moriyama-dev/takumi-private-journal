@@ -1,5 +1,5 @@
 <?php
-namespace Hibi\Vendor\ParagonIE\Sodium;
+namespace TKJournal\Vendor\ParagonIE\Sodium;
 
 class Crypto extends \ParagonIE_Sodium_Crypto
 {

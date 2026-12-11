@@ -1,12 +1,12 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Exception;
+namespace TKJournal\Vendor\GuzzleHttp\Exception;
 
-use Hibi\Vendor\GuzzleHttp\BodySummarizer;
-use Hibi\Vendor\GuzzleHttp\BodySummarizerInterface;
-use Hibi\Vendor\Psr\Http\Client\RequestExceptionInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\GuzzleHttp\BodySummarizer;
+use TKJournal\Vendor\GuzzleHttp\BodySummarizerInterface;
+use TKJournal\Vendor\Psr\Http\Client\RequestExceptionInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * HTTP Request exception
@@ -50,7 +50,7 @@ class RequestException extends TransferException implements RequestExceptionInte
      */
     public static function wrapException(RequestInterface $request, \Throwable $e): RequestException
     {
-        hibi_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', '%s::wrapException() is deprecated and will be removed in 8.0. Create a %s directly instead.', self::class, self::class);
+        tkjournal_vendor_trigger_deprecation('guzzlehttp/guzzle', '7.11', '%s::wrapException() is deprecated and will be removed in 8.0. Create a %s directly instead.', self::class, self::class);
 
         return $e instanceof RequestException ? $e : new RequestException($e->getMessage(), $request, null, $e);
     }
@@ -93,7 +93,7 @@ class RequestException extends TransferException implements RequestExceptionInte
             $className = __CLASS__;
         }
 
-        $uri = \Hibi\Vendor\GuzzleHttp\Psr7\Utils::redactUserInfo($request->getUri());
+        $uri = \TKJournal\Vendor\GuzzleHttp\Psr7\Utils::redactUserInfo($request->getUri());
 
         // Client Error: `GET /` resulted in a `404 Not Found` response:
         // <html> ... (truncated)

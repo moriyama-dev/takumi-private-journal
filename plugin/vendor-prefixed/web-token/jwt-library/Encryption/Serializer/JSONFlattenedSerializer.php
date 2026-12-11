@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption\Serializer;
+namespace TKJournal\Vendor\Jose\Component\Encryption\Serializer;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
-use Hibi\Vendor\Jose\Component\Encryption\JWE;
-use Hibi\Vendor\Jose\Component\Encryption\Recipient;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\Encryption\JWE;
+use TKJournal\Vendor\Jose\Component\Encryption\Recipient;
 use function array_key_exists;
 use function count;
 use function is_array;

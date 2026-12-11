@@ -9,27 +9,27 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Style;
+namespace TKJournal\Vendor\Symfony\Component\Console\Style;
 
-use Hibi\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\RuntimeException;
-use Hibi\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
-use Hibi\Vendor\Symfony\Component\Console\Helper\Helper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\OutputWrapper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\ProgressBar;
-use Hibi\Vendor\Symfony\Component\Console\Helper\SymfonyQuestionHelper;
-use Hibi\Vendor\Symfony\Component\Console\Helper\Table;
-use Hibi\Vendor\Symfony\Component\Console\Helper\TableCell;
-use Hibi\Vendor\Symfony\Component\Console\Helper\TableSeparator;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Output\TrimmedBufferOutput;
-use Hibi\Vendor\Symfony\Component\Console\Question\ChoiceQuestion;
-use Hibi\Vendor\Symfony\Component\Console\Question\ConfirmationQuestion;
-use Hibi\Vendor\Symfony\Component\Console\Question\Question;
-use Hibi\Vendor\Symfony\Component\Console\Terminal;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\RuntimeException;
+use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatter;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\Helper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\OutputWrapper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\ProgressBar;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\SymfonyQuestionHelper;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\Table;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\TableCell;
+use TKJournal\Vendor\Symfony\Component\Console\Helper\TableSeparator;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\ConsoleSectionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Output\TrimmedBufferOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Question\ChoiceQuestion;
+use TKJournal\Vendor\Symfony\Component\Console\Question\ConfirmationQuestion;
+use TKJournal\Vendor\Symfony\Component\Console\Question\Question;
+use TKJournal\Vendor\Symfony\Component\Console\Terminal;
 
 /**
  * Output decorator helpers for the Symfony Style Guide.

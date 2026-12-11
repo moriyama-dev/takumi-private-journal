@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\KeyManagement;
+namespace TKJournal\Vendor\Jose\Component\KeyManagement;
 
-use Hibi\Vendor\Psr\Cache\CacheItemPoolInterface;
-use Hibi\Vendor\Psr\Http\Client\ClientInterface;
-use Hibi\Vendor\Psr\Http\Message\RequestFactoryInterface;
+use TKJournal\Vendor\Psr\Cache\CacheItemPoolInterface;
+use TKJournal\Vendor\Psr\Http\Client\ClientInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestFactoryInterface;
 use RuntimeException;
 use Symfony\Component\Cache\Adapter\NullAdapter;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
 use function assert;
 
 /**
@@ -26,7 +26,7 @@ abstract class UrlKeySetFactory
         private readonly null|RequestFactoryInterface $requestFactory = null
     ) {
         if ($this->client instanceof ClientInterface) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'web-token/jwt-library',
                 '3.3',
                 'Using "%s" with an instance of "%s" is deprecated, use "%s" instead.',

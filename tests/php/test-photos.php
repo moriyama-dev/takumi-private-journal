@@ -1,9 +1,9 @@
 <?php
 /**
- * @package HibiJournal
+ * @package TakumiPrivateJournal
  */
 
-class Test_Hibi_Photos extends WP_UnitTestCase {
+class Test_TKJournal_Photos extends WP_UnitTestCase {
 
 	/**
 	 * @var int
@@ -55,14 +55,14 @@ class Test_Hibi_Photos extends WP_UnitTestCase {
 		$payload = "Exif\0\0" . $tiff;
 		$app1    = "\xFF\xE1" . pack( 'n', strlen( $payload ) + 2 ) . $payload;
 
-		$path = wp_tempnam( 'hibi-gps.jpg' );
+		$path = wp_tempnam( 'tkjournal-gps.jpg' );
 		file_put_contents( $path, substr( $jpeg, 0, 2 ) . $app1 . substr( $jpeg, 2 ) );
 		return $path;
 	}
 
 	private function file_of( $photo, $size = 'full' ) {
-		$meta = get_post_meta( $photo['id'], Hibi_Photos::META, true );
-		return Hibi_Photos::base_dir() . '/' . $meta['path'] . ( 'full' === $size ? '' : '-' . $size ) . '.jpg';
+		$meta = get_post_meta( $photo['id'], TKJournal_Photos::META, true );
+		return TKJournal_Photos::base_dir() . '/' . $meta['path'] . ( 'full' === $size ? '' : '-' . $size ) . '.jpg';
 	}
 
 	public function test_fixture_really_has_gps() {
@@ -72,7 +72,7 @@ class Test_Hibi_Photos extends WP_UnitTestCase {
 	}
 
 	public function test_store_strips_gps_rotates_and_keeps_taken_at() {
-		$photo = Hibi_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps(), 'IMG_0001.jpg' );
+		$photo = TKJournal_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps(), 'IMG_0001.jpg' );
 
 		$this->assertIsArray( $photo );
 		$this->assertSame( 20, $photo['width'], 'Orientation 6 turns 40x20 into 20x40.' );
@@ -88,23 +88,23 @@ class Test_Hibi_Photos extends WP_UnitTestCase {
 			$this->assertFalse( is_array( $exif ) && isset( $exif['GPSLatitudeRef'] ) );
 		}
 
-		$this->assertStringContainsString( '/' . Hibi_Photos::DIR . '/' . $this->user_id . '/2026/10/', $this->file_of( $photo ) );
+		$this->assertStringContainsString( '/' . TKJournal_Photos::DIR . '/' . $this->user_id . '/2026/10/', $this->file_of( $photo ) );
 	}
 
 	public function test_private_folder_is_closed() {
-		Hibi_Photos::ensure_base_dir();
-		$htaccess = file_get_contents( Hibi_Photos::base_dir() . '/.htaccess' );
+		TKJournal_Photos::ensure_base_dir();
+		$htaccess = file_get_contents( TKJournal_Photos::base_dir() . '/.htaccess' );
 		$this->assertStringContainsString( 'Require all denied', $htaccess );
 		$this->assertStringContainsString( 'Deny from all', $htaccess );
-		$this->assertFileExists( Hibi_Photos::base_dir() . '/index.php' );
+		$this->assertFileExists( TKJournal_Photos::base_dir() . '/index.php' );
 	}
 
 	public function test_large_photo_is_capped() {
 		$image = imagecreatetruecolor( 3000, 1000 );
-		$path  = wp_tempnam( 'hibi-big.png' );
+		$path  = wp_tempnam( 'tkjournal-big.png' );
 		imagepng( $image, $path );
 
-		$photo = Hibi_Photos::store( $this->user_id, '2026-10-14', $path, 'big.png' );
+		$photo = TKJournal_Photos::store( $this->user_id, '2026-10-14', $path, 'big.png' );
 		$this->assertSame( 2560, $photo['width'] );
 		$size = getimagesize( $this->file_of( $photo, 'thumb' ) );
 		$this->assertSame( 400, $size[0] );
@@ -113,22 +113,22 @@ class Test_Hibi_Photos extends WP_UnitTestCase {
 	}
 
 	public function test_rejects_non_images() {
-		$path = wp_tempnam( 'hibi-text.jpg' );
+		$path = wp_tempnam( 'tkjournal-text.jpg' );
 		file_put_contents( $path, '<?php echo "no";' );
-		$result = Hibi_Photos::store( $this->user_id, '2026-10-14', $path );
+		$result = TKJournal_Photos::store( $this->user_id, '2026-10-14', $path );
 		$this->assertWPError( $result );
-		$this->assertSame( 'hibi_photo_type', $result->get_error_code() );
+		$this->assertSame( 'tkjournal_photo_type', $result->get_error_code() );
 	}
 
 	public function test_photo_creates_entry_without_breaking_versions() {
-		Hibi_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
+		TKJournal_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
 
-		$entry = Hibi_Entries::get( $this->user_id, '2026-10-14' );
+		$entry = TKJournal_Entries::get( $this->user_id, '2026-10-14' );
 		$this->assertTrue( $entry['exists'] );
 		$this->assertSame( 0, $entry['version'] );
 		$this->assertCount( 1, $entry['photos'] );
 
-		$saved = Hibi_Entries::save(
+		$saved = TKJournal_Entries::save(
 			$this->user_id,
 			'2026-10-14',
 			array(
@@ -141,36 +141,36 @@ class Test_Hibi_Photos extends WP_UnitTestCase {
 	}
 
 	public function test_only_owner_can_delete() {
-		$photo = Hibi_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
+		$photo = TKJournal_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
 		$path  = $this->file_of( $photo );
 
 		$other = self::factory()->user->create();
-		$this->assertWPError( Hibi_Photos::delete( $photo['id'], $other ) );
+		$this->assertWPError( TKJournal_Photos::delete( $photo['id'], $other ) );
 		$this->assertFileExists( $path );
 
-		$this->assertTrue( Hibi_Photos::delete( $photo['id'], $this->user_id ) );
+		$this->assertTrue( TKJournal_Photos::delete( $photo['id'], $this->user_id ) );
 		$this->assertFileDoesNotExist( $path );
 		$this->assertFileDoesNotExist( substr( $path, 0, -4 ) . '-thumb.jpg' );
 	}
 
 	public function test_deleting_entry_deletes_its_photos() {
-		$photo = Hibi_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
+		$photo = TKJournal_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
 		$path  = $this->file_of( $photo );
 
-		wp_delete_post( Hibi_Entries::find( $this->user_id, '2026-10-14' )->ID, true );
+		wp_delete_post( TKJournal_Entries::find( $this->user_id, '2026-10-14' )->ID, true );
 
 		$this->assertNull( get_post( $photo['id'] ) );
 		$this->assertFileDoesNotExist( $path );
 	}
 
 	public function test_photo_urls_are_not_file_urls() {
-		$photo = Hibi_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
-		$this->assertStringContainsString( 'hibi_photo=' . $photo['id'], $photo['thumb'] );
-		$this->assertStringNotContainsString( Hibi_Photos::DIR, $photo['full'] );
+		$photo = TKJournal_Photos::store( $this->user_id, '2026-10-14', self::jpeg_with_gps() );
+		$this->assertStringContainsString( 'tkjournal_photo=' . $photo['id'], $photo['thumb'] );
+		$this->assertStringNotContainsString( TKJournal_Photos::DIR, $photo['full'] );
 	}
 
 	public function test_hidden_from_media_library() {
-		$args = Hibi_Photos::hide_from_media_library( array() );
+		$args = TKJournal_Photos::hide_from_media_library( array() );
 		$this->assertSame( 'NOT EXISTS', $args['meta_query'][0]['compare'] );
 	}
 }

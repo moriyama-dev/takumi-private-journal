@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Primitive;
 
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\PrimitiveString;
-use Hibi\Vendor\SpomkyLabs\Pki\ASN1\Type\UniversalClass;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\PrimitiveString;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\UniversalClass;
 
 /**
  * Implements *VisibleString* type.

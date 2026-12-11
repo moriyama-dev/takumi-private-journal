@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Checker;
+namespace TKJournal\Vendor\Jose\Component\Checker;
 
-use Hibi\Vendor\Jose\Component\Core\JWT;
+use TKJournal\Vendor\Jose\Component\Core\JWT;
 
 interface TokenTypeSupport
 {

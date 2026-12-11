@@ -9,14 +9,14 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Response;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Response;
 
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Chunk\FirstChunk;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
-use Hibi\Vendor\Symfony\Component\HttpClient\Internal\ClientState;
-use Hibi\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\ErrorChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Chunk\FirstChunk;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Exception\TransportException;
+use TKJournal\Vendor\Symfony\Component\HttpClient\Internal\ClientState;
+use TKJournal\Vendor\Symfony\Contracts\HttpClient\ResponseInterface;
 
 /**
  * A test-friendly response.

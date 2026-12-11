@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Validation;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Validation;
 
 use function count;
 use function in_array;
-use Hibi\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\AttributeCertificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Validation\Exception\ACValidationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Targets;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\TargetInformationExtension;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\CertificationPath;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationConfig;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\SignaturePolicy;
+use TKJournal\Vendor\SpomkyLabs\Pki\CryptoBridge\Crypto;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\AttributeCertificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\AttributeCertificate\Validation\Exception\ACValidationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Extension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\Target\Targets;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\TargetInformationExtension;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\CertificationPath;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\PathValidationConfig;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\SignaturePolicy;
 use function sprintf;
 
 /**

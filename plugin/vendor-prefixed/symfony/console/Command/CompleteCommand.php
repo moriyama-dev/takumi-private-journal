@@ -9,20 +9,20 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\Console\Command;
+namespace TKJournal\Vendor\Symfony\Component\Console\Command;
 
-use Hibi\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionInput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Output\BashCompletionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Output\CompletionOutputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Output\FishCompletionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Completion\Output\ZshCompletionOutput;
-use Hibi\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
-use Hibi\Vendor\Symfony\Component\Console\Exception\ExceptionInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputInterface;
-use Hibi\Vendor\Symfony\Component\Console\Input\InputOption;
-use Hibi\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionInput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\CompletionSuggestions;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Output\BashCompletionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Output\CompletionOutputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Output\FishCompletionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Completion\Output\ZshCompletionOutput;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\CommandNotFoundException;
+use TKJournal\Vendor\Symfony\Component\Console\Exception\ExceptionInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
+use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
 
 /**
  * Responsible for providing the values to the shell completion.
@@ -76,7 +76,7 @@ final class CompleteCommand extends Command
 
     protected function initialize(InputInterface $input, OutputInterface $output): void
     {
-        $this->isDebug = filter_var(getenv('SYMFONY_COMPLETION_DEBUG'), \HIBI_VENDOR_FILTER_VALIDATE_BOOL);
+        $this->isDebug = filter_var(getenv('SYMFONY_COMPLETION_DEBUG'), \TKJOURNAL_VENDOR_FILTER_VALIDATE_BOOL);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

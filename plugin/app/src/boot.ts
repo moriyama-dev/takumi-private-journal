@@ -4,7 +4,7 @@
 import type { Bootstrap } from './types';
 
 function readBootstrap(): Bootstrap {
-	const el = document.getElementById( 'hibi-bootstrap' );
+	const el = document.getElementById( 'tkjournal-bootstrap' );
 	if ( ! el || ! el.textContent ) {
 		throw new Error( 'Missing bootstrap data' );
 	}

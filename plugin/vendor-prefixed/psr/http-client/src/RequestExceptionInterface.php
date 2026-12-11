@@ -1,8 +1,8 @@
 <?php
 
-namespace Hibi\Vendor\Psr\Http\Client;
+namespace TKJournal\Vendor\Psr\Http\Client;
 
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
 
 /**
  * Exception for when a request failed.

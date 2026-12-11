@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\Jose\Component\Encryption;
+namespace TKJournal\Vendor\Jose\Component\Encryption;
 
 use InvalidArgumentException;
-use Hibi\Vendor\Jose\Component\Core\AlgorithmManager;
-use Hibi\Vendor\Jose\Component\Core\JWK;
-use Hibi\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use Hibi\Vendor\Jose\Component\Core\Util\JsonConverter;
-use Hibi\Vendor\Jose\Component\Core\Util\KeyChecker;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\DirectEncryption;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyAgreement;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyAgreementWithKeyWrapping;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyEncryption;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyWrapping;
-use Hibi\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryptionAlgorithm;
-use Hibi\Vendor\Jose\Component\Encryption\Compression\CompressionMethod;
-use Hibi\Vendor\Jose\Component\Encryption\Compression\CompressionMethodManager;
+use TKJournal\Vendor\Jose\Component\Core\AlgorithmManager;
+use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\Core\Util\KeyChecker;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\DirectEncryption;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyAgreement;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyAgreementWithKeyWrapping;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyEncryption;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\KeyWrapping;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryptionAlgorithm;
+use TKJournal\Vendor\Jose\Component\Encryption\Compression\CompressionMethod;
+use TKJournal\Vendor\Jose\Component\Encryption\Compression\CompressionMethodManager;
 use LogicException;
 use RuntimeException;
 use function array_key_exists;
@@ -55,14 +55,14 @@ class JWEBuilder
         private readonly null|CompressionMethodManager $compressionManager = null
     ) {
         if ($compressionManager !== null) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'web-token/jwt-library',
                 '3.3.0',
                 'The parameter "$compressionManager" is deprecated and will be removed in 4.0.0. Compression is not recommended for JWE. Please set "null" instead.'
             );
         }
         if ($contentEncryptionAlgorithmManager !== null) {
-            hibi_vendor_trigger_deprecation(
+            tkjournal_vendor_trigger_deprecation(
                 'web-token/jwt-library',
                 '3.3.0',
                 'The parameter "$contentEncryptionAlgorithmManager" is deprecated and will be removed in 4.0.0. Please set all algorithms in the first argument and set "null" instead.'

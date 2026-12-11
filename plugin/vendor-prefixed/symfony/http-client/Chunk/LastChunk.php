@@ -9,7 +9,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Hibi\Vendor\Symfony\Component\HttpClient\Chunk;
+namespace TKJournal\Vendor\Symfony\Component\HttpClient\Chunk;
 
 /**
  * @author Nicolas Grekas <p@tchwork.com>

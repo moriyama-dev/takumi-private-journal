@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy;
+namespace TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Policy;
 
 use function count;
 use function in_array;
 use LogicException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
-use Hibi\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\ValidatorState;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Certificate;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\Certificate\Extension\CertificatePolicy\PolicyInformation;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\Exception\PathValidationException;
+use TKJournal\Vendor\SpomkyLabs\Pki\X509\CertificationPath\PathValidation\ValidatorState;
 
 final class PolicyTree
 {

@@ -1,10 +1,10 @@
 <?php
 
-namespace Hibi\Vendor\GuzzleHttp\Cookie;
+namespace TKJournal\Vendor\GuzzleHttp\Cookie;
 
-use Hibi\Vendor\GuzzleHttp\Psr7;
-use Hibi\Vendor\Psr\Http\Message\RequestInterface;
-use Hibi\Vendor\Psr\Http\Message\ResponseInterface;
+use TKJournal\Vendor\GuzzleHttp\Psr7;
+use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
+use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
 
 /**
  * Cookie jar that stores cookies as an array
