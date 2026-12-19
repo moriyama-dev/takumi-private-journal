@@ -5,7 +5,7 @@
  * Description:       A private daily journal: open the app at /journal/ and start writing. One page per day, autosave, offline writing, photos, search and a daily reminder.
  * Version:           0.1.0
  * Requires at least: 6.6
- * Requires PHP:      8.1
+ * Requires PHP:      8.2
  * Author:            Yoshiro Moriyama (Takumi Web Services)
  * Author URI:        https://takumi.ca
  * License:           GPLv2 or later

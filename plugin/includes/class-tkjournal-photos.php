@@ -2,8 +2,8 @@
 /**
  * Photos attached to entries.
  *
- * Files live in uploads/tkjournal-private/{user}/{YYYY}/{MM}/, a folder the web
- * server refuses to serve. They reach the browser only through
+ * Files live in uploads/takumi-private-journal/{user}/{YYYY}/{MM}/, a folder the
+ * web server refuses to serve. They reach the browser only through
  * ?tkjournal_photo=<id>, after a login and ownership check. Every upload is
  * re-encoded as JPEG, which drops EXIF data including GPS.
  *
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 
 class TKJournal_Photos {
 
-	const DIR       = 'tkjournal-private';
+	const DIR       = 'takumi-private-journal';
 	const META      = '_tkjournal_photo';
 	const MAX_EDGE  = 2560;
 	const QUALITY   = 85;

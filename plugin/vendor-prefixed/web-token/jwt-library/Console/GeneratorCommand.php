@@ -4,20 +4,36 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputOption;
+use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactoryInterface;
+use Override;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use function is_bool;
 
 abstract class GeneratorCommand extends ObjectOutputCommand
 {
+    /**
+     * The factory is injected through a setter and held in a private property, so that nothing this abstract command
+     * publishes changes: the constructor inherited from the Symfony command keeps the signature it always had, and a
+     * subclass that already declares a member of that name is left alone.
+     */
+    private ?JWKFactoryInterface $jwkFactory = null;
+
+    public function setJwkFactory(JWKFactoryInterface $jwkFactory): void
+    {
+        $this->jwkFactory = $jwkFactory;
+    }
+
+    #[Override]
     public function isEnabled(): bool
     {
         return class_exists(JWKFactory::class);
     }
 
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
@@ -32,6 +48,9 @@ abstract class GeneratorCommand extends ObjectOutputCommand
             );
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getOptions(InputInterface $input): array
     {
         $args = [];
@@ -50,6 +69,14 @@ abstract class GeneratorCommand extends ObjectOutputCommand
         }
 
         return $args;
+    }
+
+    /**
+     * Falls back to a default factory, so that the commands stay usable outside of a container.
+     */
+    protected function getJwkFactory(): JWKFactoryInterface
+    {
+        return $this->jwkFactory ??= new JWKFactory();
     }
 
     private function generateKeyID(): string

@@ -2,9 +2,9 @@
   'root' => 
   array (
     'name' => 'moriyama-dev/takumi-private-journal',
-    'pretty_version' => 'dev-main',
-    'version' => 'dev-main',
-    'reference' => '8fb6b96a58d3eb33b0aed4af4f79f64cffab7934',
+    'pretty_version' => '1.0.0+no-version-set',
+    'version' => '1.0.0.0',
+    'reference' => NULL,
     'type' => 'wordpress-plugin',
     'install_path' => __DIR__ . '/../',
     'aliases' => 
@@ -16,9 +16,9 @@
   array (
     'brick/math' => 
     array (
-      'pretty_version' => '0.12.3',
-      'version' => '0.12.3.0',
-      'reference' => '866551da34e9a618e64a819ee1e01c20d8a588ba',
+      'pretty_version' => '1.0.0',
+      'version' => '1.0.0.0',
+      'reference' => '2effe05d2177c451b86c6a073196a4034c02f211',
       'type' => 'library',
       'install_path' => __DIR__ . '/../brick/math',
       'aliases' => 
@@ -28,9 +28,9 @@
     ),
     'guzzlehttp/guzzle' => 
     array (
-      'pretty_version' => '7.15.5',
-      'version' => '7.15.5.0',
-      'reference' => 'ee80339fd9177ba44c49cdb653ff02a4d1106b9a',
+      'pretty_version' => '7.19.1',
+      'version' => '7.19.1.0',
+      'reference' => 'b63861354193ae6b39c8fba17338076742d3d38e',
       'type' => 'library',
       'install_path' => __DIR__ . '/../guzzlehttp/guzzle',
       'aliases' => 
@@ -40,9 +40,9 @@
     ),
     'guzzlehttp/promises' => 
     array (
-      'pretty_version' => '2.5.3',
-      'version' => '2.5.3.0',
-      'reference' => 'cde49999552d185d64715fe9c1f77a2aadd2f9f1',
+      'pretty_version' => '2.6.2',
+      'version' => '2.6.2.0',
+      'reference' => '72e93ed2b1f3d8c09d1460c950bd5726face7ccd',
       'type' => 'library',
       'install_path' => __DIR__ . '/../guzzlehttp/promises',
       'aliases' => 
@@ -52,9 +52,9 @@
     ),
     'guzzlehttp/psr7' => 
     array (
-      'pretty_version' => '2.13.1',
-      'version' => '2.13.1.0',
-      'reference' => '95e7828100de18b4e269fb1703be530082d5166d',
+      'pretty_version' => '2.13.8',
+      'version' => '2.13.8.0',
+      'reference' => '18359f9bc85cd6827f5dc59fc820499fc2ddd9f3',
       'type' => 'library',
       'install_path' => __DIR__ . '/../guzzlehttp/psr7',
       'aliases' => 
@@ -74,42 +74,6 @@
       ),
       'dev_requirement' => false,
     ),
-    'paragonie/constant_time_encoding' => 
-    array (
-      'pretty_version' => 'v3.1.3',
-      'version' => '3.1.3.0',
-      'reference' => 'd5b01a39b3415c2cd581d3bd3a3575c1ebbd8e77',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../paragonie/constant_time_encoding',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'paragonie/sodium_compat' => 
-    array (
-      'pretty_version' => 'v2.5.2',
-      'version' => '2.5.2.0',
-      'reference' => '3246b36803c177847e677862fedeb7f937869adb',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../paragonie/sodium_compat',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'psr/cache' => 
-    array (
-      'pretty_version' => '3.0.0',
-      'version' => '3.0.0.0',
-      'reference' => 'aa5030cfa5405eccfdcb1083ce040c2cb8d253bf',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../psr/cache',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
     'psr/clock' => 
     array (
       'pretty_version' => '1.0.0',
@@ -117,18 +81,6 @@
       'reference' => 'e41a24703d4560fd0acb709162f73b8adfc3aa0d',
       'type' => 'library',
       'install_path' => __DIR__ . '/../psr/clock',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'psr/container' => 
-    array (
-      'pretty_version' => '2.0.2',
-      'version' => '2.0.2.0',
-      'reference' => 'c71ecc56dfe541dbd90c5360474fbc405f8d5963',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../psr/container',
       'aliases' => 
       array (
       ),
@@ -170,18 +122,6 @@
       ),
       'dev_requirement' => false,
     ),
-    'psr/log' => 
-    array (
-      'pretty_version' => '3.0.2',
-      'version' => '3.0.2.0',
-      'reference' => 'f16e1d5863e37f8d8c2a01719f5b34baa2b714d3',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../psr/log',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
     'ralouphie/getallheaders' => 
     array (
       'pretty_version' => '3.0.3',
@@ -208,9 +148,9 @@
     ),
     'spomky-labs/pki-framework' => 
     array (
-      'pretty_version' => '1.6.3',
-      'version' => '1.6.3.0',
-      'reference' => '792e909d4e387adffe3c4f404451c7d57a3d2022',
+      'pretty_version' => '1.6.4',
+      'version' => '1.6.4.0',
+      'reference' => '7768557b0dfce77f4be5fa45085fedf195b3b589',
       'type' => 'library',
       'install_path' => __DIR__ . '/../spomky-labs/pki-framework',
       'aliases' => 
@@ -218,97 +158,13 @@
       ),
       'dev_requirement' => false,
     ),
-    'symfony/console' => 
-    array (
-      'pretty_version' => 'v6.4.48',
-      'version' => '6.4.48.0',
-      'reference' => 'c9c4cf6745e8b25db27466f59cf126ac8d3db3a4',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/console',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
     'symfony/deprecation-contracts' => 
     array (
-      'pretty_version' => 'v3.7.1',
-      'version' => '3.7.1.0',
-      'reference' => 'f3202fa1b5097b0af062dc978b32ecf63404e31d',
+      'pretty_version' => 'v3.8.1',
+      'version' => '3.8.1.0',
+      'reference' => 'feb1edf4e546af3b85c5caebe8359a20db230ca3',
       'type' => 'library',
       'install_path' => __DIR__ . '/../symfony/deprecation-contracts',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/http-client' => 
-    array (
-      'pretty_version' => 'v6.4.48',
-      'version' => '6.4.48.0',
-      'reference' => '8d00de4cfe747c706296426314ce3417ae5a8169',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/http-client',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/http-client-contracts' => 
-    array (
-      'pretty_version' => 'v3.7.3',
-      'version' => '3.7.3.0',
-      'reference' => '35be0019e2c2c9fba80f9dc033290a5240f7b44f',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/http-client-contracts',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/polyfill-ctype' => 
-    array (
-      'pretty_version' => 'v1.37.0',
-      'version' => '1.37.0.0',
-      'reference' => '141046a8f9477948ff284fa65be2095baafb94f2',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/polyfill-ctype',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/polyfill-intl-grapheme' => 
-    array (
-      'pretty_version' => 'v1.43.0',
-      'version' => '1.43.0.0',
-      'reference' => '5cac8f4db97208823aa353f59a01faad2da52c75',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/polyfill-intl-grapheme',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/polyfill-intl-normalizer' => 
-    array (
-      'pretty_version' => 'v1.43.0',
-      'version' => '1.43.0.0',
-      'reference' => 'ebd57ccc7edb93d632e184efbe7693d2517bab3b',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/polyfill-intl-normalizer',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/polyfill-mbstring' => 
-    array (
-      'pretty_version' => 'v1.43.0',
-      'version' => '1.43.0.0',
-      'reference' => '4d5d331bf731e0aedbc6b2f5e61135b7b7996a72',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/polyfill-mbstring',
       'aliases' => 
       array (
       ),
@@ -338,49 +194,37 @@
       ),
       'dev_requirement' => false,
     ),
-    'symfony/polyfill-php83' => 
-    array (
-      'pretty_version' => 'v1.43.0',
-      'version' => '1.43.0.0',
-      'reference' => '80ccff923a8d61f73ebe9da0aa94e25232f004ce',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/polyfill-php83',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/service-contracts' => 
-    array (
-      'pretty_version' => 'v3.7.3',
-      'version' => '3.7.3.0',
-      'reference' => '15e6a07ec2a2c75ceb1b21dd98105ee8456d2257',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/service-contracts',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
-    'symfony/string' => 
-    array (
-      'pretty_version' => 'v6.4.48',
-      'version' => '6.4.48.0',
-      'reference' => '9459a27a00b1f0fec1954e9eb362d00aedcfe048',
-      'type' => 'library',
-      'install_path' => __DIR__ . '/../symfony/string',
-      'aliases' => 
-      array (
-      ),
-      'dev_requirement' => false,
-    ),
     'web-token/jwt-library' => 
     array (
-      'pretty_version' => '3.4.10',
-      'version' => '3.4.10.0',
-      'reference' => '8c38010d971c2313406fa1376d763cee745a833b',
+      'pretty_version' => '4.3.1',
+      'version' => '4.3.1.0',
+      'reference' => 'f04599474d46d782106b9656f3d4a89aa8868794',
       'type' => 'library',
       'install_path' => __DIR__ . '/../web-token/jwt-library',
+      'aliases' => 
+      array (
+      ),
+      'dev_requirement' => false,
+    ),
+    'web-token/jwt-rsa15' => 
+    array (
+      'pretty_version' => '4.3.1',
+      'version' => '4.3.1.0',
+      'reference' => 'a5b6ab912f9d9d775a09612e504a9d97c98bb644',
+      'type' => 'library',
+      'install_path' => __DIR__ . '/../web-token/jwt-rsa15',
+      'aliases' => 
+      array (
+      ),
+      'dev_requirement' => false,
+    ),
+    'web-token/jwt-unsecured' => 
+    array (
+      'pretty_version' => '4.3.1',
+      'version' => '4.3.1.0',
+      'reference' => '0e092afc284993f80d57f7645385c212bb04f929',
+      'type' => 'library',
+      'install_path' => __DIR__ . '/../web-token/jwt-unsecured',
       'aliases' => 
       array (
       ),

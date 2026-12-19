@@ -4,30 +4,36 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption\Serializer;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\JsonBoundExceededException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\LogicException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\BoundedJsonDecoder;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use TKJournal\Vendor\Jose\Component\Encryption\JWE;
 use TKJournal\Vendor\Jose\Component\Encryption\Recipient;
-use LogicException;
+use Override;
 use function array_key_exists;
 use function count;
 use function is_array;
 
-final class JSONGeneralSerializer implements JWESerializer
+final readonly class JSONGeneralSerializer implements JWESerializer
 {
     public const NAME = 'jwe_json_general';
 
+    #[Override]
     public function displayName(): string
     {
         return 'JWE JSON General';
     }
 
+    #[Override]
     public function name(): string
     {
         return self::NAME;
     }
 
+    #[Override]
     public function serialize(JWE $jwe, ?int $recipientIndex = null): string
     {
         if ($jwe->countRecipients() === 0) {
@@ -63,11 +69,13 @@ final class JSONGeneralSerializer implements JWESerializer
         return JsonConverter::encode($data);
     }
 
+    #[Override]
     public function unserialize(string $input): JWE
     {
-        $data = JsonConverter::decode($input);
+        $json = new BoundedJsonDecoder();
+        $data = $json->decodeSerialization($input);
         if (! is_array($data)) {
-            throw new InvalidArgumentException('Unsupported input.');
+            throw new UnrecognizedSerializationException('Unsupported input.');
         }
         $this->checkData($data);
 
@@ -75,14 +83,14 @@ final class JSONGeneralSerializer implements JWESerializer
         $iv = Base64UrlSafe::decodeNoPadding($data['iv']);
         $tag = Base64UrlSafe::decodeNoPadding($data['tag']);
         $aad = array_key_exists('aad', $data) ? Base64UrlSafe::decodeNoPadding($data['aad']) : null;
-        [$encodedSharedProtectedHeader, $sharedProtectedHeader, $sharedHeader] = $this->processHeaders($data);
+        [$encodedSharedProtectedHeader, $sharedProtectedHeader, $sharedHeader] = $this->processHeaders($data, $json);
         $recipients = [];
         foreach ($data['recipients'] as $recipient) {
             [$encryptedKey, $header] = $this->processRecipient($recipient);
             $recipients[] = new Recipient($header, $encryptedKey);
         }
 
-        return new JWE(
+        $jwe = new JWE(
             $ciphertext,
             $iv,
             $tag,
@@ -92,12 +100,29 @@ final class JSONGeneralSerializer implements JWESerializer
             $encodedSharedProtectedHeader,
             $recipients
         );
+        $this->checkSharedHeaderParameters($jwe);
+
+        return $jwe;
+    }
+
+    /**
+     * The parameters of the shared headers are decoded once, then checked and merged again for each recipient: they
+     * count once per recipient against the bound of the JSON decoder.
+     */
+    private function checkSharedHeaderParameters(JWE $jwe): void
+    {
+        $sharedParameters = count($jwe->getSharedProtectedHeader()) + count($jwe->getSharedHeader());
+        if ($sharedParameters * $jwe->countRecipients() > BoundedJsonDecoder::MAX_VALUES) {
+            throw new JsonBoundExceededException(
+                'The shared headers of the token hold too many parameters for its number of recipients.'
+            );
+        }
     }
 
     private function checkData(?array $data): void
     {
         if ($data === null || ! isset($data['ciphertext']) || ! isset($data['recipients'])) {
-            throw new InvalidArgumentException('Unsupported input.');
+            throw new UnrecognizedSerializationException('Unsupported input.');
         }
     }
 
@@ -111,10 +136,10 @@ final class JSONGeneralSerializer implements JWESerializer
         return [$encryptedKey, $header];
     }
 
-    private function processHeaders(array $data): array
+    private function processHeaders(array $data, BoundedJsonDecoder $json): array
     {
         $encodedSharedProtectedHeader = array_key_exists('protected', $data) ? $data['protected'] : null;
-        $sharedProtectedHeader = $encodedSharedProtectedHeader ? JsonConverter::decode(
+        $sharedProtectedHeader = $encodedSharedProtectedHeader ? $json->decode(
             Base64UrlSafe::decodeNoPadding($encodedSharedProtectedHeader)
         ) : [];
         $sharedHeader = array_key_exists('unprotected', $data) ? $data['unprotected'] : [];

@@ -32,7 +32,7 @@ ssh "$PROD_SSH" "wp --path='$PROD_WP' plugin list --fields=name,status,version; 
 
 確認すること：
 
-- PHP 8.1 以上、WordPress 6.6 以上
+- PHP 8.2 以上、WordPress 6.6 以上
 - `openssl` と、`gmp` か `bcmath` のどちらか（通知に必要。無ければ通知以外は動く）
 - `imagick`（HEIC の写真に必要。無ければ GD で JPEG / PNG / WebP は扱える）
 - `zip`（書き出し・取り込みに必要）
@@ -101,7 +101,7 @@ VM のシェルから行う確認：
 
 ```bash
 # 写真フォルダは直接開けない（403）
-curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/wp-content/uploads/tkjournal-private/index.php"
+curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/wp-content/uploads/takumi-private-journal/index.php"
 # Service Worker と manifest は返る（200）
 curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/tkjournal-sw.js"
 curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/tkjournal-manifest.webmanifest"
@@ -113,7 +113,7 @@ curl -s -o /dev/null -w '%{http_code}\n' "$PROD_URL/"
 ssh "$PROD_SSH" "wp --path='$PROD_WP' cron event list --fields=hook,next_run_relative | grep tkjournal"
 ```
 
-`tkjournal-private` の確認では、`uploads/tkjournal-private/` が最初の写真のアップロードで作られるので、写真を1枚上げてから確かめます。
+写真フォルダの確認では、`uploads/takumi-private-journal/` が最初の写真のアップロードで作られるので、写真を1枚上げてから確かめます。
 
 実機での確認（VM では HTTPS が無く、確かめていないもの）：
 

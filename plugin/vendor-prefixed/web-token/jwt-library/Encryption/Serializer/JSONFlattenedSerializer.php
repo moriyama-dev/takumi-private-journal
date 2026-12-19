@@ -4,34 +4,37 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption\Serializer;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\BoundedJsonDecoder;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use TKJournal\Vendor\Jose\Component\Encryption\JWE;
 use TKJournal\Vendor\Jose\Component\Encryption\Recipient;
+use Override;
 use function array_key_exists;
 use function count;
 use function is_array;
 
-final class JSONFlattenedSerializer implements JWESerializer
+final readonly class JSONFlattenedSerializer implements JWESerializer
 {
     public const NAME = 'jwe_json_flattened';
 
+    #[Override]
     public function displayName(): string
     {
         return 'JWE JSON Flattened';
     }
 
+    #[Override]
     public function name(): string
     {
         return self::NAME;
     }
 
+    #[Override]
     public function serialize(JWE $jwe, ?int $recipientIndex = null): string
     {
-        if ($recipientIndex === null) {
-            $recipientIndex = 0;
-        }
+        $recipientIndex ??= 0;
         $recipient = $jwe->getRecipient($recipientIndex);
         $data = [
             'ciphertext' => Base64UrlSafe::encodeUnpadded($jwe->getCiphertext() ?? ''),
@@ -57,11 +60,13 @@ final class JSONFlattenedSerializer implements JWESerializer
         return JsonConverter::encode($data);
     }
 
+    #[Override]
     public function unserialize(string $input): JWE
     {
-        $data = JsonConverter::decode($input);
+        $json = new BoundedJsonDecoder();
+        $data = $json->decodeSerialization($input);
         if (! is_array($data)) {
-            throw new InvalidArgumentException('Unsupported input.');
+            throw new UnrecognizedSerializationException('Unsupported input.');
         }
         $this->checkData($data);
 
@@ -69,7 +74,7 @@ final class JSONFlattenedSerializer implements JWESerializer
         $iv = Base64UrlSafe::decodeNoPadding($data['iv']);
         $tag = Base64UrlSafe::decodeNoPadding($data['tag']);
         $aad = array_key_exists('aad', $data) ? Base64UrlSafe::decodeNoPadding($data['aad']) : null;
-        [$encodedSharedProtectedHeader, $sharedProtectedHeader, $sharedHeader] = $this->processHeaders($data);
+        [$encodedSharedProtectedHeader, $sharedProtectedHeader, $sharedHeader] = $this->processHeaders($data, $json);
         $encryptedKey = array_key_exists('encrypted_key', $data) ? Base64UrlSafe::decodeNoPadding(
             $data['encrypted_key']
         ) : null;
@@ -90,14 +95,14 @@ final class JSONFlattenedSerializer implements JWESerializer
     private function checkData(?array $data): void
     {
         if ($data === null || ! isset($data['ciphertext']) || isset($data['recipients'])) {
-            throw new InvalidArgumentException('Unsupported input.');
+            throw new UnrecognizedSerializationException('Unsupported input.');
         }
     }
 
-    private function processHeaders(array $data): array
+    private function processHeaders(array $data, BoundedJsonDecoder $json): array
     {
         $encodedSharedProtectedHeader = array_key_exists('protected', $data) ? $data['protected'] : null;
-        $sharedProtectedHeader = $encodedSharedProtectedHeader ? JsonConverter::decode(
+        $sharedProtectedHeader = $encodedSharedProtectedHeader ? $json->decode(
             Base64UrlSafe::decodeNoPadding($encodedSharedProtectedHeader)
         ) : [];
         $sharedHeader = $data['unprotected'] ?? [];

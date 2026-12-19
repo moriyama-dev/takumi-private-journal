@@ -4,110 +4,44 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\KeyManagement;
 
-use TKJournal\Vendor\Psr\Cache\CacheItemPoolInterface;
-use TKJournal\Vendor\Psr\Http\Client\ClientInterface;
-use TKJournal\Vendor\Psr\Http\Message\RequestFactoryInterface;
-use RuntimeException;
-use Symfony\Component\Cache\Adapter\NullAdapter;
-use TKJournal\Vendor\Symfony\Contracts\HttpClient\HttpClientInterface;
-use function assert;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+use function tkjournal_vendor_trigger_deprecation as trigger_deprecation;
 
 /**
- * @see \Jose\Tests\Component\KeyManagement\UrlKeySetFactoryTest
+ * Base class of JKUFactory and X5UFactory.
+ *
+ * Those two classes still extend it, so that the code typed against this class keeps receiving them, but they carry
+ * their own implementation: they never run the constructor below and neither of them emits its deprecation. What is
+ * deprecated is this class as a public extension point: it never had a behaviour of its own beyond fetching a URL and
+ * caching the response, and the cache it offers - a PSR-6 pool with a fixed lifetime, unaware of the cache directives
+ * of the endpoint - is better handled by the HTTP client it is given.
+ *
+ * @deprecated since 4.3.0 and will be removed in 5.0.0. Use JKUFactory or X5UFactory and type against them, or write
+ *             a factory of your own: an HTTP client is all that is needed to fetch the document. In 5.0.0, JKUFactory
+ *             and X5UFactory no longer extend this class.
  */
 abstract class UrlKeySetFactory
 {
-    private CacheItemPoolInterface $cacheItemPool;
-
-    private int $expiresAfter = 3600;
-
-    public function __construct(
-        private readonly ClientInterface|HttpClientInterface $client,
-        private readonly null|RequestFactoryInterface $requestFactory = null
-    ) {
-        if ($this->client instanceof ClientInterface) {
-            tkjournal_vendor_trigger_deprecation(
-                'web-token/jwt-library',
-                '3.3',
-                'Using "%s" with an instance of "%s" is deprecated, use "%s" instead.',
-                self::class,
-                ClientInterface::class,
-                HttpClientInterface::class
-            );
-        }
-        if (! $this->client instanceof HttpClientInterface && $this->requestFactory === null) {
-            throw new RuntimeException(sprintf(
-                'The request factory must be provided when using an instance of "%s" as client.',
-                ClientInterface::class
-            ));
-        }
-        $this->cacheItemPool = new NullAdapter();
-    }
-
-    public function enabledCache(CacheItemPoolInterface $cacheItemPool, int $expiresAfter = 3600): void
-    {
-        $this->cacheItemPool = $cacheItemPool;
-        $this->expiresAfter = $expiresAfter;
-    }
+    use UrlKeySetFactoryTrait;
 
     /**
-     * @param array<string, string|string[]> $header
+     * Redirects are followed as before, without the deprecation of JKUFactory and X5UFactory: this class is removed
+     * in 5.0.0.
      */
-    protected function getContent(string $url, array $header = []): string
+    public function __construct(HttpClientInterface $client)
     {
-        $cacheKey = hash('xxh128', $url);
-        $item = $this->cacheItemPool->getItem($cacheKey);
-        if ($item->isHit()) {
-            return $item->get();
-        }
+        tkjournal_vendor_trigger_deprecation(
+            'web-token/jwt-framework',
+            '4.3.0',
+            'The class "%s" is deprecated and will be removed in 5.0.0. "%s" extends it: use "%s" or "%s" instead, or fetch the document with the HTTP client directly.',
+            self::class,
+            static::class,
+            JKUFactory::class,
+            X5UFactory::class
+        );
 
-        $content = $this->client instanceof HttpClientInterface ? $this->sendSymfonyRequest(
-            $url,
-            $header
-        ) : $this->sendPsrRequest($url, $header);
-        $item = $this->cacheItemPool->getItem($cacheKey);
-        $item->expiresAfter($this->expiresAfter);
-        $item->set($content);
-        $this->cacheItemPool->save($item);
-
-        return $content;
-    }
-
-    /**
-     * @param array<string, string|string[]> $header
-     */
-    private function sendSymfonyRequest(string $url, array $header = []): string
-    {
-        assert($this->client instanceof HttpClientInterface);
-        $response = $this->client->request('GET', $url, [
-            'headers' => $header,
-        ]);
-
-        if ($response->getStatusCode() >= 400) {
-            throw new RuntimeException('Unable to get the key set.', $response->getStatusCode());
-        }
-
-        return $response->getContent();
-    }
-
-    /**
-     * @param array<string, string|string[]> $header
-     */
-    private function sendPsrRequest(string $url, array $header = []): string
-    {
-        assert($this->client instanceof ClientInterface);
-        assert($this->requestFactory instanceof RequestFactoryInterface);
-        $request = $this->requestFactory->createRequest('GET', $url);
-        foreach ($header as $k => $v) {
-            $request = $request->withHeader($k, $v);
-        }
-        $response = $this->client->sendRequest($request);
-
-        if ($response->getStatusCode() >= 400) {
-            throw new RuntimeException('Unable to get the key set.', $response->getStatusCode());
-        }
-
-        return $response->getBody()
-            ->getContents();
+        $this->client = $client;
+        $this->followRedirects = true;
+        $this->allowLargeKeySets = null;
     }
 }

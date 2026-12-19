@@ -5,22 +5,25 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
 use AESKW\Wrapper as WrapperInterface;
-use RuntimeException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
+use Override;
 
-abstract class AbstractECDHAESKW implements KeyAgreementWithKeyWrapping
+abstract readonly class AbstractECDHAESKW implements KeyAgreementWithKeyWrapping
 {
     public function __construct()
     {
         if (! interface_exists(WrapperInterface::class)) {
-            throw new RuntimeException('Please install "spomky-labs/aes-key-wrap" to use AES-KW algorithms');
+            throw new MissingDependencyException('Please install "spomky-labs/aes-key-wrap" to use AES-KW algorithms');
         }
     }
 
+    #[Override]
     public function allowedKeyTypes(): array
     {
         return ['EC', 'OKP'];
     }
 
+    #[Override]
     public function getKeyManagementMode(): string
     {
         return self::MODE_WRAP;

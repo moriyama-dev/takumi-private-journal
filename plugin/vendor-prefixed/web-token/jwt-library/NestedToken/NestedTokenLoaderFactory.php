@@ -6,6 +6,8 @@ namespace TKJournal\Vendor\Jose\Component\NestedToken;
 
 use TKJournal\Vendor\Jose\Component\Encryption\JWELoaderFactory;
 use TKJournal\Vendor\Jose\Component\Signature\JWSLoaderFactory;
+use function func_get_arg;
+use function func_num_args;
 
 class NestedTokenLoaderFactory
 {
@@ -16,13 +18,13 @@ class NestedTokenLoaderFactory
     }
 
     /**
-     * This method creates a Nested Token Loader with the given encryption/signature algorithms, serializers,
-     * compression methods and header checkers.
+     * A seventh argument sets what the loader does with a token whose "cty" header parameter is outside the protected
+     * header, and is passed to the loader: true loads it, false refuses it, null loads it with a deprecation. That
+     * argument is not part of the signature yet (it will be in 5.0.0) and is read with func_num_args()/func_get_arg(6),
+     * so that classes extending this one remain compatible.
      *
      * @param array<string> $jweSerializers
      * @param array<string> $keyEncryptionAlgorithms
-     * @param array<string> $contentEncryptionAlgorithms
-     * @param null|array<string> $compressionMethods
      * @param array<string> $jweHeaderCheckers
      * @param array<string> $jwsSerializers
      * @param array<string> $signatureAlgorithms
@@ -31,22 +33,14 @@ class NestedTokenLoaderFactory
     public function create(
         array $jweSerializers,
         array $keyEncryptionAlgorithms,
-        null|array $contentEncryptionAlgorithms,
-        null|array $compressionMethods,
         array $jweHeaderCheckers,
         array $jwsSerializers,
         array $signatureAlgorithms,
         array $jwsHeaderCheckers
     ): NestedTokenLoader {
-        $jweLoader = $this->jweLoaderFactory->create(
-            $jweSerializers,
-            $keyEncryptionAlgorithms,
-            $contentEncryptionAlgorithms,
-            $compressionMethods,
-            $jweHeaderCheckers
-        );
+        $jweLoader = $this->jweLoaderFactory->create($jweSerializers, $keyEncryptionAlgorithms, $jweHeaderCheckers);
         $jwsLoader = $this->jwsLoaderFactory->create($jwsSerializers, $signatureAlgorithms, $jwsHeaderCheckers);
 
-        return new NestedTokenLoader($jweLoader, $jwsLoader);
+        return new NestedTokenLoader($jweLoader, $jwsLoader, func_num_args() > 6 ? func_get_arg(6) : null);
     }
 }

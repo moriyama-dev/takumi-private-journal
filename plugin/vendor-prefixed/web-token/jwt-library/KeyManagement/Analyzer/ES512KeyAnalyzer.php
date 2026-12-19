@@ -6,24 +6,29 @@ namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
 use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\Curve;
 use TKJournal\Vendor\Jose\Component\Core\Util\Ecc\NistCurve;
+use Override;
 
-final class ES512KeyAnalyzer extends ESKeyAnalyzer
+final readonly class ES512KeyAnalyzer extends ESKeyAnalyzer
 {
+    #[Override]
     protected function getAlgorithmName(): string
     {
         return 'ES512';
     }
 
+    #[Override]
     protected function getCurveName(): string
     {
         return 'P-521';
     }
 
+    #[Override]
     protected function getCurve(): Curve
     {
         return NistCurve::curve521();
     }
 
+    #[Override]
     protected function getKeySize(): int
     {
         return 528;

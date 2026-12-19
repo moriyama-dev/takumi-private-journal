@@ -4,27 +4,25 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
-use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_string;
 
-#[AsCommand(name: 'key:load:x509', description: 'Load a key from a X.509 certificate file.',)]
+#[AsCommand(name: 'key:load:x509', description: 'Load a key from a X.509 certificate file.')]
 final class X509CertificateLoaderCommand extends GeneratorCommand
 {
-    protected static $defaultName = 'key:load:x509';
-
-    protected static $defaultDescription = 'Load a key from a X.509 certificate file.';
-
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
         $this->addArgument('file', InputArgument::REQUIRED, 'Filename of the X.509 certificate.');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $file = $input->getArgument('file');
@@ -39,7 +37,8 @@ final class X509CertificateLoaderCommand extends GeneratorCommand
             }
         }
 
-        $jwk = JWKFactory::createFromCertificateFile($file, $args);
+        $jwk = $this->getJwkFactory()
+            ->fromCertificateFile($file, $args);
         $this->prepareJsonOutput($input, $output, $jwk);
 
         return self::SUCCESS;

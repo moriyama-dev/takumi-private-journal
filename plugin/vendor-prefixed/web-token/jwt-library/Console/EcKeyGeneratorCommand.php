@@ -4,27 +4,25 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
-use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_string;
 
-#[AsCommand(name: 'key:generate:ec', description: 'Generate an EC key (JWK format)',)]
+#[AsCommand(name: 'key:generate:ec', description: 'Generate an EC key (JWK format)')]
 final class EcKeyGeneratorCommand extends GeneratorCommand
 {
-    protected static $defaultName = 'key:generate:ec';
-
-    protected static $defaultDescription = 'Generate an EC key (JWK format)';
-
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
         $this->addArgument('curve', InputArgument::REQUIRED, 'Curve of the key.');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $curve = $input->getArgument('curve');
@@ -33,7 +31,8 @@ final class EcKeyGeneratorCommand extends GeneratorCommand
         }
         $args = $this->getOptions($input);
 
-        $jwk = JWKFactory::createECKey($curve, $args);
+        $jwk = $this->getJwkFactory()
+            ->ec($curve, $args);
         $this->prepareJsonOutput($input, $output, $jwk);
 
         return self::SUCCESS;

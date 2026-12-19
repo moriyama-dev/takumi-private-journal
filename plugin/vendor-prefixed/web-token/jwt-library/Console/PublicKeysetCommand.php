@@ -4,33 +4,33 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeySetException;
 use TKJournal\Vendor\Jose\Component\Core\JWKSet;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_array;
 use function is_string;
 
 #[AsCommand(
     name: 'keyset:convert:public',
-    description: 'Convert private keys in a key set into public keys. Symmetric keys (shared keys) are not changed.',
+    description: 'Convert private keys in a key set into public keys. Symmetric keys (shared keys) are not changed.'
 )]
 final class PublicKeysetCommand extends ObjectOutputCommand
 {
-    protected static $defaultName = 'keyset:convert:public';
-
-    protected static $defaultDescription = 'Convert private keys in a key set into public keys. Symmetric keys (shared keys) are not changed.';
-
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
-        $this->setHelp('This command converts private keys in a key set into public keys.')
+        $this
+            ->setHelp('This command converts private keys in a key set into public keys.')
             ->addArgument('jwkset', InputArgument::REQUIRED, 'The JWKSet object');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $jwkset = $this->getKeyset($input);
@@ -48,11 +48,11 @@ final class PublicKeysetCommand extends ObjectOutputCommand
     {
         $jwkset = $input->getArgument('jwkset');
         if (! is_string($jwkset)) {
-            throw new InvalidArgumentException('Invalid JWKSet');
+            throw new InvalidKeySetException('Invalid JWKSet');
         }
-        $json = JsonConverter::decode($jwkset);
+        $json = JsonConverter::decode($jwkset, true);
         if (! is_array($json)) {
-            throw new InvalidArgumentException('Invalid JWKSet');
+            throw new InvalidKeySetException('Invalid JWKSet');
         }
 
         return JWKSet::createFromKeyData($json);

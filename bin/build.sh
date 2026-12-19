@@ -43,7 +43,9 @@ copy() {
 	# Only files Git would track: anything ignored, locally or globally, stays
 	# out. Hidden files and development folders are dropped from the list.
 	local src="$1" dst="$2" extra="${3:-^$}"
-	( cd "$src" && git ls-files --cached --others --exclude-standard ) \
+	# Files deleted but not yet committed are still in the index: skip them.
+	( cd "$src" && git ls-files --cached --others --exclude-standard \
+		| while IFS= read -r f; do [ -f "$f" ] && printf '%s\n' "$f"; done ) \
 		| grep -vE '(^|/)\.' \
 		| grep -vE '^(tests|bin|node_modules)/|(^|/)README\.md$|\.zip$' \
 		| grep -vE "$extra" > "$WORK/files.txt" || true

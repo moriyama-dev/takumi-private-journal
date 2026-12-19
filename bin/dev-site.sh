@@ -76,6 +76,8 @@ wp_cli() {
 		--pids-limit 256 \
 		--memory 1g \
 		-e HOME=/tmp \
+		-e WORDPRESS_DEBUG=1 \
+		-e WORDPRESS_CONFIG_EXTRA="define( 'WP_DEBUG_LOG', true ); define( 'WP_DEBUG_DISPLAY', false ); define( 'WP_ENVIRONMENT_TYPE', 'local' );" \
 		"${env[@]}" \
 		"${CLI_IMAGE}" wp "$@"
 }

@@ -6,7 +6,7 @@ namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
 use TKJournal\Vendor\Jose\Component\Core\JWK;
 
-class KeyAnalyzerManager
+final class KeyAnalyzerManager
 {
     /**
      * @var KeyAnalyzer[]

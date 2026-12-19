@@ -4,22 +4,19 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\JWKSet;
-use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_string;
 
-#[AsCommand(name: 'keyset:generate:ec', description: 'Generate an EC key set (JWKSet format)',)]
+#[AsCommand(name: 'keyset:generate:ec', description: 'Generate an EC key set (JWKSet format)')]
 final class EcKeysetGeneratorCommand extends GeneratorCommand
 {
-    protected static $defaultName = 'keyset:generate:ec';
-
-    protected static $defaultDescription = 'Generate an EC key set (JWKSet format)';
-
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
@@ -27,6 +24,7 @@ final class EcKeysetGeneratorCommand extends GeneratorCommand
             ->addArgument('curve', InputArgument::REQUIRED, 'Curve of the keys.');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $quantity = (int) $input->getArgument('quantity');
@@ -41,7 +39,7 @@ final class EcKeysetGeneratorCommand extends GeneratorCommand
         $keyset = new JWKSet([]);
         for ($i = 0; $i < $quantity; ++$i) {
             $args = $this->getOptions($input);
-            $keyset = $keyset->with(JWKFactory::createECKey($curve, $args));
+            $keyset = $keyset->with($this->getJwkFactory()->ec($curve, $args));
         }
         $this->prepareJsonOutput($input, $output, $keyset);
 

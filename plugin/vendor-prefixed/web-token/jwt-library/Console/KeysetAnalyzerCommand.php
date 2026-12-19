@@ -4,28 +4,26 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeySetException;
 use TKJournal\Vendor\Jose\Component\Core\JWKSet;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer\KeyAnalyzerManager;
 use TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer\KeysetAnalyzerManager;
 use TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer\MessageBag;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
-use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterStyle;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Formatter\OutputFormatterStyle;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_array;
 use function is_string;
+use function sprintf;
 
-#[AsCommand(name: 'keyset:analyze', description: 'JWKSet quality analyzer.',)]
+#[AsCommand(name: 'keyset:analyze', description: 'JWKSet quality analyzer.')]
 final class KeysetAnalyzerCommand extends Command
 {
-    protected static $defaultName = 'keyset:analyze';
-
-    protected static $defaultDescription = 'JWKSet quality analyzer.';
-
     public function __construct(
         private readonly KeysetAnalyzerManager $keysetAnalyzerManager,
         private readonly KeyAnalyzerManager $keyAnalyzerManager,
@@ -34,13 +32,16 @@ final class KeysetAnalyzerCommand extends Command
         parent::__construct($name);
     }
 
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
-        $this->setHelp('This command will analyze a JWKSet object and find security issues.')
+        $this
+            ->setHelp('This command will analyze a JWKSet object and find security issues.')
             ->addArgument('jwkset', InputArgument::REQUIRED, 'The JWKSet object');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->getFormatter()
@@ -82,11 +83,11 @@ final class KeysetAnalyzerCommand extends Command
     {
         $jwkset = $input->getArgument('jwkset');
         if (! is_string($jwkset)) {
-            throw new InvalidArgumentException('Invalid JWKSet');
+            throw new InvalidKeySetException('Invalid JWKSet');
         }
-        $json = JsonConverter::decode($jwkset);
+        $json = JsonConverter::decode($jwkset, true);
         if (! is_array($json)) {
-            throw new InvalidArgumentException('Invalid JWKSet');
+            throw new InvalidKeySetException('Invalid JWKSet');
         }
 
         return JWKSet::createFromKeyData($json);

@@ -6,9 +6,9 @@ namespace TKJournal\Vendor\Jose\Component\Console;
 
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use JsonSerializable;
-use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 
 abstract class ObjectOutputCommand extends Command
 {

@@ -5,12 +5,11 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\Checker;
 
 use Exception;
+use TKJournal\Vendor\Jose\Component\Core\Exception\JoseException;
 
-class MissingMandatoryHeaderParameterException extends Exception
+class MissingMandatoryHeaderParameterException extends Exception implements JoseException
 {
     /**
-     * MissingMandatoryHeaderParameterException constructor.
-     *
      * @param string[] $parameters
      */
     public function __construct(

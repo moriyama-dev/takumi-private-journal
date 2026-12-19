@@ -4,21 +4,18 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\JWKSet;
-use TKJournal\Vendor\Jose\Component\KeyManagement\JWKFactory;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 
-#[AsCommand(name: 'keyset:generate:oct', description: 'Generate a key set with octet keys (JWK format)',)]
+#[AsCommand(name: 'keyset:generate:oct', description: 'Generate a key set with octet keys (JWK format)')]
 final class OctKeysetGeneratorCommand extends GeneratorCommand
 {
-    protected static $defaultName = 'keyset:generate:oct';
-
-    protected static $defaultDescription = 'Generate a key set with octet keys (JWK format)';
-
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
@@ -26,6 +23,7 @@ final class OctKeysetGeneratorCommand extends GeneratorCommand
             ->addArgument('size', InputArgument::REQUIRED, 'Key size.');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $quantity = (int) $input->getArgument('quantity');
@@ -40,7 +38,7 @@ final class OctKeysetGeneratorCommand extends GeneratorCommand
         $keyset = new JWKSet([]);
         for ($i = 0; $i < $quantity; ++$i) {
             $args = $this->getOptions($input);
-            $keyset = $keyset->with(JWKFactory::createOctKey($size, $args));
+            $keyset = $keyset->with($this->getJwkFactory()->oct($size, $args));
         }
         $this->prepareJsonOutput($input, $output, $keyset);
 

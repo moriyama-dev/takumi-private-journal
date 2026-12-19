@@ -4,32 +4,36 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\NestedToken;
 
-use InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\JWK;
-use TKJournal\Vendor\Jose\Component\Encryption\JWEBuilder;
+use TKJournal\Vendor\Jose\Component\Core\Util\InheritanceChecker;
+use TKJournal\Vendor\Jose\Component\Encryption\JWEBuilderInterface;
 use TKJournal\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManager;
-use TKJournal\Vendor\Jose\Component\Signature\JWSBuilder;
+use TKJournal\Vendor\Jose\Component\Signature\JWSBuilderInterface;
 use TKJournal\Vendor\Jose\Component\Signature\Serializer\JWSSerializerManager;
 use function array_key_exists;
-use function is_array;
 
-class NestedTokenBuilder
+/**
+ * @final The class will be final in 5.0.0: implement NestedTokenBuilderInterface and decorate the service instead of
+ * extending it.
+ */
+class NestedTokenBuilder implements NestedTokenBuilderInterface
 {
     public function __construct(
-        private readonly JWEBuilder $jweBuilder,
+        private readonly JWEBuilderInterface $jweBuilder,
         private readonly JWESerializerManager $jweSerializerManager,
-        private readonly JWSBuilder $jwsBuilder,
+        private readonly JWSBuilderInterface $jwsBuilder,
         private readonly JWSSerializerManager $jwsSerializerManager
     ) {
+        InheritanceChecker::warnIfExtended(static::class, self::class, NestedTokenBuilderInterface::class);
     }
 
     /**
      * Creates a nested token.
      *
-     * @param array{array{key: JWK, protected_header?: array<string, mixed>, header?: array<string, mixed>}} $signatures
-     * @param array{alg?: string, string?: mixed} $jweSharedProtectedHeader
-     * @param array{alg?: string, string?: mixed} $jweSharedHeader
-     * @param array{array{key: JWK, header?: array<string, mixed>}} $recipients
+     * @param array<array{key: JWK, protected_header?: array<string, mixed>, header?: array<string, mixed>}> $signatures
+     * @param array<string, mixed> $jweSharedProtectedHeader
+     * @param array<string, mixed> $jweSharedHeader
+     * @param array<array{key: JWK, header?: array<string, mixed>}> $recipients
      */
     public function create(
         string $payload,
@@ -41,14 +45,8 @@ class NestedTokenBuilder
         string $jwe_serialization_mode,
         ?string $aad = null
     ): string {
-        $jws = $this->jwsBuilder->create()
-            ->withPayload($payload);
+        $jws = $this->jwsBuilder->withPayload($payload);
         foreach ($signatures as $signature) {
-            if (! is_array($signature) || ! array_key_exists('key', $signature)) {
-                throw new InvalidArgumentException(
-                    'The signatures must be an array of arrays containing a key, a protected header and a header'
-                );
-            }
             $signature['protected_header'] = array_key_exists(
                 'protected_header',
                 $signature
@@ -62,17 +60,11 @@ class NestedTokenBuilder
         $jweSharedProtectedHeader['cty'] = 'JWT';
 
         $jwe = $this->jweBuilder
-            ->create()
             ->withPayload($token)
             ->withSharedProtectedHeader($jweSharedProtectedHeader)
             ->withSharedHeader($jweSharedHeader)
             ->withAAD($aad);
         foreach ($recipients as $recipient) {
-            if (! is_array($recipient) || ! array_key_exists('key', $recipient)) {
-                throw new InvalidArgumentException(
-                    'The recipients must be an array of arrays containing a key and a header'
-                );
-            }
             $recipient['header'] = array_key_exists('header', $recipient) ? $recipient['header'] : [];
             $jwe = $jwe->addRecipient($recipient['key'], $recipient['header']);
         }

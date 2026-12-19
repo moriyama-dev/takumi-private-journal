@@ -5,11 +5,15 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter;
 
 use TKJournal\Vendor\Brick\Math\BigInteger;
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\DecryptionFailedException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
+use TKJournal\Vendor\Jose\Component\Core\Util\AKPKey;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use OpenSSLCertificate;
-use TKJournal\Vendor\ParagonIE\Sodium\Core\Ed25519;
-use RuntimeException;
+use ParagonIE\Sodium\Core\Ed25519;
+use TKJournal\Vendor\SpomkyLabs\Pki\ASN1\Type\Constructed\Sequence;
 use TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
 use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\AlgorithmIdentifier\AlgorithmIdentifier;
 use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\PrivateKey;
@@ -23,6 +27,7 @@ use function extension_loaded;
 use function in_array;
 use function is_array;
 use function is_string;
+use function sprintf;
 use const E_ERROR;
 use const E_PARSE;
 use const OPENSSL_KEYTYPE_EC;
@@ -33,8 +38,11 @@ use const PREG_PATTERN_ORDER;
 /**
  * @internal
  */
-final class KeyConverter
+final readonly class KeyConverter
 {
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function loadKeyFromCertificateFile(string $file): array
     {
         if (! file_exists($file)) {
@@ -48,10 +56,13 @@ final class KeyConverter
         return self::loadKeyFromCertificate($content);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function loadKeyFromCertificate(string $certificate): array
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
 
         $errorReporting = error_reporting(E_ERROR | E_PARSE);
@@ -73,16 +84,22 @@ final class KeyConverter
         return self::loadKeyFromX509Resource($res);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function loadKeyFromX509Resource(OpenSSLCertificate $res): array
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
         $key = openssl_pkey_get_public($res);
         if ($key === false) {
-            throw new InvalidArgumentException('Unable to load the certificate.');
+            $details = [
+                'key' => self::subjectPublicKeyInfoOf($res),
+            ];
+        } else {
+            $details = openssl_pkey_get_details($key);
         }
-        $details = openssl_pkey_get_details($key);
         if (! is_array($details)) {
             throw new InvalidArgumentException('Unable to load the certificate');
         }
@@ -112,16 +129,22 @@ final class KeyConverter
         throw new InvalidArgumentException('Unable to load the certificate');
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function loadFromKeyFile(string $file, ?string $password = null): array
     {
         $content = file_get_contents($file);
         if (! is_string($content)) {
-            throw new InvalidArgumentException('Unable to load the key from the file.');
+            throw new InvalidKeyException('Unable to load the key from the file.');
         }
 
         return self::loadFromKey($content, $password);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     public static function loadFromKey(string $key, ?string $password = null): array
     {
         try {
@@ -134,18 +157,22 @@ final class KeyConverter
     /**
      * Be careful! The certificate chain is loaded, but it is NOT VERIFIED by any mean! It is mandatory to verify the
      * root CA or intermediate  CA are trusted. If not done, it may lead to potential security issues.
+     *
+     * @param array<array-key, mixed> $x5c
+     * @return array<array-key, mixed>
      */
     public static function loadFromX5C(array $x5c): array
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
         if (count($x5c) === 0) {
             throw new InvalidArgumentException('The certificate chain is empty');
         }
         foreach ($x5c as $id => $cert) {
+            assert(is_string($cert), 'Invalid certificate chain');
             $x5c[$id] = '-----BEGIN CERTIFICATE-----' . "\n" . chunk_split(
-                (string) $cert,
+                $cert,
                 64,
                 "\n"
             ) . '-----END CERTIFICATE-----';
@@ -162,6 +189,33 @@ final class KeyConverter
         return self::loadKeyFromCertificate(reset($x5c));
     }
 
+    /**
+     * The SubjectPublicKeyInfo of a certificate whose key OpenSSL cannot load, as a PEM. An OpenSSL without ML-DSA
+     * parses a certificate holding an ML-DSA key but refuses to load the key; the structure is read here instead,
+     * so that the public key of such a certificate is usable wherever the algorithm is not needed.
+     */
+    private static function subjectPublicKeyInfoOf(OpenSSLCertificate $res): string
+    {
+        $out = '';
+        if (! openssl_x509_export($res, $out) || ! is_string($out)) {
+            throw new InvalidArgumentException('Unable to load the certificate.');
+        }
+        try {
+            $tbsCertificate = Sequence::fromDER(PEM::fromString($out)->data())
+                ->at(0)
+                ->asSequence();
+            $subjectPublicKeyInfo = $tbsCertificate->at($tbsCertificate->hasTagged(0) ? 6 : 5)
+                ->asSequence();
+        } catch (Throwable $e) {
+            throw new InvalidArgumentException('Unable to load the certificate.', 0, $e);
+        }
+
+        return PEM::create(PEM::TYPE_PUBLIC_KEY, $subjectPublicKeyInfo->toDER())->string();
+    }
+
+    /**
+     * @return array<array-key, mixed>
+     */
     private static function loadKeyFromDER(string $der, ?string $password = null): array
     {
         $pem = self::convertDerToPem($der);
@@ -169,10 +223,13 @@ final class KeyConverter
         return self::loadKeyFromPEM($pem, $password);
     }
 
+    /**
+     * @return array<array-key, mixed>
+     */
     private static function loadKeyFromPEM(string $pem, ?string $password = null): array
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
 
         if (preg_match('#DEK-Info: (.+),(.+)#', $pem, $matches) === 1) {
@@ -182,66 +239,179 @@ final class KeyConverter
         if (preg_match('#BEGIN ENCRYPTED PRIVATE KEY(.+)(.+)#', $pem) === 1) {
             $decrypted = openssl_pkey_get_private($pem, $password);
             if ($decrypted === false) {
-                throw new InvalidArgumentException('Unable to decrypt the key.');
+                throw new InvalidKeyException('Unable to decrypt the key.');
             }
             openssl_pkey_export($decrypted, $pem);
         }
 
         self::sanitizePEM($pem);
+        if (AKPKey::isMLDSAPEM($pem)) {
+            return AKPKey::loadFromPEM($pem);
+        }
         $res = openssl_pkey_get_private($pem);
         if ($res === false) {
             $res = openssl_pkey_get_public($pem);
         }
         if ($res === false) {
-            throw new InvalidArgumentException('Unable to load the key.');
+            throw new InvalidKeyException('Unable to load the key.');
         }
 
         $details = openssl_pkey_get_details($res);
-        if (! is_array($details) || ! array_key_exists('type', $details)) {
-            throw new InvalidArgumentException('Unable to get details of the key');
+        if (! is_array($details) || ! array_key_exists('type', $details)
+            || ! array_key_exists('key', $details) || ! is_string($details['key'])) {
+            throw new InvalidKeyException('Unable to get details of the key');
         }
 
         return match ($details['type']) {
-            OPENSSL_KEYTYPE_EC => self::tryToLoadECKey($pem),
+            OPENSSL_KEYTYPE_EC => self::tryToLoadECKey($details, $pem),
             OPENSSL_KEYTYPE_RSA => RSAKey::createFromPEM($pem)->toArray(),
-            -1 => self::tryToLoadOtherKeyTypes($pem),
-            default => throw new InvalidArgumentException('Unsupported key type'),
+            4 => self::tryToLoadX25519Key($details), // OPENSSL_KEYTYPE_X25519
+            5 => self::tryToLoadED25519Key($details), // OPENSSL_KEYTYPE_ED25519
+            6 => self::tryToLoadX448Key($details), // OPENSSL_KEYTYPE_X448
+            7 => self::tryToLoadED448Key($details), // OPENSSL_KEYTYPE_ED448
+            -1 => self::tryToLoadOtherKeyTypes($details, $pem),
+            default => throw new InvalidKeyException('Unsupported key type'),
         };
     }
 
     /**
      * This method tries to load Ed448, X488, Ed25519 and X25519 keys.
+     *
+     * @param array{type: int, key: string} $details
+     *
+     * @return array<array-key, mixed>
      */
-    private static function tryToLoadECKey(string $input): array
+    private static function tryToLoadECKey(array $details, string $input): array
     {
         try {
             return ECKey::createFromPEM($input)->toArray();
         } catch (Throwable) {
+            // no break
         }
         try {
-            return self::tryToLoadOtherKeyTypes($input);
+            return self::tryToLoadOtherKeyTypes($details, $input);
         } catch (Throwable) {
+            // no break
         }
-        throw new InvalidArgumentException('Unable to load the key.');
+        throw new InvalidKeyException('Unable to load the key.');
+    }
+
+    /**
+     * @param array{bits: int, type: int, key: string, x25519: array{pub_key?: string, priv_key?: string}} $input
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function tryToLoadX25519Key(array $input): array
+    {
+        $values = [
+            'kty' => 'OKP',
+            'crv' => 'X25519',
+        ];
+        if (array_key_exists('pub_key', $input['x25519'])) {
+            $values['x'] = Base64UrlSafe::encodeUnpadded($input['x25519']['pub_key']);
+        } else {
+            $values['x'] = self::tryToLoadOtherKeyTypes($input, $input['key'])['x'];
+        }
+        if (array_key_exists('priv_key', $input['x25519'])) {
+            $values['d'] = Base64UrlSafe::encodeUnpadded($input['x25519']['priv_key']);
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param array{bits: int, type: int, key: string, ed25519: array{pub_key?: string, priv_key?: string}} $input
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function tryToLoadED25519Key(array $input): array
+    {
+        $values = [
+            'kty' => 'OKP',
+            'crv' => 'Ed25519',
+        ];
+        if (array_key_exists('pub_key', $input['ed25519'])) {
+            $values['x'] = Base64UrlSafe::encodeUnpadded($input['ed25519']['pub_key']);
+        } else {
+            $values['x'] = self::tryToLoadOtherKeyTypes($input, $input['key'])['x'];
+        }
+        if (array_key_exists('priv_key', $input['ed25519'])) {
+            $values['d'] = Base64UrlSafe::encodeUnpadded($input['ed25519']['priv_key']);
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param array{bits: int, type: int, key: string, x448: array{pub_key?: string, priv_key?: string}} $input
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function tryToLoadX448Key(array $input): array
+    {
+        $values = [
+            'kty' => 'OKP',
+            'crv' => 'X448',
+        ];
+        if (array_key_exists('pub_key', $input['x448'])) {
+            $values['x'] = Base64UrlSafe::encodeUnpadded($input['x448']['pub_key']);
+        } else {
+            $values['x'] = self::tryToLoadOtherKeyTypes($input, $input['key'])['x'];
+        }
+        if (array_key_exists('priv_key', $input['x448'])) {
+            $values['d'] = Base64UrlSafe::encodeUnpadded($input['x448']['priv_key']);
+        }
+
+        return $values;
+    }
+
+    /**
+     * @param array{bits: int, type: int, key: string, ed448: array{pub_key?: string, priv_key?: string}} $input
+     *
+     * @return array<array-key, mixed>
+     */
+    private static function tryToLoadED448Key(array $input): array
+    {
+        $values = [
+            'kty' => 'OKP',
+            'crv' => 'Ed448',
+        ];
+        if (array_key_exists('pub_key', $input['ed448'])) {
+            $values['x'] = Base64UrlSafe::encodeUnpadded($input['ed448']['pub_key']);
+        } else {
+            $values['x'] = self::tryToLoadOtherKeyTypes($input, $input['key'])['x'];
+        }
+        if (array_key_exists('priv_key', $input['ed448'])) {
+            $values['d'] = Base64UrlSafe::encodeUnpadded($input['ed448']['priv_key']);
+        }
+
+        return $values;
     }
 
     /**
      * This method tries to load Ed448, X488, Ed25519 and X25519 keys.
+     * Only needed on PHP8.3 and earlier.
+     *
+     * @param array{key: string, ...} $details
+     *
+     * @return array<array-key, mixed>
      */
-    private static function tryToLoadOtherKeyTypes(string $input): array
+    private static function tryToLoadOtherKeyTypes(array $details, string $input): array
     {
         $pem = PEM::fromString($input);
         return match ($pem->type()) {
             PEM::TYPE_PUBLIC_KEY => self::loadPublicKey($pem),
-            PEM::TYPE_PRIVATE_KEY => self::loadPrivateKey($pem),
-            default => throw new InvalidArgumentException('Unsupported key type'),
+            PEM::TYPE_PRIVATE_KEY => self::loadPrivateKey($details, $pem),
+            default => throw new InvalidKeyException('Unsupported key type'),
         };
     }
 
     /**
+     * @param array{key: string, ...} $details
+     *
      * @return array<string, mixed>
      */
-    private static function loadPrivateKey(PEM $pem): array
+    private static function loadPrivateKey(array $details, PEM $pem): array
     {
         try {
             $key = PrivateKey::fromPEM($pem);
@@ -264,17 +434,19 @@ final class KeyConverter
                 case AlgorithmIdentifier::OID_X25519:
                 case AlgorithmIdentifier::OID_X448:
                     $curve = self::getCurve($key->algorithmIdentifier()->oid());
-                    $values = [
+                    $publicKey = PEM::fromString($details['key']);
+                    $publicKeyBits = Sequence::fromDER($publicKey->data())->at(1);
+                    return [
                         'kty' => 'OKP',
                         'crv' => $curve,
+                        'x' => Base64UrlSafe::encodeUnpadded($publicKeyBits->asBitString()->string()),
                         'd' => Base64UrlSafe::encodeUnpadded($key->privateKeyData()),
                     ];
-                    return self::populatePoints($key, $values);
                 default:
-                    throw new InvalidArgumentException('Unsupported key type');
+                    throw new InvalidKeyException('Unsupported key type');
             }
         } catch (Throwable $e) {
-            throw new InvalidArgumentException('Unable to load the key.', 0, $e);
+            throw new InvalidKeyException('Unable to load the key.', 0, $e);
         }
     }
 
@@ -297,50 +469,23 @@ final class KeyConverter
                     'x' => Base64UrlSafe::encodeUnpadded((string) $key->subjectPublicKey()),
                 ];
             default:
-                throw new InvalidArgumentException('Unsupported key type');
+                throw new InvalidKeyException('Unsupported key type');
         }
     }
 
     private static function convertDecimalToBas64Url(string $decimal): string
     {
+        if ($decimal === '') {
+            throw new InvalidKeyException('Unsupported key type');
+        }
+
         return Base64UrlSafe::encodeUnpadded(BigInteger::fromBase($decimal, 10)->toBytes());
-    }
-
-    /**
-     * @param array<string, mixed> $values
-     * @return array<string, mixed>
-     */
-    private static function populatePoints(PrivateKey $key, array $values): array
-    {
-        $crv = $values['crv'] ?? null;
-        assert(is_string($crv), 'Unsupported key type.');
-        $x = self::getPublicKey($key, $crv);
-        if ($x !== null) {
-            $values['x'] = Base64UrlSafe::encodeUnpadded($x);
-        }
-
-        return $values;
-    }
-
-    private static function getPublicKey(PrivateKey $key, string $crv): ?string
-    {
-        switch ($crv) {
-            case 'Ed25519':
-                return Ed25519::publickey_from_secretkey($key->privateKeyData());
-            case 'X25519':
-                if (extension_loaded('sodium')) {
-                    return sodium_crypto_scalarmult_base($key->privateKeyData());
-                }
-                // no break
-            default:
-                return null;
-        }
     }
 
     private static function checkType(string $curve): void
     {
         $curves = ['Ed448ph', 'Ed25519ph', 'Ed448', 'Ed25519', 'X448', 'X25519'];
-        in_array($curve, $curves, true) || throw new InvalidArgumentException('Unsupported key type.');
+        in_array($curve, $curves, true) || throw new InvalidKeyException('Unsupported key type.');
     }
 
     /**
@@ -355,7 +500,7 @@ final class KeyConverter
             '1.3.101.112' => 'Ed25519',
             '1.3.101.111' => 'X448',
             '1.3.101.110' => 'X25519',
-            default => throw new InvalidArgumentException('Unsupported key type.'),
+            default => throw new InvalidKeyException('Unsupported key type.'),
         };
     }
 
@@ -366,7 +511,7 @@ final class KeyConverter
     {
         $number = preg_match_all('#(-.*-)#', $pem, $matches, PREG_PATTERN_ORDER);
         if ($number !== 2) {
-            throw new InvalidArgumentException('Unable to load the key');
+            throw new InvalidKeyException('Unable to load the key');
         }
 
         $ciphertext = preg_replace('#-.*-|\r|\n| #', '', $pem);
@@ -382,11 +527,11 @@ final class KeyConverter
     private static function decodePem(string $pem, array $matches, ?string $password = null): string
     {
         if ($password === null) {
-            throw new InvalidArgumentException('Password required for encrypted keys.');
+            throw new InvalidKeyException('Password required for encrypted keys.');
         }
 
         $iv = pack('H*', trim($matches[2]));
-        $iv_sub = mb_substr($iv, 0, 8, '8bit');
+        $iv_sub = substr($iv, 0, 8);
         $symkey = pack('H*', md5($password . $iv_sub));
         $symkey .= pack('H*', md5($symkey . $password . $iv_sub));
         $key = preg_replace('#^(?:Proc-Type|DEK-Info): .*#m', '', $pem);
@@ -395,13 +540,13 @@ final class KeyConverter
             throw new InvalidArgumentException('Unable to encode the data.');
         }
 
-        $decoded = openssl_decrypt($ciphertext, mb_strtolower($matches[1]), $symkey, OPENSSL_RAW_DATA, $iv);
+        $decoded = openssl_decrypt($ciphertext, strtolower($matches[1]), $symkey, OPENSSL_RAW_DATA, $iv);
         if ($decoded === false) {
-            throw new RuntimeException('Unable to decrypt the key');
+            throw new DecryptionFailedException('Unable to decrypt the key');
         }
         $number = preg_match_all('#-{5}.*-{5}#', $pem, $result);
         if ($number !== 2) {
-            throw new InvalidArgumentException('Unable to load the key');
+            throw new InvalidKeyException('Unable to load the key');
         }
 
         $pem = $result[0][0] . "\n";

@@ -4,17 +4,18 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidHeaderParameterException;
 use function array_key_exists;
+use function sprintf;
 
 /**
  * @internal
  */
-final class Recipient
+final readonly class Recipient
 {
     public function __construct(
-        private readonly array $header,
-        private readonly ?string $encryptedKey
+        private array $header,
+        private ?string $encryptedKey
     ) {
     }
 
@@ -36,7 +37,7 @@ final class Recipient
     public function getHeaderParameter(string $key)
     {
         if (! $this->hasHeaderParameter($key)) {
-            throw new InvalidArgumentException(sprintf('The header "%s" does not exist.', $key));
+            throw new InvalidHeaderParameterException(sprintf('The header "%s" does not exist.', $key));
         }
 
         return $this->header[$key];

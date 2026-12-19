@@ -4,26 +4,33 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryption;
 
+use TKJournal\Vendor\Jose\Component\Core\Exception\DecryptionFailedException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\EncryptionFailedException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm;
-use RuntimeException;
+use Override;
+use SensitiveParameter;
 use function extension_loaded;
+use function strlen;
 use const OPENSSL_RAW_DATA;
 
-abstract class AESGCM implements ContentEncryptionAlgorithm
+abstract readonly class AESGCM implements ContentEncryptionAlgorithm
 {
     public function __construct()
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
     }
 
+    #[Override]
     public function allowedKeyTypes(): array
     {
-        return []; //Irrelevant
+        return []; // Irrelevant
     }
 
+    #[Override]
     public function encryptContent(
         string $data,
         string $cek,
@@ -39,20 +46,25 @@ abstract class AESGCM implements ContentEncryptionAlgorithm
         $tag = '';
         $result = openssl_encrypt($data, $this->getMode(), $cek, OPENSSL_RAW_DATA, $iv, $tag, $calculated_aad);
         if ($result === false) {
-            throw new RuntimeException('Unable to encrypt the content');
+            throw new EncryptionFailedException('Unable to encrypt the content');
         }
 
         return $result;
     }
 
+    #[Override]
     public function decryptContent(
         string $data,
+        #[SensitiveParameter]
         string $cek,
         string $iv,
         ?string $aad,
         string $encoded_protected_header,
         string $tag
     ): string {
+        if (strlen($tag) !== 16) {
+            throw new DecryptionFailedException('Unable to decrypt the content');
+        }
         $calculated_aad = $encoded_protected_header;
         if ($aad !== null) {
             $calculated_aad .= '.' . Base64UrlSafe::encodeUnpadded($aad);
@@ -60,12 +72,13 @@ abstract class AESGCM implements ContentEncryptionAlgorithm
 
         $result = openssl_decrypt($data, $this->getMode(), $cek, OPENSSL_RAW_DATA, $iv, $tag, $calculated_aad);
         if ($result === false) {
-            throw new RuntimeException('Unable to decrypt the content');
+            throw new DecryptionFailedException('Unable to decrypt the content');
         }
 
         return $result;
     }
 
+    #[Override]
     public function getIVSize(): int
     {
         return 96;

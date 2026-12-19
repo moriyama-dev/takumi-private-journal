@@ -5,18 +5,19 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
 use JsonSerializable;
+use Override;
 
-class Message implements JsonSerializable
+final readonly class Message implements JsonSerializable
 {
-    final public const SEVERITY_LOW = 'low';
+    public const SEVERITY_LOW = 'low';
 
-    final public const SEVERITY_MEDIUM = 'medium';
+    public const SEVERITY_MEDIUM = 'medium';
 
-    final public const SEVERITY_HIGH = 'high';
+    public const SEVERITY_HIGH = 'high';
 
     private function __construct(
-        private readonly string $message,
-        private readonly string $severity
+        private string $message,
+        private string $severity
     ) {
     }
 
@@ -60,6 +61,7 @@ class Message implements JsonSerializable
         return $this->severity;
     }
 
+    #[Override]
     public function jsonSerialize(): array
     {
         return [

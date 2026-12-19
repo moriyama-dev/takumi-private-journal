@@ -117,47 +117,47 @@ class TKJournal_CLI {
 	/**
 	 * Writes a user's whole journal to a ZIP file.
 	 *
-	 * ## OPTIONS
+	 * The file goes to wp-content/uploads/takumi-private-journal/exports/, a
+	 * folder the web server refuses to serve, under a name that cannot be
+	 * guessed. Copy it somewhere safe, then delete it from the server.
 	 *
-	 * --user=<user>
-	 * : User ID or login.
-	 *
-	 * [--file=<file>]
-	 * : Where to write the ZIP. Defaults to tkjournal-<login>-<date>.zip here.
+	 * The journal is the one of the user given with WP-CLI's global --user
+	 * option (ID, login or email).
 	 *
 	 * ## EXAMPLES
 	 *
-	 *     wp takumi-journal export --user=admin --file=/backups/journal.zip
+	 *     wp takumi-journal export --user=admin
 	 *
 	 * @param array $args       Positional arguments.
 	 * @param array $assoc_args Options.
 	 */
 	public function export( $args, $assoc_args ) {
 		unset( $args );
-		$user = $this->user( $assoc_args['user'] );
-		$file = isset( $assoc_args['file'] ) ? $assoc_args['file'] : sprintf( 'tkjournal-%s-%s.zip', $user->user_login, wp_date( 'Y-m-d' ) );
-		$path = TKJournal_Export::build_zip( $user->ID );
+		unset( $assoc_args );
+		$user = $this->user();
+		$dir  = TKJournal_Export::exports_dir();
+		if ( is_wp_error( $dir ) ) {
+			WP_CLI::error( $dir->get_error_message() );
+		}
+		$file = sprintf( '%s/tkjournal-%d-%s-%s.zip', $dir, $user->ID, wp_date( 'Y-m-d' ), wp_generate_password( 16, false ) );
+		$path = TKJournal_Export::build_zip( $user->ID, $file );
 		if ( is_wp_error( $path ) ) {
+			wp_delete_file( $file );
 			WP_CLI::error( $path->get_error_message() );
 		}
-		if ( ! copy( $path, $file ) ) {
-			wp_delete_file( $path );
-			WP_CLI::error( 'Could not write ' . $file );
-		}
-		wp_delete_file( $path );
-		WP_CLI::success( sprintf( 'Wrote %s (%s).', $file, size_format( filesize( $file ) ) ) );
+		WP_CLI::success( sprintf( 'Wrote %s (%s). Copy it somewhere safe, then delete it from the server.', $path, size_format( filesize( $path ) ) ) );
 	}
 
 	/**
 	 * Imports a Takumi Private Journal ZIP or entries.json. Days that already have an entry are skipped.
 	 *
+	 * The entries go to the user given with WP-CLI's global --user option
+	 * (ID, login or email).
+	 *
 	 * ## OPTIONS
 	 *
 	 * <file>
 	 * : The ZIP or JSON file.
-	 *
-	 * --user=<user>
-	 * : User ID or login.
 	 *
 	 * ## EXAMPLES
 	 *
@@ -167,7 +167,8 @@ class TKJournal_CLI {
 	 * @param array $assoc_args Options.
 	 */
 	public function import( $args, $assoc_args ) {
-		$user   = $this->user( $assoc_args['user'] );
+		unset( $assoc_args );
+		$user   = $this->user();
 		$result = TKJournal_Export::import( $user->ID, $args[0] );
 		if ( is_wp_error( $result ) ) {
 			WP_CLI::error( $result->get_error_message() );
@@ -179,13 +180,15 @@ class TKJournal_CLI {
 	}
 
 	/**
-	 * @param string $value User ID or login.
+	 * The user chosen with WP-CLI's global --user option. A command-level
+	 * --user would clash with it: WP-CLI keeps the global one for itself.
+	 *
 	 * @return WP_User
 	 */
-	private function user( $value ) {
-		$user = is_numeric( $value ) ? get_user_by( 'id', (int) $value ) : get_user_by( 'login', $value );
-		if ( ! $user ) {
-			WP_CLI::error( 'User not found: ' . $value );
+	private function user() {
+		$user = wp_get_current_user();
+		if ( ! $user->exists() ) {
+			WP_CLI::error( 'Choose whose journal with --user=<id|login|email>.' );
 		}
 		return $user;
 	}

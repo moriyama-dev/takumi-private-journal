@@ -8,7 +8,7 @@ use TKJournal\Vendor\GuzzleHttp\Promise as P;
 use TKJournal\Vendor\GuzzleHttp\Promise\PromiseInterface;
 use TKJournal\Vendor\Psr\Http\Message\RequestInterface;
 use TKJournal\Vendor\Psr\Http\Message\ResponseInterface;
-use TKJournal\Vendor\Psr\Log\LoggerInterface;
+use Psr\Log\LoggerInterface;
 
 /**
  * Functions used to create and wrap handlers with handler middleware.
@@ -191,7 +191,7 @@ final class Middleware
      * @param MessageFormatterInterface|MessageFormatter $formatter Formatter used to create message strings.
      * @param string                                     $logLevel  Level at which to log requests.
      *
-     * @phpstan-param \TKJournal\Vendor\Psr\Log\LogLevel::* $logLevel Level at which to log requests.
+     * @phpstan-param \Psr\Log\LogLevel::* $logLevel Level at which to log requests.
      *
      * @return callable Returns a function that accepts the next handler.
      */

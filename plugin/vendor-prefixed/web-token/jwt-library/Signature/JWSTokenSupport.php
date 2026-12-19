@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Signature;
 
-use InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Checker\TokenTypeSupport;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\JWT;
+use Override;
 
 final class JWSTokenSupport implements TokenTypeSupport
 {
+    #[Override]
     public function supports(JWT $jwt): bool
     {
         return $jwt instanceof JWS;
@@ -19,6 +21,7 @@ final class JWSTokenSupport implements TokenTypeSupport
      * @param array<string, mixed> $protectedHeader
      * @param array<string, mixed> $unprotectedHeader
      */
+    #[Override]
     public function retrieveTokenHeaders(JWT $jwt, int $index, array &$protectedHeader, array &$unprotectedHeader): void
     {
         if (! $jwt instanceof JWS) {

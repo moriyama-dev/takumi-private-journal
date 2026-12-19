@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
 use TKJournal\Vendor\Jose\Component\Core\JWK;
+use Override;
 
-final class KeyIdentifierAnalyzer implements KeyAnalyzer
+final readonly class KeyIdentifierAnalyzer implements KeyAnalyzer
 {
+    #[Override]
     public function analyze(JWK $jwk, MessageBag $bag): void
     {
         if (! $jwk->has('kid')) {

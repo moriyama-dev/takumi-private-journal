@@ -4,71 +4,23 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
-use InvalidArgumentException;
-use TKJournal\Vendor\Jose\Component\Core\JWK;
-use TKJournal\Vendor\Jose\Component\Core\Util\RSAKey;
-use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\RSACrypt;
-use function is_string;
+use TKJournal\Vendor\Jose\Rsa15\KeyEncryption\RSA15 as Rsa15KeyEncryption;
+use function tkjournal_vendor_trigger_deprecation as trigger_deprecation;
 
-final class RSA15 extends RSA
+/**
+ * @deprecated since 4.3.0, will be removed in 5.0.0. The RSA1_5 algorithm moved to the "web-token/jwt-rsa15"
+ *             package: use TKJournal\Vendor\Jose\Rsa15\KeyEncryption\RSA15 instead.
+ */
+final readonly class RSA15 extends Rsa15KeyEncryption
 {
-    /**
-     * @var array<string, int>
-     */
-    private const CEK_LENGTHS = [
-        'A128GCM' => 16,
-        'A192GCM' => 24,
-        'A256GCM' => 32,
-        'A128CBC-HS256' => 32,
-        'A192CBC-HS384' => 48,
-        'A256CBC-HS512' => 64,
-    ];
-
-    public function name(): string
+    public function __construct()
     {
-        return 'RSA1_5';
-    }
-
-    /**
-     * @param array<string, mixed> $header
-     */
-    public function decryptKey(JWK $key, string $encrypted_cek, array $header): string
-    {
-        $this->checkKey($key);
-        if (! $key->has('d')) {
-            throw new InvalidArgumentException('The key is not a private key');
-        }
-        $priv = RSAKey::createFromJWK($key);
-
-        return RSACrypt::decrypt(
-            $priv,
-            $encrypted_cek,
-            RSACrypt::ENCRYPTION_PKCS1,
-            null,
-            $this->getExpectedCekLength($header)
+        tkjournal_vendor_trigger_deprecation(
+            'web-token/jwt-framework',
+            '4.3.0',
+            'The class "%s" is deprecated and will be removed in 5.0.0. The "RSA1_5" algorithm is now shipped by the "web-token/jwt-rsa15" package: require it and use "%s" instead.',
+            self::class,
+            Rsa15KeyEncryption::class
         );
-    }
-
-    protected function getEncryptionMode(): int
-    {
-        return RSACrypt::ENCRYPTION_PKCS1;
-    }
-
-    protected function getHashAlgorithm(): ?string
-    {
-        return null;
-    }
-
-    /**
-     * @param array<string, mixed> $header
-     */
-    private function getExpectedCekLength(array $header): ?int
-    {
-        $enc = $header['enc'] ?? null;
-        if (! is_string($enc)) {
-            return null;
-        }
-
-        return self::CEK_LENGTHS[$enc] ?? null;
     }
 }

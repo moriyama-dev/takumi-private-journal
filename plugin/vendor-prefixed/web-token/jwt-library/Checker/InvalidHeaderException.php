@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\Checker;
 
 use Exception;
+use TKJournal\Vendor\Jose\Component\Core\Exception\JoseException;
 
 /**
- * This exception is thrown by header parameter checkers when a header parameter check failed.
+ * This exception is thrown by header checkers when a header check failed.
  */
-class InvalidHeaderException extends Exception
+class InvalidHeaderException extends Exception implements JoseException
 {
     public function __construct(
         string $message,

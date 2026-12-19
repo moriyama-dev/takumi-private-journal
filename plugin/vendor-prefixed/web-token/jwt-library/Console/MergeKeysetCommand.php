@@ -4,40 +4,40 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeySetException;
 use TKJournal\Vendor\Jose\Component\Core\JWKSet;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_array;
 
-#[AsCommand(name: 'keyset:merge', description: 'Merge several key sets into one.',)]
+#[AsCommand(name: 'keyset:merge', description: 'Merge several key sets into one.')]
 final class MergeKeysetCommand extends ObjectOutputCommand
 {
-    protected static $defaultName = 'keyset:merge';
-
-    protected static $defaultDescription = 'Merge several key sets into one.';
-
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
-        $this->setHelp(
-            'This command merges several key sets into one. It is very useful when you generate e.g. RSA, EC and OKP keys and you want only one key set to rule them all.'
-        )
+        $this
+            ->setHelp(
+                'This command merges several key sets into one. It is very useful when you generate e.g. RSA, EC and OKP keys and you want only one key set to rule them all.'
+            )
             ->addArgument('jwksets', InputArgument::REQUIRED | InputArgument::IS_ARRAY, 'The JWKSet objects');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         /** @var string[] $keySets */
         $keySets = $input->getArgument('jwksets');
         $newJwkset = new JWKSet([]);
         foreach ($keySets as $keySet) {
-            $json = JsonConverter::decode($keySet);
+            $json = JsonConverter::decode($keySet, true);
             if (! is_array($json)) {
-                throw new InvalidArgumentException('The argument must be a valid JWKSet.');
+                throw new InvalidKeySetException('The argument must be a valid JWKSet.');
             }
             $jwkset = JWKSet::createFromKeyData($json);
             foreach ($jwkset->all() as $jwk) {

@@ -4,26 +4,34 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryption;
 
+use TKJournal\Vendor\Jose\Component\Core\Exception\DecryptionFailedException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\EncryptionFailedException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\ContentEncryptionAlgorithm;
-use RuntimeException;
+use Override;
+use SensitiveParameter;
 use function extension_loaded;
+use function strlen;
+use function tkjournal_vendor_trigger_deprecation as trigger_deprecation;
 use const OPENSSL_RAW_DATA;
 
-abstract class AESCBCHS implements ContentEncryptionAlgorithm
+abstract readonly class AESCBCHS implements ContentEncryptionAlgorithm
 {
     public function __construct()
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
     }
 
+    #[Override]
     public function allowedKeyTypes(): array
     {
-        return []; //Irrelevant
+        return []; // Irrelevant
     }
 
+    #[Override]
     public function encryptContent(
         string $data,
         string $cek,
@@ -32,10 +40,10 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
         string $encoded_protected_header,
         ?string &$tag = null
     ): string {
-        $k = mb_substr($cek, $this->getCEKSize() / 16, null, '8bit');
+        $k = substr($cek, $this->getCEKSize() / 16);
         $result = openssl_encrypt($data, $this->getMode(), $k, OPENSSL_RAW_DATA, $iv);
         if ($result === false) {
-            throw new RuntimeException('Unable to encrypt the content');
+            throw new EncryptionFailedException('Unable to encrypt the content');
         }
 
         $tag = $this->calculateAuthenticationTag($result, $cek, $iv, $aad, $encoded_protected_header);
@@ -43,8 +51,10 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
         return $result;
     }
 
+    #[Override]
     public function decryptContent(
         string $data,
+        #[SensitiveParameter]
         string $cek,
         string $iv,
         ?string $aad,
@@ -52,18 +62,27 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
         string $tag
     ): string {
         if (! $this->isTagValid($data, $cek, $iv, $aad, $encoded_protected_header, $tag)) {
-            throw new RuntimeException('Unable to decrypt or to verify the tag.');
+            if (! $this->isTagOfEarlierVersionsValid($data, $cek, $iv, $aad, $encoded_protected_header, $tag)) {
+                throw new DecryptionFailedException('Unable to decrypt or to verify the tag.');
+            }
+            tkjournal_vendor_trigger_deprecation(
+                'web-token/jwt-library',
+                '4.3.0',
+                'Decrypting a "%s" token whose authentication tag does not cover the length of its additional authenticated data, as versions before 4.3.0 computed it, is deprecated and will not be possible in 5.0.0: encrypt it again.',
+                $this->name()
+            );
         }
-        $k = mb_substr($cek, $this->getCEKSize() / 16, null, '8bit');
+        $k = substr($cek, $this->getCEKSize() / 16);
 
         $result = openssl_decrypt($data, $this->getMode(), $k, OPENSSL_RAW_DATA, $iv);
         if ($result === false) {
-            throw new RuntimeException('Unable to decrypt or to verify the tag.');
+            throw new DecryptionFailedException('Unable to decrypt or to verify the tag.');
         }
 
         return $result;
     }
 
+    #[Override]
     public function getIVSize(): int
     {
         return 128;
@@ -71,6 +90,7 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
 
     protected function calculateAuthenticationTag(
         string $encrypted_data,
+        #[SensitiveParameter]
         string $cek,
         string $iv,
         ?string $aad,
@@ -80,8 +100,19 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
         if ($aad !== null) {
             $calculated_aad .= '.' . Base64UrlSafe::encodeUnpadded($aad);
         }
-        $mac_key = mb_substr($cek, 0, $this->getCEKSize() / 16, '8bit');
-        $auth_data_length = mb_strlen($encoded_header, '8bit');
+
+        return $this->computeAuthenticationTag($encrypted_data, $cek, $iv, $calculated_aad, strlen($calculated_aad));
+    }
+
+    private function computeAuthenticationTag(
+        string $encrypted_data,
+        #[SensitiveParameter]
+        string $cek,
+        string $iv,
+        string $calculated_aad,
+        int $auth_data_length
+    ): string {
+        $mac_key = substr($cek, 0, $this->getCEKSize() / 16);
 
         $secured_input = implode('', [
             $calculated_aad,
@@ -91,11 +122,12 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
         ]);
         $hash = hash_hmac($this->getHashAlgorithm(), $secured_input, $mac_key, true);
 
-        return mb_substr($hash, 0, mb_strlen($hash, '8bit') / 2, '8bit');
+        return substr($hash, 0, strlen($hash) / 2);
     }
 
     protected function isTagValid(
         string $encrypted_data,
+        #[SensitiveParameter]
         string $cek,
         string $iv,
         ?string $aad,
@@ -105,6 +137,34 @@ abstract class AESCBCHS implements ContentEncryptionAlgorithm
         return hash_equals(
             $authentication_tag,
             $this->calculateAuthenticationTag($encrypted_data, $cek, $iv, $aad, $encoded_header)
+        );
+    }
+
+    /**
+     * Versions before 4.3.0 computed AL over the protected header only, even when the JWE has an "aad" member.
+     */
+    private function isTagOfEarlierVersionsValid(
+        string $encrypted_data,
+        #[SensitiveParameter]
+        string $cek,
+        string $iv,
+        ?string $aad,
+        string $encoded_header,
+        string $authentication_tag
+    ): bool {
+        if ($aad === null) {
+            return false;
+        }
+
+        return hash_equals(
+            $authentication_tag,
+            $this->computeAuthenticationTag(
+                $encrypted_data,
+                $cek,
+                $iv,
+                $encoded_header . '.' . Base64UrlSafe::encodeUnpadded($aad),
+                strlen($encoded_header)
+            )
         );
     }
 

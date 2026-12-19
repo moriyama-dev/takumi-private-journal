@@ -5,13 +5,16 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption;
 
 use TKJournal\Vendor\Jose\Component\Core\JWK;
+use TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util\AESKeyWrap;
+use Override;
 
-abstract class ECDHSSAESKW extends AbstractECDHAESKW
+abstract readonly class ECDHSSAESKW extends AbstractECDHAESKW
 {
     /**
      * @param array<string, mixed> $complete_header
      * @param array<string, mixed> $additional_header_values
      */
+    #[Override]
     public function wrapAgreementKey(
         JWK $recipientKey,
         ?JWK $senderKey,
@@ -37,6 +40,7 @@ abstract class ECDHSSAESKW extends AbstractECDHAESKW
     /**
      * @param array<string, mixed> $complete_header
      */
+    #[Override]
     public function unwrapAgreementKey(
         JWK $recipientKey,
         ?JWK $senderKey,
@@ -54,6 +58,6 @@ abstract class ECDHSSAESKW extends AbstractECDHAESKW
         );
         $wrapper = $this->getWrapper();
 
-        return $wrapper::unwrap($agreement_key, $encrypted_cek);
+        return AESKeyWrap::unwrap($wrapper, $agreement_key, $encrypted_cek);
     }
 }

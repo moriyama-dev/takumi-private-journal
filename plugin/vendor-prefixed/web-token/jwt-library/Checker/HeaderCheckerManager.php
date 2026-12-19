@@ -4,38 +4,72 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Checker;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\JWT;
+use TKJournal\Vendor\Jose\Component\Core\Util\HeaderParameterChecker;
+use TKJournal\Vendor\Jose\Component\Core\Util\InheritanceChecker;
 use function array_key_exists;
 use function count;
+use function get_debug_type;
 use function is_array;
+use function is_string;
+use function sprintf;
+use function tkjournal_vendor_trigger_deprecation as trigger_deprecation;
 
-class HeaderCheckerManager
+/**
+ * This class is a factory to create Header Checker Managers.
+ *
+ * It allows to add header parameter checkers and token type supports.
+ * The factory is responsible to create a Header Checker Manager with the header parameter checkers found based
+ *
+ * The checkers and the token type supports are fixed at construction time: a manager expresses a policy that no
+ * consumer is allowed to widen afterwards. It holds one checker per header parameter, so the rules of a header
+ * parameter belong in a single checker.
+ *
+ * @final The class will be final in 5.0.0: implement HeaderCheckerManagerInterface and decorate the service instead
+ * of extending it.
+ */
+class HeaderCheckerManager implements HeaderCheckerManagerInterface
 {
     /**
-     * @var HeaderChecker[]
+     * @var array<string, HeaderChecker>
      */
-    private array $checkers = [];
+    private readonly array $checkers;
 
     /**
      * @var TokenTypeSupport[]
      */
-    private array $tokenTypes = [];
+    private readonly array $tokenTypes;
 
     /**
-     * HeaderCheckerManager constructor.
-     *
      * @param HeaderChecker[] $checkers
      * @param TokenTypeSupport[] $tokenTypes
      */
     public function __construct(iterable $checkers, iterable $tokenTypes)
     {
+        InheritanceChecker::warnIfExtended(static::class, self::class, HeaderCheckerManagerInterface::class);
+        $indexedCheckers = [];
         foreach ($checkers as $checker) {
-            $this->add($checker);
+            $headerParameter = $checker->supportedHeader();
+            if (isset($indexedCheckers[$headerParameter]) && $indexedCheckers[$headerParameter] !== $checker) {
+                tkjournal_vendor_trigger_deprecation(
+                    'web-token/jwt-library',
+                    '4.3.0',
+                    'Building a header checker manager with more than one checker of the header parameter "%s" is deprecated and will not be possible in 5.0.0: only the last one is kept, so "%s" replaces "%s", which never runs. Combine the rules of a header parameter in a single checker.',
+                    $headerParameter,
+                    get_debug_type($checker),
+                    get_debug_type($indexedCheckers[$headerParameter])
+                );
+            }
+            $indexedCheckers[$headerParameter] = $checker;
         }
+        $this->checkers = $indexedCheckers;
+
+        $supportedTokenTypes = [];
         foreach ($tokenTypes as $tokenType) {
-            $this->addTokenTypeSupport($tokenType);
+            $supportedTokenTypes[] = $tokenType;
         }
+        $this->tokenTypes = $supportedTokenTypes;
     }
 
     /**
@@ -61,7 +95,7 @@ class HeaderCheckerManager
                 $protected = [];
                 $unprotected = [];
                 $tokenType->retrieveTokenHeaders($jwt, $index, $protected, $unprotected);
-                $this->checkDuplicatedHeaderParameters($protected, $unprotected);
+                HeaderParameterChecker::checkDuplicates($protected, $unprotected);
                 $this->checkMandatoryHeaderParameters($mandatoryHeaderParameters, $protected, $unprotected);
                 $this->checkHeaders($protected, $unprotected);
 
@@ -70,28 +104,6 @@ class HeaderCheckerManager
         }
 
         throw new InvalidArgumentException('Unsupported token type.');
-    }
-
-    private function addTokenTypeSupport(TokenTypeSupport $tokenType): void
-    {
-        $this->tokenTypes[] = $tokenType;
-    }
-
-    private function add(HeaderChecker $checker): void
-    {
-        $header = $checker->supportedHeader();
-        $this->checkers[$header] = $checker;
-    }
-
-    private function checkDuplicatedHeaderParameters(array $header1, array $header2): void
-    {
-        $inter = array_intersect_key($header1, $header2);
-        if (count($inter) !== 0) {
-            throw new InvalidArgumentException(sprintf(
-                'The header contains duplicated entries: %s.',
-                implode(', ', array_keys($inter))
-            ));
-        }
     }
 
     /**
@@ -143,17 +155,21 @@ class HeaderCheckerManager
         $this->checkCriticalHeader($protected, $header, $checkedHeaderParameters);
     }
 
+    /**
+     * @param string[] $checkedHeaderParameters
+     */
     private function checkCriticalHeader(array $protected, array $header, array $checkedHeaderParameters): void
     {
         if (array_key_exists('crit', $protected)) {
-            if (! is_array($protected['crit'])) {
+            $crit = $protected['crit'];
+            if (! is_array($crit) || $crit !== array_filter($crit, is_string(...))) {
                 throw new InvalidHeaderException(
                     'The header "crit" must be a list of header parameters.',
                     'crit',
                     $protected['crit']
                 );
             }
-            $diff = array_diff($protected['crit'], $checkedHeaderParameters);
+            $diff = array_diff($crit, $checkedHeaderParameters);
             if (count($diff) !== 0) {
                 throw new InvalidHeaderException(sprintf(
                     'One or more header parameters are marked as critical, but they are missing or have not been checked: %s.',

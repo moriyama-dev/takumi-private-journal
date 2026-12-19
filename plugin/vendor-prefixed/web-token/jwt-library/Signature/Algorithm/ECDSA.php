@@ -4,39 +4,44 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\LogicException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
 use TKJournal\Vendor\Jose\Component\Core\JWK;
 use TKJournal\Vendor\Jose\Component\Core\Util\ECKey;
 use TKJournal\Vendor\Jose\Component\Core\Util\ECSignature;
-use LogicException;
-use RuntimeException;
+use Override;
+use SensitiveParameter;
 use Throwable;
 use function defined;
 use function extension_loaded;
 use function in_array;
+use function sprintf;
 
-abstract class ECDSA implements SignatureAlgorithm
+abstract readonly class ECDSA implements SignatureAlgorithm
 {
     public function __construct()
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
         if (! defined('OPENSSL_KEYTYPE_EC')) {
             throw new LogicException('Elliptic Curve key type not supported by your environment.');
         }
     }
 
+    #[Override]
     public function allowedKeyTypes(): array
     {
         return ['EC'];
     }
 
+    #[Override]
     public function sign(JWK $key, string $input): string
     {
         $this->checkKey($key);
         if (! $key->has('d')) {
-            throw new InvalidArgumentException('The EC key is not private');
+            throw new InvalidKeyException('The EC key is not private');
         }
         $pem = ECKey::convertPrivateKeyToPEM($key);
         openssl_sign($input, $signature, $pem, $this->getHashAlgorithm());
@@ -44,7 +49,8 @@ abstract class ECDSA implements SignatureAlgorithm
         return ECSignature::fromAsn1($signature, $this->getSignaturePartLength());
     }
 
-    public function verify(JWK $key, string $input, string $signature): bool
+    #[Override]
+    public function verify(JWK $key, #[SensitiveParameter] string $input, string $signature): bool
     {
         $this->checkKey($key);
 
@@ -65,11 +71,11 @@ abstract class ECDSA implements SignatureAlgorithm
     private function checkKey(JWK $key): void
     {
         if (! in_array($key->get('kty'), $this->allowedKeyTypes(), true)) {
-            throw new InvalidArgumentException('Wrong key type.');
+            throw new InvalidKeyException('Wrong key type.');
         }
         foreach (['x', 'y', 'crv'] as $k) {
             if (! $key->has($k)) {
-                throw new InvalidArgumentException(sprintf('The key parameter "%s" is missing.', $k));
+                throw new InvalidKeyException(sprintf('The key parameter "%s" is missing.', $k));
             }
         }
     }

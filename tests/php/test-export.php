@@ -50,6 +50,34 @@ class Test_TKJournal_Export extends WP_UnitTestCase {
 		unlink( $zip );
 	}
 
+	public function test_cli_exports_stay_in_the_plugins_protected_uploads_folder() {
+		$uploads = wp_upload_dir( null, false );
+		$this->assertSame( trailingslashit( $uploads['basedir'] ) . 'takumi-private-journal', TKJournal_Photos::base_dir(), 'The folder is named after the plugin slug.' );
+
+		$dir = TKJournal_Export::exports_dir();
+		$this->assertIsString( $dir );
+		$this->assertSame( TKJournal_Photos::base_dir() . '/exports', $dir );
+		$this->assertFileExists( $dir . '/index.php' );
+		$this->assertStringContainsString( 'Require all denied', file_get_contents( TKJournal_Photos::base_dir() . '/.htaccess' ) );
+
+		$user = self::factory()->user->create();
+		TKJournal_Entries::save(
+			$user,
+			'2026-10-03',
+			array(
+				'base_version' => 0,
+				'content'      => '書き出し',
+			)
+		);
+		$file = $dir . '/test-' . wp_generate_password( 8, false ) . '.zip';
+		$this->assertSame( $file, TKJournal_Export::build_zip( $user, $file ) );
+		$zip = new ZipArchive();
+		$this->assertTrue( $zip->open( $file ) );
+		$this->assertNotFalse( $zip->getFromName( 'entries.json' ) );
+		$zip->close();
+		unlink( $file );
+	}
+
 	public function test_markdown_has_yaml_header() {
 		$md = TKJournal_Export::markdown(
 			array(

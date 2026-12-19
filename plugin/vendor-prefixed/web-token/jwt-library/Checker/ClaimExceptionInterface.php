@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Checker;
 
-use Throwable;
+use TKJournal\Vendor\Jose\Component\Core\Exception\JoseException;
 
 /**
- * Exceptions thrown by this component.
+ * Represents an interface for claim exceptions.
+ *
+ * This interface extends from the JoseException interface, allowing
+ * the claim exceptions to be caught with any other exception of this library.
  */
-interface ClaimExceptionInterface extends Throwable
+interface ClaimExceptionInterface extends JoseException
 {
 }

@@ -4,34 +4,40 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Signature\Serializer;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidSerializationException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\LogicException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
-use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
+use TKJournal\Vendor\Jose\Component\Core\Util\BoundedJsonDecoder;
 use TKJournal\Vendor\Jose\Component\Signature\JWS;
-use LogicException;
+use Override;
+use SensitiveParameter;
 use Throwable;
 use function count;
 use function is_array;
+use function preg_match;
+use function sprintf;
 
-final class CompactSerializer extends Serializer
+final readonly class CompactSerializer extends Serializer
 {
     public const NAME = 'jws_compact';
 
+    #[Override]
     public function displayName(): string
     {
         return 'JWS Compact';
     }
 
+    #[Override]
     public function name(): string
     {
         return self::NAME;
     }
 
+    #[Override]
     public function serialize(JWS $jws, ?int $signatureIndex = null): string
     {
-        if ($signatureIndex === null) {
-            $signatureIndex = 0;
-        }
+        $signatureIndex ??= 0;
         $signature = $jws->getSignature($signatureIndex);
         if (count($signature->getHeader()) !== 0) {
             throw new LogicException(
@@ -53,18 +59,29 @@ final class CompactSerializer extends Serializer
         );
     }
 
-    public function unserialize(string $input): JWS
+    /**
+     * The split is bounded to four segments: a valid compact JWS has exactly three, so a fourth one is enough to
+     * detect and reject any longer input. Without that bound, a delimiter-heavy string would be expanded into one
+     * array entry per delimiter before the segment count is checked, which costs about twenty-five times the size
+     * of the input in memory.
+     *
+     * A protected header that holds too many JSON values or is nested too deeply is rejected with the message of the
+     * JSON decoder, which names the bound; any other failure is an unsupported input.
+     */
+    #[Override]
+    public function unserialize(#[SensitiveParameter] string $input): JWS
     {
-        $parts = explode('.', $input);
+        $parts = explode('.', $input, 4);
         if (count($parts) !== 3) {
-            throw new InvalidArgumentException('Unsupported input');
+            throw new UnrecognizedSerializationException('Unsupported input');
         }
 
+        $decoder = new BoundedJsonDecoder();
         try {
             $encodedProtectedHeader = $parts[0];
-            $protectedHeader = JsonConverter::decode(Base64UrlSafe::decodeNoPadding($parts[0]));
+            $protectedHeader = $decoder->decode(Base64UrlSafe::decodeNoPadding($parts[0]));
             if (! is_array($protectedHeader)) {
-                throw new InvalidArgumentException('Bad protected header.');
+                throw new InvalidSerializationException('Bad protected header.');
             }
             $hasPayload = $parts[1] !== '';
             if (! $hasPayload) {
@@ -82,7 +99,16 @@ final class CompactSerializer extends Serializer
 
             return $jws->addSignature($signature, $protectedHeader, $encodedProtectedHeader);
         } catch (Throwable $throwable) {
-            throw new InvalidArgumentException('Unsupported input', $throwable->getCode(), $throwable);
+            if (preg_match('/^[A-Za-z0-9_-]*\z/', $parts[0]) !== 1) {
+                throw new UnrecognizedSerializationException('Unsupported input', $throwable->getCode(), $throwable);
+            }
+            throw new InvalidSerializationException(
+                $decoder->hasExceededMaxValues() || $decoder->hasExceededMaxDepth()
+                    ? $throwable->getMessage()
+                    : 'Unsupported input',
+                $throwable->getCode(),
+                $throwable
+            );
         }
     }
 }

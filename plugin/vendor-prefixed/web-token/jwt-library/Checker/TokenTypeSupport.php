@@ -6,6 +6,13 @@ namespace TKJournal\Vendor\Jose\Component\Checker;
 
 use TKJournal\Vendor\Jose\Component\Core\JWT;
 
+/**
+ * This interface is used to support token types.
+ *
+ * The token type is a way to define the format of the token.
+ * For example, the JWE token type is used to define the format of the token when it is encrypted.
+ * The JWS token type is used to define the format of the token when it is signed.
+ */
 interface TokenTypeSupport
 {
     /**
@@ -16,6 +23,11 @@ interface TokenTypeSupport
      *
      * @param array<string, mixed> $protectedHeader
      * @param array<string, mixed> $unprotectedHeader
+     *
+     * BC NOTE: in 5.0, this method will return a "TokenHeaders" object - the protected and the unprotected header of
+     * the token - and the two "array &$header" output parameters will be removed. The change cannot be made now
+     * without breaking every implementation of this interface. Implementations are encouraged to prepare for it: the
+     * object is already available as TKJournal\Vendor\Jose\Component\Checker\TokenHeaders.
      */
     public function retrieveTokenHeaders(
         JWT $jwt,

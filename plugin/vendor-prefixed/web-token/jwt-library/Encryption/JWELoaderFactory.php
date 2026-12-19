@@ -5,39 +5,58 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\Encryption;
 
 use TKJournal\Vendor\Jose\Component\Checker\HeaderCheckerManagerFactory;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Encryption\Serializer\JWESerializerManagerFactory;
+use function func_get_arg;
+use function func_num_args;
+use function tkjournal_vendor_trigger_deprecation as trigger_deprecation;
 
-class JWELoaderFactory
+readonly class JWELoaderFactory
 {
     public function __construct(
-        private readonly JWESerializerManagerFactory $jweSerializerManagerFactory,
-        private readonly JWEDecrypterFactory $jweDecrypterFactory,
-        private readonly ?HeaderCheckerManagerFactory $headerCheckerManagerFactory
+        private JWESerializerManagerFactory $jweSerializerManagerFactory,
+        private JWEDecrypterFactory $jweDecrypterFactory,
+        private ?HeaderCheckerManagerFactory $headerCheckerManagerFactory
     ) {
+        if ($headerCheckerManagerFactory === null) {
+            tkjournal_vendor_trigger_deprecation(
+                'web-token/jwt-library',
+                '4.3.0',
+                'Creating a "%s" without a header checker manager factory is deprecated and will not be possible in 5.0.0: the loaders it creates check no header parameter, not even those listed in "crit". Pass a "%s" that has the "%s" token type support.',
+                static::class,
+                HeaderCheckerManagerFactory::class,
+                JWETokenSupport::class
+            );
+        }
     }
 
     /**
-     * Creates a JWELoader using the given serializer aliases, encryption algorithm aliases, compression method aliases
-     * and header checker aliases.
+     * A fourth argument sets the maximum number of recipients of a token, passed to the loader. That argument is not
+     * part of the signature yet (it will be in 5.0.0) and is read with func_num_args()/func_get_arg(3), so that classes
+     * extending this one remain compatible.
      */
     public function create(
         array $serializers,
         array $encryptionAlgorithms,
-        null|array $contentEncryptionAlgorithms = null,
-        null|array $compressionMethods = null,
         array $headerCheckers = []
     ): JWELoader {
-        if ($contentEncryptionAlgorithms !== null) {
-            $encryptionAlgorithms = array_merge($encryptionAlgorithms, $contentEncryptionAlgorithms);
-        }
         $serializerManager = $this->jweSerializerManagerFactory->create($serializers);
-        $jweDecrypter = $this->jweDecrypterFactory->create($encryptionAlgorithms, null, $compressionMethods);
+        $jweDecrypter = $this->jweDecrypterFactory->create($encryptionAlgorithms);
         if ($this->headerCheckerManagerFactory !== null) {
             $headerCheckerManager = $this->headerCheckerManagerFactory->create($headerCheckers);
+        } elseif ($headerCheckers !== []) {
+            throw new InvalidArgumentException(
+                'Header checkers were requested, but no header checker manager factory is available.'
+            );
         } else {
             $headerCheckerManager = null;
         }
 
-        return new JWELoader($serializerManager, $jweDecrypter, $headerCheckerManager);
+        return new JWELoader(
+            $serializerManager,
+            $jweDecrypter,
+            $headerCheckerManager,
+            func_num_args() > 3 ? func_get_arg(3) : null
+        );
     }
 }

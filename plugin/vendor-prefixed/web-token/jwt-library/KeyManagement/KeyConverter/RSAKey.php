@@ -4,28 +4,38 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
 use TKJournal\Vendor\Jose\Component\Core\JWK;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use TKJournal\Vendor\Jose\Component\Core\Util\BigInteger;
-use RuntimeException;
 use function array_key_exists;
+use function assert;
 use function extension_loaded;
-use function in_array;
 use function is_array;
+use function is_string;
 
 /**
  * @internal
  */
 final class RSAKey
 {
+    /**
+     * @var array<array-key, string>
+     */
     private array $values = [];
 
+    /**
+     * @param array<array-key, string> $data
+     */
     private function __construct(array $data)
     {
         $this->loadJWK($data);
     }
 
+    /**
+     * @param array<array-key, mixed> $details
+     */
     public static function createFromKeyDetails(array $details): self
     {
         $values = [
@@ -42,9 +52,10 @@ final class RSAKey
             'qi' => 'iqmp',
         ];
         foreach ($details as $key => $value) {
-            if (in_array($key, $keys, true)) {
-                $value = Base64UrlSafe::encodeUnpadded($value);
-                $values[array_search($key, $keys, true)] = $value;
+            $name = array_search($key, $keys, true);
+            if ($name !== false) {
+                assert(is_string($value), 'Invalid key.');
+                $values[$name] = Base64UrlSafe::encodeUnpadded($value);
             }
         }
 
@@ -54,22 +65,26 @@ final class RSAKey
     public static function createFromPEM(string $pem): self
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
         $res = openssl_pkey_get_private($pem);
         if ($res === false) {
             $res = openssl_pkey_get_public($pem);
         }
         if ($res === false) {
-            throw new InvalidArgumentException('Unable to load the key.');
+            throw new InvalidKeyException('Unable to load the key.');
         }
 
         $details = openssl_pkey_get_details($res);
         if (! is_array($details) || ! isset($details['rsa'])) {
-            throw new InvalidArgumentException('Unable to load the key.');
+            throw new InvalidKeyException('Unable to load the key.');
+        }
+        $data = $details['rsa'];
+        if (! is_array($data)) {
+            throw new InvalidKeyException('Unable to load the key.');
         }
 
-        return self::createFromKeyDetails($details['rsa']);
+        return self::createFromKeyDetails($data);
     }
 
     public static function createFromJWK(JWK $jwk): self
@@ -95,6 +110,9 @@ final class RSAKey
         return new self($data);
     }
 
+    /**
+     * @return array<array-key, string>
+     */
     public function toArray(): array
     {
         return $this->values;
@@ -116,13 +134,16 @@ final class RSAKey
         }
     }
 
+    /**
+     * @param array<array-key, string> $jwk
+     */
     private function loadJWK(array $jwk): void
     {
         if (! array_key_exists('kty', $jwk)) {
-            throw new InvalidArgumentException('The key parameter "kty" is missing.');
+            throw new InvalidKeyException('The key parameter "kty" is missing.');
         }
         if ($jwk['kty'] !== 'RSA') {
-            throw new InvalidArgumentException('The JWK is not a RSA key.');
+            throw new InvalidKeyException('The JWK is not a RSA key.');
         }
 
         $this->values = $jwk;
@@ -217,9 +238,9 @@ final class RSAKey
                 }
             }
             if ($y === null) {
-                throw new InvalidArgumentException('Unable to find prime factors.');
+                throw new InvalidKeyException('Unable to find prime factors.');
             }
-            if ($found === true) {
+            if ($found) {
                 $p = $y->subtract($one)
                     ->gcd($n);
                 $q = $n->divide($p);
@@ -228,6 +249,6 @@ final class RSAKey
             }
         }
 
-        throw new InvalidArgumentException('Unable to find prime factors.');
+        throw new InvalidKeyException('Unable to find prime factors.');
     }
 }

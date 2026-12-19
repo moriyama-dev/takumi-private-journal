@@ -61,16 +61,41 @@ class TKJournal_Export {
 	}
 
 	/**
-	 * Builds the export ZIP in a temporary file.
+	 * Folder for exports written by WP-CLI: inside the plugin's protected
+	 * uploads folder, so the web server refuses to serve them.
 	 *
-	 * @param int $user_id User ID.
+	 * @return string|WP_Error
+	 */
+	public static function exports_dir() {
+		$ready = TKJournal_Photos::ensure_base_dir();
+		if ( is_wp_error( $ready ) ) {
+			return $ready;
+		}
+		$dir = TKJournal_Photos::base_dir() . '/exports';
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return new WP_Error( 'tkjournal_export_dir', __( 'The export folder could not be created.', 'takumi-private-journal' ) );
+		}
+		$index = $dir . '/index.php';
+		if ( ! file_exists( $index ) && false === file_put_contents( $index, "<?php\n// Silence is golden.\n" ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Small fixed file inside the plugin's uploads folder.
+			return new WP_Error( 'tkjournal_export_dir', __( 'The export folder could not be protected.', 'takumi-private-journal' ) );
+		}
+		return $dir;
+	}
+
+	/**
+	 * Builds the export ZIP.
+	 *
+	 * @param int    $user_id User ID.
+	 * @param string $path    Where to write it. Empty for a temporary file.
 	 * @return string|WP_Error Path of the ZIP. The caller deletes it.
 	 */
-	public static function build_zip( $user_id ) {
+	public static function build_zip( $user_id, $path = '' ) {
 		if ( ! class_exists( 'ZipArchive' ) ) {
 			return new WP_Error( 'tkjournal_export_zip', __( 'Exporting needs the PHP Zip extension.', 'takumi-private-journal' ), array( 'status' => 501 ) );
 		}
-		$path = self::temp_file( 'tkjournal-export.zip' );
+		if ( '' === $path ) {
+			$path = self::temp_file( 'tkjournal-export.zip' );
+		}
 		$zip  = new ZipArchive();
 		if ( true !== $zip->open( $path, ZipArchive::CREATE | ZipArchive::OVERWRITE ) ) {
 			return new WP_Error( 'tkjournal_export_zip', __( 'The export file could not be created.', 'takumi-private-journal' ), array( 'status' => 500 ) );

@@ -32,7 +32,7 @@ Found a bug or have an idea? Open an issue on [GitHub Issues](https://github.com
 
 ## Requirements
 
-- WordPress 6.6 or later, PHP 8.1 or later
+- WordPress 6.6 or later, PHP 8.2 or later
 - HTTPS (needed for the service worker, notifications and location)
 - PHP extensions: `openssl`, `gmp` or `bcmath` (notifications), `zip` (export and import), `imagick` (HEIC photos; JPEG, PNG and WebP work without it)
 - A server cron job that runs `wp takumi-journal send-reminders` every five minutes (reminders)
@@ -99,7 +99,7 @@ The end-to-end tests run against the development site with the theme `takumi-pri
 ```bash
 wp takumi-journal seed --days=3000         # write test entries for the user tkjournal-seed
 wp takumi-journal seed --clean             # delete that user and its entries
-wp takumi-journal export --user=<login> --file=journal.zip
+wp takumi-journal export --user=<login>   # ZIP in wp-content/uploads/takumi-private-journal/exports/; copy it off, then delete it
 wp takumi-journal import journal.zip --user=<login>
 wp takumi-journal send-reminders           # notify users who have not written by their reminder time
 ```

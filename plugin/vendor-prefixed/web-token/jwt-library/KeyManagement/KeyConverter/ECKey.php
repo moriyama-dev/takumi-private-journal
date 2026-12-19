@@ -4,7 +4,8 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\KeyManagement\KeyConverter;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
 use TKJournal\Vendor\SpomkyLabs\Pki\CryptoEncoding\PEM;
 use TKJournal\Vendor\SpomkyLabs\Pki\CryptoTypes\Asymmetric\EC\ECPrivateKey;
@@ -18,7 +19,7 @@ use function is_string;
  */
 final class ECKey
 {
-    private array $values = [];
+    private array $values;
 
     private function __construct(array $data)
     {
@@ -75,7 +76,7 @@ final class ECKey
             ];
         } catch (Throwable) {
         }
-        throw new InvalidArgumentException('Unable to load the key.');
+        throw new InvalidKeyException('Unable to load the key.');
     }
 
     private static function getCurve(string $oid): string
@@ -83,7 +84,7 @@ final class ECKey
         $curves = self::getSupportedCurves();
         $curve = array_search($oid, $curves, true);
         if (! is_string($curve)) {
-            throw new InvalidArgumentException('Unsupported OID.');
+            throw new InvalidKeyException('Unsupported OID.');
         }
 
         return $curve;
@@ -95,6 +96,9 @@ final class ECKey
             'P-256' => '1.2.840.10045.3.1.7',
             'P-384' => '1.3.132.0.34',
             'P-521' => '1.3.132.0.35',
+            'BP-256' => '1.3.36.3.3.2.8.1.1.7',
+            'BP-384' => '1.3.36.3.3.2.8.1.1.11',
+            'BP-512' => '1.3.36.3.3.2.8.1.1.13',
         ];
     }
 
@@ -113,7 +117,7 @@ final class ECKey
         }
 
         if ($jwk['kty'] !== 'EC') {
-            throw new InvalidArgumentException('JWK is not an Elliptic Curve key.');
+            throw new InvalidKeyException('JWK is not an Elliptic Curve key.');
         }
         $this->values = $jwk;
     }

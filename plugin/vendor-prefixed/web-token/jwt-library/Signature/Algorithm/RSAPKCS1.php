@@ -4,28 +4,34 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\MissingDependencyException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\RuntimeException;
 use TKJournal\Vendor\Jose\Component\Core\JWK;
 use TKJournal\Vendor\Jose\Component\Core\Util\RSAKey;
-use RuntimeException;
+use Override;
+use SensitiveParameter;
 use function extension_loaded;
 use function in_array;
+use function sprintf;
 
-abstract class RSAPKCS1 implements SignatureAlgorithm
+abstract readonly class RSAPKCS1 implements SignatureAlgorithm
 {
     public function __construct()
     {
         if (! extension_loaded('openssl')) {
-            throw new RuntimeException('Please install the OpenSSL extension');
+            throw new MissingDependencyException('Please install the OpenSSL extension');
         }
     }
 
+    #[Override]
     public function allowedKeyTypes(): array
     {
         return ['RSA'];
     }
 
-    public function verify(JWK $key, string $input, string $signature): bool
+    #[Override]
+    public function verify(JWK $key, #[SensitiveParameter] string $input, string $signature): bool
     {
         $this->checkKey($key);
         $pub = RSAKey::createFromJWK($key->toPublic());
@@ -33,17 +39,18 @@ abstract class RSAPKCS1 implements SignatureAlgorithm
         return openssl_verify($input, $signature, $pub->toPEM(), $this->getAlgorithm()) === 1;
     }
 
+    #[Override]
     public function sign(JWK $key, string $input): string
     {
         $this->checkKey($key);
         if (! $key->has('d')) {
-            throw new InvalidArgumentException('The key is not a private key.');
+            throw new InvalidKeyException('The key is not a private key.');
         }
 
         $priv = RSAKey::createFromJWK($key);
 
         $result = openssl_sign($input, $signature, $priv->toPEM(), $this->getAlgorithm());
-        if ($result !== true) {
+        if (! $result) {
             throw new RuntimeException('Unable to sign');
         }
 
@@ -55,11 +62,11 @@ abstract class RSAPKCS1 implements SignatureAlgorithm
     private function checkKey(JWK $key): void
     {
         if (! in_array($key->get('kty'), $this->allowedKeyTypes(), true)) {
-            throw new InvalidArgumentException('Wrong key type.');
+            throw new InvalidKeyException('Wrong key type.');
         }
         foreach (['n', 'e'] as $k) {
             if (! $key->has($k)) {
-                throw new InvalidArgumentException(sprintf('The key parameter "%s" is missing.', $k));
+                throw new InvalidKeyException(sprintf('The key parameter "%s" is missing.', $k));
             }
         }
     }

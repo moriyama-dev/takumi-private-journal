@@ -5,12 +5,13 @@ declare(strict_types=1);
 namespace TKJournal\Vendor\Jose\Component\Core\Util\Ecc;
 
 use TKJournal\Vendor\Brick\Math\BigInteger;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\Util\BigInteger as CoreBigInteger;
 
 /**
  * @internal
  */
-final class Math
+final readonly class Math
 {
     public static function equals(BigInteger $first, BigInteger $other): bool
     {
@@ -32,8 +33,16 @@ final class Math
         return CoreBigInteger::createFromBigInteger($a)->modInverse(CoreBigInteger::createFromBigInteger($m))->get();
     }
 
+    /**
+     * @param int<2, 36> $from
+     * @param int<2, 36> $to
+     */
     public static function baseConvert(string $number, int $from, int $to): string
     {
+        if ($number === '') {
+            throw new InvalidArgumentException('The number cannot be empty.');
+        }
+
         return BigInteger::fromBase($number, $from)->toBase($to);
     }
 }

@@ -4,26 +4,23 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Console;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
 use TKJournal\Vendor\Jose\Component\Core\JWK;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer\KeyAnalyzerManager;
-use TKJournal\Vendor\Symfony\Component\Console\Attribute\AsCommand;
-use TKJournal\Vendor\Symfony\Component\Console\Command\Command;
-use TKJournal\Vendor\Symfony\Component\Console\Formatter\OutputFormatterStyle;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputArgument;
-use TKJournal\Vendor\Symfony\Component\Console\Input\InputInterface;
-use TKJournal\Vendor\Symfony\Component\Console\Output\OutputInterface;
+use Override;
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Formatter\OutputFormatterStyle;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
 use function is_array;
 use function is_string;
 
-#[AsCommand(name: 'key:analyze', description: 'JWK quality analyzer.',)]
+#[AsCommand(name: 'key:analyze', description: 'JWK quality analyzer.')]
 final class KeyAnalyzerCommand extends Command
 {
-    protected static $defaultName = 'key:analyze';
-
-    protected static $defaultDescription = 'JWK quality analyzer.';
-
     public function __construct(
         private readonly KeyAnalyzerManager $analyzerManager,
         ?string $name = null
@@ -31,13 +28,16 @@ final class KeyAnalyzerCommand extends Command
         parent::__construct($name);
     }
 
+    #[Override]
     protected function configure(): void
     {
         parent::configure();
-        $this->setHelp('This command will analyze a JWK object and find security issues.')
+        $this
+            ->setHelp('This command will analyze a JWK object and find security issues.')
             ->addArgument('jwk', InputArgument::REQUIRED, 'The JWK object');
     }
 
+    #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $output->getFormatter()
@@ -68,11 +68,11 @@ final class KeyAnalyzerCommand extends Command
     {
         $jwk = $input->getArgument('jwk');
         if (! is_string($jwk)) {
-            throw new InvalidArgumentException('Invalid JWK');
+            throw new InvalidKeyException('Invalid JWK');
         }
-        $json = JsonConverter::decode($jwk);
+        $json = JsonConverter::decode($jwk, true);
         if (! is_array($json)) {
-            throw new InvalidArgumentException('Invalid JWK.');
+            throw new InvalidKeyException('Invalid JWK.');
         }
 
         return new JWK($json);

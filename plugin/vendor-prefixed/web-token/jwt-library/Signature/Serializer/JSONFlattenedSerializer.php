@@ -4,37 +4,42 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Signature\Serializer;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidSerializationException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\UnrecognizedSerializationException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use TKJournal\Vendor\Jose\Component\Core\Util\BoundedJsonDecoder;
 use TKJournal\Vendor\Jose\Component\Core\Util\JsonConverter;
 use TKJournal\Vendor\Jose\Component\Signature\JWS;
+use Override;
+use SensitiveParameter;
 use function count;
 use function is_array;
 
-final class JSONFlattenedSerializer extends Serializer
+final readonly class JSONFlattenedSerializer extends Serializer
 {
     public const NAME = 'jws_json_flattened';
 
+    #[Override]
     public function displayName(): string
     {
         return 'JWS JSON Flattened';
     }
 
+    #[Override]
     public function name(): string
     {
         return self::NAME;
     }
 
+    #[Override]
     public function serialize(JWS $jws, ?int $signatureIndex = null): string
     {
-        if ($signatureIndex === null) {
-            $signatureIndex = 0;
-        }
+        $signatureIndex ??= 0;
         $signature = $jws->getSignature($signatureIndex);
 
         $data = [];
         $encodedPayload = $jws->getEncodedPayload();
-        if ($encodedPayload !== null && $encodedPayload !== '') {
+        if ($encodedPayload !== null) {
             $data['payload'] = $encodedPayload;
         }
         $encodedProtectedHeader = $signature->getEncodedProtectedHeader();
@@ -50,22 +55,21 @@ final class JSONFlattenedSerializer extends Serializer
         return JsonConverter::encode($data);
     }
 
-    public function unserialize(string $input): JWS
+    #[Override]
+    public function unserialize(#[SensitiveParameter] string $input): JWS
     {
-        $data = JsonConverter::decode($input);
-        if (! is_array($data)) {
-            throw new InvalidArgumentException('Unsupported input.');
-        }
-        if (! isset($data['signature'])) {
-            throw new InvalidArgumentException('Unsupported input.');
+        $json = new BoundedJsonDecoder();
+        $data = $json->decodeSerialization($input);
+        if (! is_array($data) || ! isset($data['signature'])) {
+            throw new UnrecognizedSerializationException('Unsupported input.');
         }
         $signature = Base64UrlSafe::decodeNoPadding($data['signature']);
 
         if (isset($data['protected'])) {
             $encodedProtectedHeader = $data['protected'];
-            $protectedHeader = JsonConverter::decode(Base64UrlSafe::decodeNoPadding($data['protected']));
+            $protectedHeader = $json->decode(Base64UrlSafe::decodeNoPadding($data['protected']));
             if (! is_array($protectedHeader)) {
-                throw new InvalidArgumentException('Bad protected header.');
+                throw new InvalidSerializationException('Bad protected header.');
             }
         } else {
             $encodedProtectedHeader = null;
@@ -73,7 +77,7 @@ final class JSONFlattenedSerializer extends Serializer
         }
         if (isset($data['header'])) {
             if (! is_array($data['header'])) {
-                throw new InvalidArgumentException('Bad header.');
+                throw new InvalidSerializationException('Bad header.');
             }
             $header = $data['header'];
         } else {

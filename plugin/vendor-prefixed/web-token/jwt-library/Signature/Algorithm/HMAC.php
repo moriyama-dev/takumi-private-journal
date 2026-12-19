@@ -4,25 +4,30 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Signature\Algorithm;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidKeyException;
 use TKJournal\Vendor\Jose\Component\Core\JWK;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use Override;
+use SensitiveParameter;
 use function in_array;
 use function is_string;
 
-abstract class HMAC implements MacAlgorithm
+abstract readonly class HMAC implements MacAlgorithm
 {
+    #[Override]
     public function allowedKeyTypes(): array
     {
         return ['oct'];
     }
 
-    public function verify(JWK $key, string $input, string $signature): bool
+    #[Override]
+    public function verify(JWK $key, #[SensitiveParameter] string $input, string $signature): bool
     {
         return hash_equals($this->hash($key, $input), $signature);
     }
 
-    public function hash(JWK $key, string $input): string
+    #[Override]
+    public function hash(JWK $key, #[SensitiveParameter] string $input): string
     {
         $k = $this->getKey($key);
 
@@ -32,14 +37,14 @@ abstract class HMAC implements MacAlgorithm
     protected function getKey(JWK $key): string
     {
         if (! in_array($key->get('kty'), $this->allowedKeyTypes(), true)) {
-            throw new InvalidArgumentException('Wrong key type.');
+            throw new InvalidKeyException('Wrong key type.');
         }
         if (! $key->has('k')) {
-            throw new InvalidArgumentException('The key parameter "k" is missing.');
+            throw new InvalidKeyException('The key parameter "k" is missing.');
         }
         $k = $key->get('k');
         if (! is_string($k)) {
-            throw new InvalidArgumentException('The key parameter "k" is invalid.');
+            throw new InvalidKeyException('The key parameter "k" is invalid.');
         }
 
         return Base64UrlSafe::decodeNoPadding($k);

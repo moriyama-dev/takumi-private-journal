@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace TKJournal\Vendor\Jose\Component\Encryption\Algorithm\KeyEncryption\Util;
 
-use InvalidArgumentException;
+use TKJournal\Vendor\Jose\Component\Core\Exception\InvalidArgumentException;
 use TKJournal\Vendor\Jose\Component\Core\Util\Base64UrlSafe;
+use SensitiveParameter;
+use function intdiv;
+use function strlen;
 use const STR_PAD_LEFT;
 
 /**
@@ -13,10 +16,15 @@ use const STR_PAD_LEFT;
  *
  * @see https://tools.ietf.org/html/rfc7518#section-4.6.2
  */
-final class ConcatKDF
+final readonly class ConcatKDF
 {
     /**
      * Key Derivation Function.
+     *
+     * Each round hashes, with SHA-256, the round number (a 32-bit big-endian counter starting at 1), the shared secret
+     * and the OtherInfo value: the length-prefixed algorithm name, PartyUInfo and PartyVInfo, then the key size in
+     * bits as SuppPubInfo and an empty SuppPrivInfo. As many rounds as the requested key size needs are concatenated,
+     * and the result is truncated to that size.
      *
      * @param string $Z Shared secret
      * @param string $algorithm Encryption algorithm
@@ -25,6 +33,7 @@ final class ConcatKDF
      * @param string $apv Agreement PartyVInfo (information about the recipient)
      */
     public static function generate(
+        #[SensitiveParameter]
         string $Z,
         string $algorithm,
         int $encryption_key_size,
@@ -33,20 +42,21 @@ final class ConcatKDF
     ): string {
         $apu = ! self::isEmpty($apu) ? Base64UrlSafe::decodeNoPadding($apu) : '';
         $apv = ! self::isEmpty($apv) ? Base64UrlSafe::decodeNoPadding($apv) : '';
-        $encryption_segments = [
-            self::toInt32Bits(1),                                  // Round number 1
-            $Z,                                                          // Z (shared secret)
-            self::toInt32Bits(mb_strlen($algorithm, '8bit')) . $algorithm, // Size of algorithm's name and algorithm
-            self::toInt32Bits(mb_strlen($apu, '8bit')) . $apu,             // PartyUInfo
-            self::toInt32Bits(mb_strlen($apv, '8bit')) . $apv,             // PartyVInfo
-            self::toInt32Bits($encryption_key_size),                     // SuppPubInfo (the encryption key size)
-            '',                                                          // SuppPrivInfo
-        ];
+        $other_info = implode('', [
+            self::toInt32Bits(strlen($algorithm)) . $algorithm,
+            self::toInt32Bits(strlen($apu)) . $apu,
+            self::toInt32Bits(strlen($apv)) . $apv,
+            self::toInt32Bits($encryption_key_size),
+            '',
+        ]);
 
-        $input = implode('', $encryption_segments);
-        $hash = hash('sha256', $input, true);
+        $key_length = intdiv($encryption_key_size, 8);
+        $derived_key = '';
+        for ($round = 1; strlen($derived_key) < $key_length; ++$round) {
+            $derived_key .= hash('sha256', self::toInt32Bits($round) . $Z . $other_info, true);
+        }
 
-        return mb_substr($hash, 0, $encryption_key_size / 8, '8bit');
+        return substr($derived_key, 0, $key_length);
     }
 
     /**

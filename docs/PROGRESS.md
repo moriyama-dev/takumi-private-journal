@@ -121,7 +121,7 @@ All times are America/Toronto.
 - Search: every term must match (space or full-width space separates terms), results highlighted from server-side segments, 300 ms debounce, query kept in the URL, Ctrl/Cmd+K from anywhere. On MySQL 8 the comparison uses `utf8mb4_0900_as_ci`: hiragana finds katakana and case is ignored, but は and ば stay different. Elsewhere the column collation is used.
 - On this day: a card on today's page (loaded after the editor is ready) and a full page.
 - Tags: editor with suggestions from the writer's own tags (`GET tags`).
-- Photos: resized to 2560 px and re-encoded in the browser; on the server re-encoded again with Imagick (orientation applied, metadata stripped, sizes 2560/1200/400) or GD as a fallback. Stored in `uploads/tkjournal-private/{user}/{YYYY}/{MM}/` under unguessable names, with `.htaccess` (`Require all denied` and `Deny from all`) and `index.php`. Served by `?tkjournal_photo=<id>&size=` after a login and ownership check (`Cache-Control: private, max-age=31536000, immutable`). Not a REST route: an `<img>` request carries the cookie but no REST nonce. Hidden from the media library. Deleting an entry deletes its photos.
+- Photos: resized to 2560 px and re-encoded in the browser; on the server re-encoded again with Imagick (orientation applied, metadata stripped, sizes 2560/1200/400) or GD as a fallback. Stored in `uploads/tkjournal-private/{user}/{YYYY}/{MM}/` (since 2026-12-19 `uploads/takumi-private-journal/`) under unguessable names, with `.htaccess` (`Require all denied` and `Deny from all`) and `index.php`. Served by `?tkjournal_photo=<id>&size=` after a login and ownership check (`Cache-Control: private, max-age=31536000, immutable`). Not a REST route: an `<img>` request carries the cookie but no REST nonce. Hidden from the media library. Deleting an entry deletes its photos.
 - REST: `entries` (list), `calendar`, `year`, `on-this-day`, `search`, `tags`, `entries/{date}/photos` (POST), `photos/{id}` (DELETE).
 
 ### Measurements (2,536 entries over 3,000 days, HTTP on the VM)
@@ -269,3 +269,23 @@ First load: JS 19.7 KB + CSS 3.4 KB gzip.
 
 - On a phone over HTTPS: the permission prompt and the place on today's page (added to the device checks in `docs/DEPLOY.md`).
 
+
+## WordPress.org review: files and write locations (2026-12-19)
+
+### Done
+
+- Bundled libraries: web-token/jwt-library 3.x required symfony/console, which brought shell completion scripts and a Windows executable into `vendor-prefixed/`. The libraries are now updated to versions without published security advisories (`composer audit`: none), with web-token/jwt-library 4.3.1, which no longer needs symfony/console or symfony/http-client. That version needs PHP 8.2, so the plugin and the theme now require PHP 8.2 (PHP 8.1 stopped receiving security fixes at the end of 2025). The plugin ZIP went from 1202 files (1.9 MB) to 872 files (1.3 MB) and holds only PHP, JavaScript, CSS, JSON, Markdown, text, the POT file, PNG icons, the TypeScript source and licence files.
+- `bin/prefix-vendor.sh` runs Composer and Strauss inside the WP-CLI container (Composer is checked against its published SHA-256); `--update` updates the libraries first. Strauss needs `memory_limit` above 128 MB.
+- Photos moved from `uploads/tkjournal-private/` to `uploads/takumi-private-journal/`, named after the plugin slug.
+- `wp takumi-journal export` no longer takes `--file` and no longer writes to the current directory. It writes `uploads/takumi-private-journal/exports/tkjournal-<user id>-<date>-<16 random characters>.zip`, inside the protected folder (`.htaccess` deny, `index.php`), building the ZIP in place.
+- `export` and `import` declared their own `--user`, which WP-CLI's global `--user` swallowed, so both failed with "User not found". They now use the user chosen by the global `--user` (ID, login or email). The command lines in the README stay the same.
+- `bin/build.sh` skips files that are deleted but not yet committed.
+
+### Checks
+
+- PHPUnit: 83 pass (new: the exports folder and the folder name).
+- The VAPID token made by the new jwt-library verifies against the public key (ES256), and the push test still delivers encrypted messages to a local endpoint.
+- On the development site: the export ZIP, the exports folder and the photo folder all return 403 over HTTP.
+- Plugin Check: no errors. debug.log empty.
+- Playwright: 101 pass, 3 skipped by design.
+- The distribution ZIP itself, installed on the development site with `WP_DEBUG` on: Plugin Check has no errors; `export`, and `import` into another user, work; debug.log stays empty. `bin/dev-site.sh wp` now runs WP-CLI with `WP_DEBUG` on as well (before, only web requests had it).

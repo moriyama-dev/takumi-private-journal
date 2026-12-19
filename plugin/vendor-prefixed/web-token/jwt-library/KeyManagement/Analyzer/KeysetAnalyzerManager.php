@@ -6,7 +6,7 @@ namespace TKJournal\Vendor\Jose\Component\KeyManagement\Analyzer;
 
 use TKJournal\Vendor\Jose\Component\Core\JWKSet;
 
-class KeysetAnalyzerManager
+final class KeysetAnalyzerManager
 {
     /**
      * @var KeysetAnalyzer[]

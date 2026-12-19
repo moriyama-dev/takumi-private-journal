@@ -32,7 +32,7 @@ WordPress に、日記を書くためだけのアプリを足すプラグイン�
 
 ## 動作環境
 
-- WordPress 6.6 以上、PHP 8.1 以上
+- WordPress 6.6 以上、PHP 8.2 以上
 - HTTPS（Service Worker、通知、現在地の取得に必要）
 - PHP 拡張：`openssl`、`gmp` または `bcmath`（通知）、`zip`（書き出し・取り込み）、`imagick`（HEIC の写真。無くても JPEG / PNG / WebP は扱える）
 - サーバーの cron から5分ごとに `wp takumi-journal send-reminders` を実行（リマインダー）
@@ -99,7 +99,7 @@ E2E は、テーマ `takumi-private-journal-theme` が有効な開発用サイ�
 ```bash
 wp takumi-journal seed --days=3000         # テスト用ユーザー tkjournal-seed に日記を生成
 wp takumi-journal seed --clean             # そのユーザーと日記を削除
-wp takumi-journal export --user=<ログイン名> --file=journal.zip
+wp takumi-journal export --user=<ログイン名>   # wp-content/uploads/takumi-private-journal/exports/ に ZIP を作る。別の場所へ写したら消す
 wp takumi-journal import journal.zip --user=<ログイン名>
 wp takumi-journal send-reminders           # 時刻を過ぎた未記入のユーザーに通知
 ```
