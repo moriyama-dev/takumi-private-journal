@@ -86,6 +86,14 @@ No. Each user has their own journal, and entries are private posts that only the
 
 Yes. Download the ZIP from the settings screen (or run `wp takumi-journal export`) and import it on the other site.
 
+== Screenshots ==
+
+1. Today's page: mood, the day's weather and tags around plain text that saves as you type.
+2. The calendar, with the month's totals and the whole year below.
+3. The timeline. Filter by tag, mood or photos.
+4. Today's page on a phone.
+5. Settings: reminder, text size, typeface, colours and weather.
+
 == Credits ==
 
 The app bundles Preact (MIT, https://github.com/preactjs/preact), @preact/signals (MIT, https://github.com/preactjs/signals), marked (MIT, https://github.com/markedjs/marked) and DOMPurify (Apache-2.0 or MPL-2.0, https://github.com/cure53/DOMPurify). The icons were made for this plugin and are released under the GPL v2 or later.
