@@ -289,3 +289,16 @@ First load: JS 19.7 KB + CSS 3.4 KB gzip.
 - Plugin Check: no errors. debug.log empty.
 - Playwright: 101 pass, 3 skipped by design.
 - The distribution ZIP itself, installed on the development site with `WP_DEBUG` on: Plugin Check has no errors; `export`, and `import` into another user, work; debug.log stays empty. `bin/dev-site.sh wp` now runs WP-CLI with `WP_DEBUG` on as well (before, only web requests had it).
+
+
+## 0.1.1: dates with a year in English (2026-12-23)
+
+### Done
+
+- Search results, and timeline entries from another year, showed the year and the day as two separate pieces placed side by side. Japanese reads fine that way ("2025年11月18日(火)"), but English came out as "2025Tue, November 18". Both now format the whole date in one call (`dayLabelWithYear`), so each language puts the year where it belongs: "Tue, November 18, 2025". Japanese is unchanged.
+- The plugin is 0.1.1. The theme has no changes and stays 0.1.0.
+
+### Checks
+
+- New Playwright test: a date from another year, in search results and on the timeline, in Japanese and in English. It fails on the 0.1.0 code and passes now.
+- PHPUnit: 83 pass. Playwright: 103 pass, 3 skipped by design. Plugin Check: no errors.

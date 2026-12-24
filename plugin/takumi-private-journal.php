@@ -3,7 +3,7 @@
  * Plugin Name:       Takumi Private Journal
  * Plugin URI:        https://github.com/moriyama-dev/takumi-private-journal
  * Description:       A private daily journal: open the app at /journal/ and start writing. One page per day, autosave, offline writing, photos, search and a daily reminder.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.6
  * Requires PHP:      8.2
  * Author:            Yoshiro Moriyama (Takumi Web Services)
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TKJOURNAL_VERSION', '0.1.0' );
+define( 'TKJOURNAL_VERSION', '0.1.1' );
 define( 'TKJOURNAL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TKJOURNAL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'TKJOURNAL_PLUGIN_FILE', __FILE__ );

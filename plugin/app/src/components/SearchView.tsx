@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { api } from '../api';
-import { dayLabel, yearOnly } from '../date';
+import { dayLabelWithYear } from '../date';
 import { dayHref } from '../router';
 import type { SearchItem } from '../types';
 import { MoodDot } from './EntryCard';
@@ -83,8 +83,7 @@ export function SearchView() {
 						<a href={ dayHref( item.date ) } data-nav class="result">
 							<span class="card-date">
 								<MoodDot mood={ item.mood } />
-								{ yearOnly( item.date ) } 
-								{ dayLabel( item.date ) }
+								{ dayLabelWithYear( item.date ) }
 							</span>
 							<span class="result-text">
 								{ item.segments.map( ( [ text, hit ], i ) => ( hit ? <mark key={ i }>{ text }</mark> : text ) ) }

@@ -4,7 +4,7 @@ Tags: journal, diary, private, writing, pwa
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -99,6 +99,9 @@ Yes. Download the ZIP from the settings screen (or run `wp takumi-journal export
 The app bundles Preact (MIT, https://github.com/preactjs/preact), @preact/signals (MIT, https://github.com/preactjs/signals), marked (MIT, https://github.com/markedjs/marked) and DOMPurify (Apache-2.0 or MPL-2.0, https://github.com/cure53/DOMPurify). The icons were made for this plugin and are released under the GPL v2 or later.
 
 == Changelog ==
+
+= 0.1.1 =
+* Fixed: in English, search results and timeline entries from another year ran the year into the date ("2025Wed, October 14"). They now read "Wed, October 14, 2025".
 
 = 0.1.0 =
 * First version.

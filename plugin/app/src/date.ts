@@ -67,6 +67,15 @@ export function dayLabel( date: string ): string {
 	return format( date, { month: 'long', day: 'numeric', weekday: 'short' } );
 }
 
+/**
+ * The day with its year, e.g. "Wed, October 14, 2025". One format call, so
+ * each language puts the year where it belongs: gluing a separate year in
+ * front reads "2025Wed, October 14" in English.
+ */
+export function dayLabelWithYear( date: string ): string {
+	return format( date, { year: 'numeric', month: 'long', day: 'numeric', weekday: 'short' } );
+}
+
 /** e.g. "October 14". */
 export function monthDayLabel( date: string ): string {
 	return format( date, { month: 'long', day: 'numeric' } );

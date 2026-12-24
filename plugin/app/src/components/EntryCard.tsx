@@ -1,4 +1,4 @@
-import { dayLabel, yearLabel } from '../date';
+import { dayLabel, dayLabelWithYear, yearLabel } from '../date';
 import { dayHref } from '../router';
 import { today } from '../store';
 import type { Card } from '../types';
@@ -12,12 +12,7 @@ export function EntryCard( { card, heading }: { card: Card; heading?: string } )
 		<a class="card" href={ dayHref( card.date ) } data-nav>
 			<span class="card-date">
 				<MoodDot mood={ card.mood } />
-				{ heading ?? (
-					<>
-						{ yearLabel( card.date, today.value ) }
-						{ dayLabel( card.date ) }
-					</>
-				) }
+				{ heading ?? ( yearLabel( card.date, today.value ) ? dayLabelWithYear( card.date ) : dayLabel( card.date ) ) }
 			</span>
 			{ card.excerpt && <span class="card-text">{ card.excerpt }</span> }
 			{ card.photos.length > 0 && (

@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { expect, test } from '@playwright/test';
-import { clearEntries, resetSettings, serverEntry, shift, today, writeOnServer } from './entries';
+import { clearEntries, resetSettings, serverEntry, shift, today, userId, writeOnServer } from './entries';
 import { php } from './wp';
 
 const BASE = process.env.TKJOURNAL_BASE_URL ?? 'http://localhost';
@@ -74,6 +74,31 @@ test( 'search highlights matches and finds katakana from hiragana', async ( { pa
 	await expect( page.locator( '.result' ) ).toHaveCount( 1 );
 	await expect( page.locator( '.result mark' ) ).toHaveText( [ 'カフェ', '本' ] );
 	await expect( page ).toHaveURL( /q=/ );
+} );
+
+test( 'a date from another year reads naturally in English and in Japanese', async ( { page } ) => {
+	// More than a year back, so the year is always shown.
+	const day = shift( today(), -400 );
+	const [ y, m, d ] = day.split( '-' ).map( Number );
+	writeOnServer( day, 'A walk by the river. 川沿いを歩いた。' );
+
+	const japanese = new RegExp( `^${ y }年${ m }月${ d }日\\(.\\)$` );
+	await page.goto( '/search/?q=川沿い' );
+	await expect( page.locator( '.result .card-date' ) ).toHaveText( japanese );
+	await page.goto( '/timeline/' );
+	await expect( page.locator( '.card .card-date' ) ).toHaveText( japanese );
+
+	php( `update_user_meta( ${ userId() }, 'locale', 'en_US' ); echo '1';` );
+	try {
+		const english = new RegExp( `^[A-Z][a-z]{2}, [A-Z][a-z]+ ${ d }, ${ y }$` );
+		await page.goto( '/search/?q=river' );
+		await expect( page.locator( '.result .card-date' ) ).toHaveText( english );
+		await page.goto( '/timeline/' );
+		await expect( page.locator( '.card .card-date' ) ).toHaveText( english );
+	} finally {
+		// The rest of the suite reads the Japanese interface.
+		php( `update_user_meta( ${ userId() }, 'locale', 'ja' ); echo '1';` );
+	}
 } );
 
 test( 'on this day card links to last year', async ( { page } ) => {
