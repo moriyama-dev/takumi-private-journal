@@ -75,7 +75,7 @@ test( 'export downloads every entry as JSON, Markdown and photos', async ( { pag
 
 	await page.goto( '/settings/' );
 	const download = page.waitForEvent( 'download' );
-	await page.getByRole( 'button', { name: 'すべて書き出す（ZIP）' } ).click();
+	await page.getByRole( 'button', { name: 'すべて書き出す (ZIP)' } ).click();
 	const file = join( mkdtempSync( join( tmpdir(), 'tkjournal-export-' ) ), 'export.zip' );
 	await ( await download ).saveAs( file );
 

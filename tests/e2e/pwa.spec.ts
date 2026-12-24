@@ -78,7 +78,7 @@ test( 'a day edited offline is sent in the background after leaving it', async (
 	await body.click();
 	await body.pressSequentially( 'おととい分' );
 	await page.getByRole( 'link', { name: '今日へ' } ).click();
-	await expect( page.locator( '.sync-notice' ) ).toContainText( '未送信の日記が 1 日分' );
+	await expect( page.locator( '.sync-notice' ) ).toContainText( '未送信の日記が1日分' );
 
 	await context.setOffline( false );
 	await expect.poll( () => serverEntry( past ).content, { timeout: 15000 } ).toBe( 'おととい分' );
@@ -112,7 +112,7 @@ test( 'weather place from the settings fills in today', async ( { page } ) => {
 	await page.getByRole( 'button', { name: '探す' } ).click();
 	const saved = page.waitForResponse( ( r ) => r.request().method() === 'PUT' && r.url().includes( 'settings' ) );
 	await page.locator( '.places button' ).first().click();
-	await expect( page.locator( '.settings' ) ).toContainText( '場所：トロント, オンタリオ州' );
+	await expect( page.locator( '.settings' ) ).toContainText( '場所: トロント, オンタリオ州' );
 	expect( ( await saved ).status() ).toBe( 200 );
 
 	await page.goto( '/' );

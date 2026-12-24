@@ -24,11 +24,11 @@ test( 'a past day opens formatted for reading, with raw HTML shown as text', asy
 	await expect( body ).toContainText( '<img src=x onerror=alert(1)>' );
 	await expect( body.locator( 'input[type=checkbox]' ) ).toBeChecked();
 	await expect( body ).toContainText( 'A & B &lt;' );
-	await expect( page.locator( '.read-mood' ) ).toHaveText( '気分：最高' );
+	await expect( page.locator( '.read-mood' ) ).toHaveText( '気分: 最高' );
 	await expect( page.locator( '.read-tags' ) ).toHaveText( '#家族' );
 	await expect( page.getByLabel( '本文' ) ).toHaveCount( 0 );
 
-	await page.getByRole( 'button', { name: '編集する' } ).click();
+	await page.getByRole( 'button', { name: '編集', exact: true } ).click();
 	await expect( page.getByLabel( '本文' ) ).toHaveValue( /^# 見出し/ );
 } );
 
@@ -38,7 +38,7 @@ test( 'calendar shows written days and opens them', async ( { page } ) => {
 	writeOnServer( day, 'あ'.repeat( 900 ), { mood: 4 } );
 
 	await page.goto( '/calendar/' );
-	const cell = page.getByRole( 'link', { name: /1日、書いた日、気分 良い/ } );
+	const cell = page.getByRole( 'link', { name: /1日、書いた日、気分: 良い/ } );
 	await expect( cell ).toBeVisible();
 	await expect( cell.locator( '.cal-dot' ) ).toHaveClass( /level-3/ );
 	await expect( page.locator( '.month-stats' ) ).toContainText( '900' );
