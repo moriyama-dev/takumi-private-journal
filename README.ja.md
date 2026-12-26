@@ -4,6 +4,8 @@
 
 WordPress に、日記を書くためだけのアプリを足すプラグインと、それをサイトのトップページにするテーマです。開くといきなり今日の日記が出て、そのまま書き始められます。
 
+WordPress.org で公開しています: <https://wordpress.org/plugins/takumi-private-journal/>
+
 不具合の報告や要望は [GitHub の Issues](https://github.com/moriyama-dev/takumi-private-journal/issues) へどうぞ。アプリの設定画面の「問題を報告」「要望を伝える」からも送れます。
 
 - **プラグイン `takumi-private-journal`**：これだけで動きます。どのテーマでも `/journal/` で日記アプリが開きます。データ、REST API（`tkjournal/v1`）、アプリの画面（PWA）、写真、検索、通知、書き出し・取り込み
@@ -41,8 +43,8 @@ WordPress に、日記を書くためだけのアプリを足すプラグイン�
 
 WordPress のプラグインなので、OS（macOS、Ubuntu、Windows）による違いはありません。
 
-- **WordPress.org に掲載されたあと（簡単で、自動更新も楽）**：管理画面の「プラグイン → 新規追加」で `Takumi Private Journal` を検索して入れ、有効にします。更新は WordPress の通常の更新（自動更新も可）で届きます
-- **今すぐ試すとき**：このリポジトリで `bin/build.sh` を実行し、できた `dist-zip/takumi-private-journal-<版>.zip` を「プラグイン → 新規追加 → プラグインのアップロード」から入れます。この方法では自動更新されません
+- **WordPress.org から入れる（簡単で、自動更新も楽）**：管理画面の「プラグイン → 新規追加」で `Takumi Private Journal` を検索して入れ、有効にします。更新は WordPress の通常の更新（自動更新も可）で届きます
+- **このリポジトリから入れる（まだ公開していない変更を試すとき）**：このリポジトリで `bin/build.sh` を実行し、できた `dist-zip/takumi-private-journal-<版>.zip` を「プラグイン → 新規追加 → プラグインのアップロード」から入れます。この方法では自動更新されません
 - テーマ（任意）は `dist-zip/takumi-private-journal-theme-<版>.zip` を「外観 → テーマ → 新規追加 → テーマのアップロード」から入れます。テーマは WordPress.org には出していません
 
 有効にしたら、`https://<サイト>/journal/` を開くと今日の日記が出ます。

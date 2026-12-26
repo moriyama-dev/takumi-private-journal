@@ -4,6 +4,8 @@ English | [日本語](README.ja.md)
 
 A WordPress plugin that adds an app for one thing only: writing a private journal. Open it and today's page is ready to type. An optional theme makes the app the front page of the site.
 
+Published on WordPress.org: <https://wordpress.org/plugins/takumi-private-journal/>
+
 Found a bug or have an idea? Open an issue on [GitHub Issues](https://github.com/moriyama-dev/takumi-private-journal/issues), or use "Report a problem" and "Request a feature" on the app's settings screen.
 
 - **Plugin `takumi-private-journal`**: works on its own. With any theme, the journal app opens at `/journal/`. It holds the data, the REST API (`tkjournal/v1`), the app screens (PWA), photos, search, notifications, and export and import.
@@ -41,8 +43,8 @@ Found a bug or have an idea? Open an issue on [GitHub Issues](https://github.com
 
 This is a WordPress plugin, so it installs the same way on every operating system (macOS, Ubuntu, Windows).
 
-- **Once it is listed on WordPress.org (easiest, with automatic updates)**: in the admin screen, go to Plugins → Add New Plugin, search for `Takumi Private Journal`, install and activate it. Updates arrive through WordPress's normal updates, including automatic updates.
-- **To try it now**: run `bin/build.sh` in this repository and upload `dist-zip/takumi-private-journal-<version>.zip` from Plugins → Add New Plugin → Upload Plugin. Installed this way, it does not update automatically.
+- **From WordPress.org (easiest, with automatic updates)**: in the admin screen, go to Plugins → Add New Plugin, search for `Takumi Private Journal`, install and activate it. Updates arrive through WordPress's normal updates, including automatic updates.
+- **From this repository** (to try changes that are not released yet): run `bin/build.sh` in this repository and upload `dist-zip/takumi-private-journal-<version>.zip` from Plugins → Add New Plugin → Upload Plugin. Installed this way, it does not update automatically.
 - The optional theme is `dist-zip/takumi-private-journal-theme-<version>.zip`, uploaded from Appearance → Themes → Add New Theme → Upload Theme. The theme is not on WordPress.org.
 
 After activating, open `https://<your site>/journal/` to see today's page.
